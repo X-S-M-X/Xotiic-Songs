@@ -1487,12 +1487,13 @@ window.XOTIICDUCK_RELEASES = [
     "album": "Single",
     "releaseType": "Single",
     "genre": "Anime J-Rock",
-    "releaseDate": "2026-11-30",
+    "releaseDate": "2026-12-11",
     "duration": 303,
     "audio": "music/you-can-t-say-we-dont-belong.mp3",
     "cover": "covers/you-can-t-say-we-dont-belong.webp",
-    "status": "draft",
+    "status": "scheduled",
     "createdAt": "2026-11-30T01:47:40.113Z",
-    "updatedAt": "2026-11-30T01:50:20.074Z"
+    "updatedAt": "2026-12-07T04:46:30.126Z",
+    "releaseAt": "2026-12-10T23:00:00.000Z"
   }
 ];
