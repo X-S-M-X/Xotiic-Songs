@@ -1511,5 +1511,21 @@ window.XOTIICDUCK_RELEASES = [
     "createdAt": "2026-12-11T00:51:07.390Z",
     "updatedAt": "2026-12-11T00:51:07.390Z",
     "releaseAt": "2026-12-21T23:00:00.000Z"
+  },
+  {
+    "id": "shine-beyond-the-end",
+    "title": "Shine Beyond The End",
+    "artist": "XotiicDuck",
+    "album": "Single",
+    "releaseType": "Single",
+    "genre": "Anime J-Rock",
+    "releaseDate": "2026-12-22",
+    "duration": 277,
+    "audio": "music/shine-beyond-the-end.mp3",
+    "cover": "covers/shine-beyond-the-end.webp",
+    "status": "scheduled",
+    "createdAt": "2026-12-11T00:51:54.110Z",
+    "updatedAt": "2026-12-11T00:51:54.110Z",
+    "releaseAt": "2026-12-21T23:00:00.000Z"
   }
 ];
