@@ -1544,5 +1544,21 @@ window.XOTIICDUCK_RELEASES = [
     "createdAt": "2026-12-11T01:03:47.185Z",
     "updatedAt": "2026-12-11T01:03:47.185Z",
     "releaseAt": "2026-12-17T23:00:00.000Z"
+  },
+  {
+    "id": "freeze-beyond-the-end",
+    "title": "Freeze Beyond The End",
+    "artist": "XotiicDuck",
+    "album": "Single",
+    "releaseType": "Single",
+    "genre": "Anime J-Rock",
+    "releaseDate": "2026-12-22",
+    "duration": 278,
+    "audio": "music/freeze-beyond-the-end.mp3",
+    "cover": "covers/freeze-beyond-the-end.webp",
+    "status": "scheduled",
+    "createdAt": "2026-12-11T09:12:36.518Z",
+    "updatedAt": "2026-12-11T09:12:36.518Z",
+    "releaseAt": "2026-12-21T23:00:00.000Z"
   }
 ];
