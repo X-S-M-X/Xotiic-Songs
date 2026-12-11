@@ -1560,5 +1560,21 @@ window.XOTIICDUCK_RELEASES = [
     "createdAt": "2026-12-11T09:12:36.518Z",
     "updatedAt": "2026-12-11T09:12:36.518Z",
     "releaseAt": "2026-12-21T23:00:00.000Z"
+  },
+  {
+    "id": "stand-beyond-the-end",
+    "title": "Stand Beyond The End",
+    "artist": "XotiicDuck",
+    "album": "Single",
+    "releaseType": "Single",
+    "genre": "Anime J-Rock",
+    "releaseDate": "2026-12-22",
+    "duration": 277,
+    "audio": "music/stand-beyond-the-end.mp3",
+    "cover": "covers/stand-beyond-the-end.webp",
+    "status": "scheduled",
+    "createdAt": "2026-12-11T09:13:15.799Z",
+    "updatedAt": "2026-12-11T09:13:15.799Z",
+    "releaseAt": "2026-12-21T23:00:00.000Z"
   }
 ];
