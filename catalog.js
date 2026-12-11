@@ -1528,5 +1528,21 @@ window.XOTIICDUCK_RELEASES = [
     "createdAt": "2026-12-11T00:51:54.110Z",
     "updatedAt": "2026-12-11T00:51:54.110Z",
     "releaseAt": "2026-12-21T23:00:00.000Z"
+  },
+  {
+    "id": "quagmire-tempest",
+    "title": "Quagmire Tempest",
+    "artist": "XotiicDuck",
+    "album": "Single",
+    "releaseType": "Single",
+    "genre": "Anime J-Rock",
+    "releaseDate": "2026-12-18",
+    "duration": 287,
+    "audio": "music/quagmire-tempest.mp3",
+    "cover": "covers/quagmire-tempest.webp",
+    "status": "scheduled",
+    "createdAt": "2026-12-11T01:03:47.185Z",
+    "updatedAt": "2026-12-11T01:03:47.185Z",
+    "releaseAt": "2026-12-17T23:00:00.000Z"
   }
 ];
