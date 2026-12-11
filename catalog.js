@@ -783,13 +783,14 @@ window.XOTIICDUCK_RELEASES = [
     "album": "Single",
     "releaseType": "Single",
     "genre": "Anime J-Rock",
-    "releaseDate": "2026-08-26",
+    "releaseDate": "2026-12-15",
     "duration": 311,
     "audio": "music/gears-of-freedom.mp3",
     "cover": "covers/gears-of-freedom.webp",
-    "status": "draft",
+    "status": "scheduled",
     "createdAt": "2026-08-26T04:41:06.439Z",
-    "updatedAt": "2026-08-26T04:41:06.439Z"
+    "updatedAt": "2026-12-11T01:02:04.386Z",
+    "releaseAt": "2026-12-14T23:00:00.000Z"
   },
   {
     "id": "no-final-form",
