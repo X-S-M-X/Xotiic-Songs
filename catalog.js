@@ -1495,5 +1495,21 @@ window.XOTIICDUCK_RELEASES = [
     "createdAt": "2026-11-30T01:47:40.113Z",
     "updatedAt": "2026-12-07T04:46:30.126Z",
     "releaseAt": "2026-12-10T23:00:00.000Z"
+  },
+  {
+    "id": "burn-beyond-the-end",
+    "title": "Burn Beyond The End",
+    "artist": "XotiicDuck",
+    "album": "Single",
+    "releaseType": "Single",
+    "genre": "Anime J-Rock",
+    "releaseDate": "2026-12-22",
+    "duration": 280,
+    "audio": "music/burn-beyond-the-end.mp3",
+    "cover": "covers/burn-beyond-the-end.webp",
+    "status": "scheduled",
+    "createdAt": "2026-12-11T00:51:07.390Z",
+    "updatedAt": "2026-12-11T00:51:07.390Z",
+    "releaseAt": "2026-12-21T23:00:00.000Z"
   }
 ];
