@@ -564,7 +564,521 @@ window.XOTIICDUCK_RELEASES = [
     "status": "scheduled",
     "createdAt": "2026-08-22T01:31:43.896Z",
     "updatedAt": "2026-08-22T06:55:02.892Z",
-    "lyricSync": [[10.5,""],[15.64,""],[20.63,""],[25.68,"",31.55],[50.19,"Rimuru Tempest"],[52.8,"Rimuru Tempest"],[54.99,"Rimuru Tempest"],[57.88,"Rimuru Tempest"],[60.64,"Ainz Ooal Gown"],[62.75,"Ainz Ooal Gown"],[65.29,"Ainz Ooal Gown"],[67.64,"Ainz Ooal Gown"],[70.88,""],[73.39,""],[75.52,""],[80.05,""],[82.67,""],[85.11,""],[87.57,""],[89.84,""],[92.39,""],[94.79,""],[97.39,""],[99.8,"",102.96],[106.54,""],[111.54,"Makoto Misumi"],[114.36,"Makoto Misumi"],[116.93,"Makoto Misumi"],[119.28,"Makoto Misumi"],[121.92,"Cid Kagenou"],[124.12,"Cid Kagenou"],[126.76,"Cid Kagenou"],[129.2,"Cid Kagenou"],[132.3,""],[134.71,""],[136.93,""],[140.7,""],[143.82,""],[146.35,""],[148.91,""],[151.08,""],[153.69,""],[156.13,""],[158.58,""],[161.05,"",164.3],[168.6,"Rimuru Tempest"],[170.91,"Rimuru Tempest"],[173.42,"Rimuru Tempest"],[175.8,"Rimuru Tempest"],[178.27,"Ainz Ooal Gown"],[180.65,"Ainz Ooal Gown"],[183.14,"Ainz Ooal Gown"],[185.52,"Ainz Ooal Gown"],[188.01,"Makoto Misumi"],[190.46,"Makoto Misumi"],[192.99,"Makoto Misumi"],[195.38,"Makoto Misumi"],[197.82,"Cid Kagenou"],[200.28,"Cid Kagenou"],[202.78,"Cid Kagenou"],[205.2,"Cid Kagenou"],[212.54,"Rimuru Tempest"],[215,"Ainz Ooal Gown"],[217.39,"Makoto Misumi"],[219.78,"Cid Kagenou"],[222.57,"Rimuru Tempest"],[224.9,"Ainz Ooal Gown"],[227.35,"Makoto Misumi"],[229.73,"Cid Kagenou"],[234.17,""],[235.32,""],[236.5,""],[237.63,""],[238.82,""],[240.06,""],[241.34,""],[243.48,""],[248.9,""],[250,""],[251.15,""],[252.46,""],[253.8,""],[255,""],[256.35,""],[257.22,""],[258.47,"Rimuru Tempest"],[259.75,"Ainz Ooal Gown"],[260.95,"Makoto Misumi"],[262.12,"Cid Kagenou"],[263.39,""],[264.62,""],[265.8,""],[270.14,"",276.58],[281.18,""],[283.36,""],[285.77,""],[288.22,""],[291.09,""],[293.47,""],[295.58,""],[297.96,""],[302.91,""],[305.38,""],[307.93,""],[311.26,""],[317.89,""],[320.51,""],[323.04,""],[325.26,""],[327.97,""],[330.04,""],[332.75,""],[335.19,""],[338.27,""],[339.45,""],[340.71,""],[341.94,""],[343.22,""],[347.12,""],[350.29,"Rimuru Tempest"],[352.46,"Ainz Ooal Gown"],[354.92,"Makoto Misumi"],[357.19,"Cid Kagenou"],[359.82,""],[362.2,""],[364.71,""],[366.86,"",370.65]],
+    "lyricSync": [
+      [
+        10.5,
+        ""
+      ],
+      [
+        15.64,
+        ""
+      ],
+      [
+        20.63,
+        ""
+      ],
+      [
+        25.68,
+        "",
+        31.55
+      ],
+      [
+        50.19,
+        "Rimuru Tempest"
+      ],
+      [
+        52.8,
+        "Rimuru Tempest"
+      ],
+      [
+        54.99,
+        "Rimuru Tempest"
+      ],
+      [
+        57.88,
+        "Rimuru Tempest"
+      ],
+      [
+        60.64,
+        "Ainz Ooal Gown"
+      ],
+      [
+        62.75,
+        "Ainz Ooal Gown"
+      ],
+      [
+        65.29,
+        "Ainz Ooal Gown"
+      ],
+      [
+        67.64,
+        "Ainz Ooal Gown"
+      ],
+      [
+        70.88,
+        ""
+      ],
+      [
+        73.39,
+        ""
+      ],
+      [
+        75.52,
+        ""
+      ],
+      [
+        80.05,
+        ""
+      ],
+      [
+        82.67,
+        ""
+      ],
+      [
+        85.11,
+        ""
+      ],
+      [
+        87.57,
+        ""
+      ],
+      [
+        89.84,
+        ""
+      ],
+      [
+        92.39,
+        ""
+      ],
+      [
+        94.79,
+        ""
+      ],
+      [
+        97.39,
+        ""
+      ],
+      [
+        99.8,
+        "",
+        102.96
+      ],
+      [
+        106.54,
+        ""
+      ],
+      [
+        111.54,
+        "Makoto Misumi"
+      ],
+      [
+        114.36,
+        "Makoto Misumi"
+      ],
+      [
+        116.93,
+        "Makoto Misumi"
+      ],
+      [
+        119.28,
+        "Makoto Misumi"
+      ],
+      [
+        121.92,
+        "Cid Kagenou"
+      ],
+      [
+        124.12,
+        "Cid Kagenou"
+      ],
+      [
+        126.76,
+        "Cid Kagenou"
+      ],
+      [
+        129.2,
+        "Cid Kagenou"
+      ],
+      [
+        132.3,
+        ""
+      ],
+      [
+        134.71,
+        ""
+      ],
+      [
+        136.93,
+        ""
+      ],
+      [
+        140.7,
+        ""
+      ],
+      [
+        143.82,
+        ""
+      ],
+      [
+        146.35,
+        ""
+      ],
+      [
+        148.91,
+        ""
+      ],
+      [
+        151.08,
+        ""
+      ],
+      [
+        153.69,
+        ""
+      ],
+      [
+        156.13,
+        ""
+      ],
+      [
+        158.58,
+        ""
+      ],
+      [
+        161.05,
+        "",
+        164.3
+      ],
+      [
+        168.6,
+        "Rimuru Tempest"
+      ],
+      [
+        170.91,
+        "Rimuru Tempest"
+      ],
+      [
+        173.42,
+        "Rimuru Tempest"
+      ],
+      [
+        175.8,
+        "Rimuru Tempest"
+      ],
+      [
+        178.27,
+        "Ainz Ooal Gown"
+      ],
+      [
+        180.65,
+        "Ainz Ooal Gown"
+      ],
+      [
+        183.14,
+        "Ainz Ooal Gown"
+      ],
+      [
+        185.52,
+        "Ainz Ooal Gown"
+      ],
+      [
+        188.01,
+        "Makoto Misumi"
+      ],
+      [
+        190.46,
+        "Makoto Misumi"
+      ],
+      [
+        192.99,
+        "Makoto Misumi"
+      ],
+      [
+        195.38,
+        "Makoto Misumi"
+      ],
+      [
+        197.82,
+        "Cid Kagenou"
+      ],
+      [
+        200.28,
+        "Cid Kagenou"
+      ],
+      [
+        202.78,
+        "Cid Kagenou"
+      ],
+      [
+        205.2,
+        "Cid Kagenou"
+      ],
+      [
+        212.54,
+        "Rimuru Tempest"
+      ],
+      [
+        215,
+        "Ainz Ooal Gown"
+      ],
+      [
+        217.39,
+        "Makoto Misumi"
+      ],
+      [
+        219.78,
+        "Cid Kagenou"
+      ],
+      [
+        222.57,
+        "Rimuru Tempest"
+      ],
+      [
+        224.9,
+        "Ainz Ooal Gown"
+      ],
+      [
+        227.35,
+        "Makoto Misumi"
+      ],
+      [
+        229.73,
+        "Cid Kagenou"
+      ],
+      [
+        234.17,
+        ""
+      ],
+      [
+        235.32,
+        ""
+      ],
+      [
+        236.5,
+        ""
+      ],
+      [
+        237.63,
+        ""
+      ],
+      [
+        238.82,
+        ""
+      ],
+      [
+        240.06,
+        ""
+      ],
+      [
+        241.34,
+        ""
+      ],
+      [
+        243.48,
+        ""
+      ],
+      [
+        248.9,
+        ""
+      ],
+      [
+        250,
+        ""
+      ],
+      [
+        251.15,
+        ""
+      ],
+      [
+        252.46,
+        ""
+      ],
+      [
+        253.8,
+        ""
+      ],
+      [
+        255,
+        ""
+      ],
+      [
+        256.35,
+        ""
+      ],
+      [
+        257.22,
+        ""
+      ],
+      [
+        258.47,
+        "Rimuru Tempest"
+      ],
+      [
+        259.75,
+        "Ainz Ooal Gown"
+      ],
+      [
+        260.95,
+        "Makoto Misumi"
+      ],
+      [
+        262.12,
+        "Cid Kagenou"
+      ],
+      [
+        263.39,
+        ""
+      ],
+      [
+        264.62,
+        ""
+      ],
+      [
+        265.8,
+        ""
+      ],
+      [
+        270.14,
+        "",
+        276.58
+      ],
+      [
+        281.18,
+        ""
+      ],
+      [
+        283.36,
+        ""
+      ],
+      [
+        285.77,
+        ""
+      ],
+      [
+        288.22,
+        ""
+      ],
+      [
+        291.09,
+        ""
+      ],
+      [
+        293.47,
+        ""
+      ],
+      [
+        295.58,
+        ""
+      ],
+      [
+        297.96,
+        ""
+      ],
+      [
+        302.91,
+        ""
+      ],
+      [
+        305.38,
+        ""
+      ],
+      [
+        307.93,
+        ""
+      ],
+      [
+        311.26,
+        ""
+      ],
+      [
+        317.89,
+        ""
+      ],
+      [
+        320.51,
+        ""
+      ],
+      [
+        323.04,
+        ""
+      ],
+      [
+        325.26,
+        ""
+      ],
+      [
+        327.97,
+        ""
+      ],
+      [
+        330.04,
+        ""
+      ],
+      [
+        332.75,
+        ""
+      ],
+      [
+        335.19,
+        ""
+      ],
+      [
+        338.27,
+        ""
+      ],
+      [
+        339.45,
+        ""
+      ],
+      [
+        340.71,
+        ""
+      ],
+      [
+        341.94,
+        ""
+      ],
+      [
+        343.22,
+        ""
+      ],
+      [
+        347.12,
+        ""
+      ],
+      [
+        350.29,
+        "Rimuru Tempest"
+      ],
+      [
+        352.46,
+        "Ainz Ooal Gown"
+      ],
+      [
+        354.92,
+        "Makoto Misumi"
+      ],
+      [
+        357.19,
+        "Cid Kagenou"
+      ],
+      [
+        359.82,
+        ""
+      ],
+      [
+        362.2,
+        ""
+      ],
+      [
+        364.71,
+        ""
+      ],
+      [
+        366.86,
+        "",
+        370.65
+      ]
+    ],
     "lyrics": "[Intro]\n\nFour heavens collide under one burning sky\nNo chosen one here, no reason to hide\nKings, monsters, shadows, the moon drawing near\nWhen power meets power, even gods learn fear\n\n[Verse 1]\n\nA crown built from monsters, a nation from trust\nDevour every limit, reduce fate to dust\nThought faster than lightning, the answer already known\nA void without bottom where all laws are thrown\n\nCold bones on the throne, with the stars in command\nA thousand spells waiting at the wave of a hand\nTime itself can be silenced, death answers the call\nThe world calls it magic, but this stands over all\n\n[Pre-Chorus]\n\nNo prayer, no prophecy\nNo chains of divinity\nRaise every boundary high\nWe tear through the other side\n\n[Chorus]\n\nNo world above us, no heaven decides\nCrown against moonlight, abyss against night\nBreak every limit, let destiny burn\nWhen absolute power meets power in turn\nNo god can command us, no fate can remain\nThe sky splits apart when we call out our names\nBeyond every law, beyond wrong and right\nFour impossible souls set eternity alight\nSet eternity alight\n\n[Verse 2]\n\nA bow drawn in silence, the horizon grows still\nAn ocean of mana bends under pure will\nRejected by heaven, yet stronger alone\nNo blessing was needed to stand on this throne\n\nThe dark wears a smile where the weak see a void\nOne blade in the shadows, whole armies destroyed\nNo hero, no villain, no need for the fame\nOne flash turns the midnight to violet flame\n\n[Pre-Chorus]\n\nNo script, no grand design\nNo border drawn in time\nIf gods demand we kneel\nThen gods will learn what power feels\n\n[Chorus]\n\nNo world above us, no heaven decides\nCrown against moonlight, abyss against night\nBreak every limit, let destiny burn\nWhen absolute power meets power in turn\nNo god can command us, no fate can remain\nThe sky splits apart when we call out our names\nBeyond every law, beyond wrong and right\nFour impossible souls set eternity alight\n\n[Verse 3]\n\nPredator hunger with creation behind it\nEvery defense is a question, then solved when we find it\nA kingdom of monsters with freedom at heart\nTurn ruin to power and tear reason apart\n\nThe grave has a monarch, the dead have a king\nSuper-tier heavens descend when they sing\nNo heartbeat to silence, no terror to tame\nWhen death takes a form, it remembers the name\n\nMoonlight is colder when arrows take aim\nDistance means nothing, the outcome the same\nMana like oceans compressed in a hand\nThe one cast away now surpasses the land\n\nA shadow needs nothing but darkness and steel\nPerfection through training made fantasy real\nViolet eruptions turn midnight to dawn\nOne word from the abyss and the skyline is gone\n\n[Bridge]\n\nPredation, creation, the end of the line\nDeath without mercy, a spell beyond time\nAn arrow through distance, a world in its sight\nAtomic radiance swallowing night\n\nWisdom keeps turning, calculations ignite\nThe dead rise in silence beneath crimson light\nMana becomes matter, compressed into form\nA shadow keeps laughing inside of the storm\n\nThere is no ceiling\nThere is no peak\nNo final answer\nNo victory cheap\nIf power is endless\nThen let it be shown\nWho stands when the heavens\nHave nothing left to own?\n\n[Breakdown]\n\nShatter the system\nCut through the veil\nPower without blessing\nWill never fail\nKingdom and shadow\nMoonlight and grave\nNone were created\nTo kneel or behave\n\nThe void keeps consuming\nThe death bell still rings\nThe arrow stays steady\nThe darkness still sings\nNo mercy from heaven\nNo fear of the fall\nIf this is the summit\nThen challenge it all\n\n[Build-Up]\n\nRaise the horizon\nLet dimensions collide\nNo hand of creation\nCan force us aside\n\nImmortal ambition\nUnfathomable might\nFour worlds are trembling\nBeneath one sky tonight\n\nNot chosen by heaven\nNot bound by its word\nThe laws of existence\nAre waiting to burn\n\n[Final Chorus]\n\nNo world above us, no heaven decides\nCrown against moonlight, abyss against night\nBreak every limit, let destiny burn\nWhen absolute power meets power in turn\nNo god can command us, no fate can remain\nLet worlds hear the thunder that tears through their chains\nBeyond every law, beyond wrong and right\nFour impossible souls set eternity alight\n\nNo world above us\nNo master, no throne\nNo hand in the heavens\nCan claim what we own\nWhen legends collide and infinity calls\nOnly the strongest remain through it all\n\n[Final Refrain]\n\nDevour the boundary\nSilence the time\nPierce through the heavens\nMake darkness divine\n\nNo world above us\nNo ending in sight\nCrown, moon and shadow\nDevouring the night",
     "franchise": "Tensura, Overlord, Tsukimichi, Eminience In Shadow",
     "character": "Rimuru Tempest, Ainz Ooal Gown, Makoto Misumi, Cid Kagenou",
@@ -1511,8 +2025,10 @@ window.XOTIICDUCK_RELEASES = [
     "cover": "covers/burn-beyond-the-end.webp",
     "status": "scheduled",
     "createdAt": "2026-12-11T00:51:07.390Z",
-    "updatedAt": "2026-12-11T00:51:07.390Z",
-    "releaseAt": "2026-12-21T23:00:00.000Z"
+    "updatedAt": "2026-12-18T21:41:44.259Z",
+    "releaseAt": "2026-12-21T23:00:00.000Z",
+    "lyrics": "[Intro]\nYou gave me fire, you gave me a name\nI spent my life trying to find you again\nNow every road, wherever I roam\nLeads to the ones that I call home\n\n[Verse 1]\nRaised by a dragon, learned to breathe the world in flame\nThen July came and took him, left me calling out his name\nA scarf around my shoulders, little more than hope to hold\nKept on running toward the future through the nights that turned so cold\n\nFound a guild with broken tables, fists flying through the air\nWhere the loudest fights meant nothing when somebody needed care\nHappy laughing at my shoulder, Lucy running at my side\nGray and Erza right behind me when the sparks began to fly\n\nThey can say I'm always reckless, that I never think things through\nBut when someone's hurting family, what else am I meant to do?\nThere's a mark upon my shoulder, and I wear it like a vow\nIf you come for Fairy Tail, you're gonna have to face me now\n\n[Pre-Chorus]\nI hear his voice beneath the thunder\nI feel that fire through the pain\nAnd when you think you've seen me fall\nI'll find a reason to rise again\n\n[Chorus]\nWHEN THE SKY FALLS, I'LL SET IT ALIGHT!\nWITH A HEART FULL OF SCARS AND A FIST FULL OF FIRE!\nI WAS BORN FROM THE DARK, BUT I KNOW WHO I AM!\nNOT A CURSE OR A PAWN IN MY BROTHER'S PLAN!\nI'LL TAKE EVERY HIT, I'LL COME BACK FOR MY FRIENDS!\nTHERE'S A HOME IN THIS WORLD THAT I'LL FIGHT TO DEFEND!\nLET THE DRAGONS COME DOWN, LET THE HEAVENS DESCEND!\nI'LL BE THE FIRE THAT BURNS BEYOND THE END!\n\n[Verse 2]\nThen the sky split wide open, heard my father call again\nAll the years I spent searching just to see his face again\nBlack wings swallowed daylight, saw the Fire Dragon fall\nFor a moment I was helpless, couldn't save him after all\n\nTook the road with Happy, turned the heartbreak into drive\nEvery mile another promise to keep what he'd taught alive\nThen the Black Mage told me secrets, said he'd written out my fate\nFour hundred years of silence, brought me back beyond the grave\n\nE.N.D. across the pages, demon seed beneath my skin\nBut a name can't make me monstrous, and it won't decide who wins\nI don't care who brought me back or what they meant for me to be\nI'm the guy who'll break the heavens if they come for my family\n\n[Pre-Chorus]\nI hear his voice beneath the thunder\nI see their faces through the rain\nAnd even if this body's breaking\nThe heart inside won't bow to fate\n\n[Chorus]\nWHEN THE SKY FALLS, I'LL SET IT ALIGHT!\nWITH A HEART FULL OF SCARS AND A FIST FULL OF FIRE!\nI WAS BORN FROM THE DARK, BUT I KNOW WHO I AM!\nNOT A CURSE OR A PAWN IN MY BROTHER'S PLAN!\nI'LL TAKE EVERY HIT, I'LL COME BACK FOR MY FRIENDS!\nTHERE'S A HOME IN THIS WORLD THAT I'LL FIGHT TO DEFEND!\nLET THE DRAGONS COME DOWN, LET THE HEAVENS DESCEND!\nI'LL BE THE FIRE THAT BURNS BEYOND THE END!\n\n[Bridge]\nI couldn't stop the darkness\nI couldn't make you stay\nI only had your lessons\nWhen the sky took you away\n\nBut I know what you would tell me\nIf you saw me standing here\nThe fire was never just your power\nIt was loving without fear\n\n[Build]\nSo let the black dragon find me\nLet the whole world see the light\nSix more dragon hearts beside me\nAnd we're ending this tonight!\n\n[Final Chorus]\nWHEN THE SKY FALLS, I'LL SET IT ALIGHT!\nWITH A HEART FULL OF SCARS AND A FIST FULL OF FIRE!\nI WAS BORN FROM THE DARK, BUT I KNOW WHO I AM!\nNOT A CURSE OR A PAWN IN MY BROTHER'S PLAN!\nI'LL TAKE EVERY HIT, I'LL COME BACK FOR MY FRIENDS!\nTHERE'S A HOME IN THIS WORLD THAT I'LL FIGHT TO DEFEND!\nLET THE DRAGONS COME DOWN, LET THE HEAVENS DESCEND!\nI'LL BE THE FIRE THAT BURNS BEYOND THE END!\n\nYOU CAN BURY THE PAST, YOU CAN BLACK OUT THE SUN\nBUT THE FLAME THAT YOU GAVE ME WILL ALWAYS LIVE ON!\n\n[Outro]\nWherever the next road leads\nWhatever waits around the bend\nI've got my family beside me\nSo this fire has no end",
+    "franchise": "Fairy Tail"
   },
   {
     "id": "shine-beyond-the-end",
