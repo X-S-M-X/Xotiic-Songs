@@ -156,6 +156,7 @@
     }
 
     async publishRelease({ release, audioFile, coverFile, onStep }) {
+      if (!["published","scheduled"].includes(release?.status)) throw new GitHubError("Private drafts cannot be uploaded.", {code:"LOCAL_ONLY"});
       onStep?.("catalog", 0.05, "Reading the latest catalog");
       const { headSha, treeSha } = await this.getHeadContext();
       const { releases } = await this.getCatalogAt(headSha);
@@ -192,7 +193,7 @@
       return { ...result, releases: nextReleases };
     }
 
-    async updateRelease({ id, release, audioFile = null, coverFile = null, onStep }) {
+    async updateRelease({ id, release, expected, active = () => true, audioFile = null, coverFile = null, onStep }) {
       onStep?.("catalog", 0.06, "Reading the latest release");
       const { headSha, treeSha } = await this.getHeadContext();
       const { releases } = await this.getCatalogAt(headSha);
@@ -200,6 +201,7 @@
       if (index < 0) throw new GitHubError("That release is no longer in the catalog.", { code: "RELEASE_MISSING" });
       if (release.id !== id) throw new GitHubError("A release ID cannot be changed after publishing.", { code: "RELEASE_ID_CHANGED" });
       const previous = releases[index];
+      if (expected && JSON.stringify(expected) !== JSON.stringify(previous)) throw new GitHubError("This song changed on GitHub. Refresh the catalog before editing.");
       const entries = [];
 
       if (audioFile) {
@@ -228,6 +230,7 @@
       onStep?.("catalog-upload", 0.73, "Updating release details");
       const catalogSha = await this.createBlob(formatCatalog(nextReleases), "utf-8");
       entries.push({ path: "catalog.js", mode: "100644", type: "blob", sha: catalogSha });
+      if (!active()) throw new GitHubError("Studio locked. Unlock and review again.");
       onStep?.("commit", 0.88, "Saving one atomic release update");
       const result = await this.finalizeCommit({
         headSha,

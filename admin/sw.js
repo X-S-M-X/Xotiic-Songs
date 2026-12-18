@@ -1,12 +1,22 @@
-const CACHE_NAME = "xotiic-upload-v21-artwork-vault-app-controls-1";
+const CACHE_NAME = "xotiic-upload-v21-artwork-vault-studio-22.3.0";
 const SHARED_DB = "xotiic-upload-share-inbox-v1";
 const SHARED_STORE = "files";
 const scoped = (file) => new URL(file, self.registration.scope).href;
 const RELEASE_URL = scoped("../app-release.json");
 const SHELL = [
+  "../sessions/profiles.json",
+  "../app-updates/banner.png",
+  "./device.js?v=22.3.0",
+  "./cast.js?v=22.3.0-2",
+  "./studio22.css?v=22.3.0-2",
+  "../sessions/portraits-0.webp",
+  "../sessions/portraits-1.webp",
+  "../sessions/portraits-2.webp",
+  "../sessions/portraits-3.webp",
+
   "../app-release.json",
-  "../app-updates/model.js?v=1",
-  "../app-updates/runtime.js?v=1",
+  "../app-updates/model.js?v=22.3.0",
+  "../app-updates/runtime.js?v=22.3.0",
   "../ui/shared.css?v=1",
   "../ui/player.css?v=1",
   "../ui/console.css?v=1",
@@ -32,17 +42,17 @@ const SHELL = [
   "./theme-sync.js?v=20.1",
   "./config.js?v=20",
   "./crypto.js?v=20",
-  "./github.js?v=20",
-  "./app.js?v=21.0.0-controls1",
+  "./github.js?v=22.3.0",
+  "./app.js?v=22.3.0-3",
   "./studio.js?v=20",
   "./artwork-vault.js?v=21.0.0",
-  "./manifest.webmanifest?v=21",
-  "../favicon.svg?v=20",
-  "../apple-touch-icon.png?v=20",
-  "../icon-192.png?v=20",
-  "../icon-512.png?v=20",
-  "../icon-maskable-192.png?v=20",
-  "../icon-maskable-512.png?v=20"
+  "./manifest.webmanifest?v=22.3.0",
+  "../favicon.svg?v=20261218",
+  "../apple-touch-icon.png?v=20261218",
+  "../icon-192.png?v=20261218",
+  "../icon-512.png?v=20261218",
+  "../icon-maskable-192.png?v=20261218",
+  "../icon-maskable-512.png?v=20261218"
 ].map(scoped);
 
 const openSharedDb = () => new Promise((resolve, reject) => {
@@ -100,6 +110,16 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (url.href === scoped("../sessions/profiles.json")) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(new Request(request,{cache:"no-store"}));
+        if (response.ok) await cache.put(request,response.clone());
+        return response;
+      } catch { return (await cache.match(request)) || Response.error(); }
+    })()); return;
+  }
   if (url.origin === self.location.origin && url.href.split("?")[0] === RELEASE_URL) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);

@@ -1,14 +1,25 @@
 importScripts("./range.js?v=20");
 
-const CACHE_NAME = "xotiicduck-portable-v21-adaptive-ui-for-you-fix-app-controls-1";
+const CACHE_NAME = "xotiicduck-portable-v21-adaptive-ui-for-you-fix-studio-22.3.0";
 const MEDIA_CACHE = "xotiic-media-v1";
 const scoped = (file) => new URL(file, self.registration.scope).href;
 const CATALOG_URL = scoped("./catalog.js");
 const RELEASE_URL = scoped("./app-release.json");
 const SHELL = [
+  "./sessions/profiles.json",
+  "./app-updates/banner.png",
+
+  "./sessions/start.js?v=22.3.0",
+  "./sessions/player.js?v=22.3.0",
+  "./sessions/player.css?v=22.3.0",
+  "./sessions/portraits-0.webp",
+  "./sessions/portraits-1.webp",
+  "./sessions/portraits-2.webp",
+  "./sessions/portraits-3.webp",
+
   "./app-release.json",
-  "./app-updates/model.js?v=1",
-  "./app-updates/runtime.js?v=1",
+  "./app-updates/model.js?v=22.3.0",
+  "./app-updates/runtime.js?v=22.3.0",
   "./ui/shared.css?v=1",
   "./ui/player.css?v=1",
   "./ui/console.css?v=1",
@@ -42,13 +53,13 @@ const SHELL = [
   "./online-config.js?v=20",
   "./online-platform.js?v=20",
   "./connected-devices.js?v=20.1",
-  "./manifest.webmanifest?v=21",
-  "./favicon.svg?v=20",
-  "./apple-touch-icon.png?v=20",
-  "./icon-192.png?v=20",
-  "./icon-512.png?v=20",
-  "./icon-maskable-192.png?v=20",
-  "./icon-maskable-512.png?v=20",
+  "./manifest.webmanifest?v=22.3.0",
+  "./favicon.svg?v=20261218",
+  "./apple-touch-icon.png?v=20261218",
+  "./icon-192.png?v=20261218",
+  "./icon-512.png?v=20261218",
+  "./icon-maskable-192.png?v=20261218",
+  "./icon-maskable-512.png?v=20261218",
 ].map(scoped);
 
 self.addEventListener("install", (event) => {
@@ -72,6 +83,16 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET") return;
+  if (url.href === scoped("./sessions/profiles.json")) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(new Request(request,{cache:"no-store"}));
+        if (response.ok) await cache.put(request,response.clone());
+        return response;
+      } catch { return (await cache.match(request)) || Response.error(); }
+    })()); return;
+  }
   if (url.origin === self.location.origin && url.href.split("?")[0] === RELEASE_URL) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -82,7 +103,14 @@ self.addEventListener("fetch", (event) => {
     })()); return;
   }
   if (url.origin === self.location.origin && /\/app-updates\/banner\.(png|jpg|webp)$/.test(url.pathname)) {
-    event.respondWith(fetch(new Request(request, {cache:"no-store"}))); return;
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(new Request(request,{cache:'no-store'}));
+        if(response.ok) await cache.put(url.pathname,response.clone());
+        return response;
+      } catch {return (await cache.match(url.pathname)) || cache.match(scoped('./ui/assets/artist.png'));}
+    })()); return;
   }
 
 

@@ -7,16 +7,16 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#050705" />
     <meta name="description" content="Private release publishing for XotiicDuck Music." />
-    <meta name="application-name" content="Xotiic Upload" />
+    <meta name="application-name" content="Xotiic Studio" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Xotiic Upload" />
+    <meta name="apple-mobile-web-app-title" content="Xotiic Studio" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
-    <title>Xotiic Upload | Artist Console</title>
-    <link rel="manifest" href="./manifest.webmanifest?v=21" />
-    <link rel="icon" href="../favicon.svg?v=20" />
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=20" />
+    <title>Xotiic Studio | Artist Console</title>
+    <link rel="manifest" href="./manifest.webmanifest?v=22.3.0" />
+    <link rel="icon" href="../favicon.svg?v=20261218" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=20261218" />
     <script src="./theme-sync.js?v=20.1"></script>
     <link rel="stylesheet" href="./styles.css?v=20" />
     <link rel="stylesheet" href="./update-12.css?v=20" />
@@ -27,16 +27,19 @@
     <link rel="stylesheet" href="./update-21.css?v=21.0.0" />
     <script src="./config.js?v=20" defer></script>
     <script src="./crypto.js?v=20" defer></script>
-    <script src="./github.js?v=20" defer></script>
-    <script src="./app.js?v=21.0.0-controls1" defer></script>
+    <script src="./github.js?v=22.3.0" defer></script>
+    <script src="./device.js?v=22.3.0" defer></script>
+    <script src="./app.js?v=22.3.0-3" defer></script>
     <script src="./studio.js?v=20" defer></script>
     <script src="./artwork-vault.js?v=21.0.0" defer></script>
     <link rel="stylesheet" href="../app-updates/controls.css?v=1" />
-    <script src="../app-updates/model.js?v=1" defer></script>
-    <script src="../app-updates/runtime.js?v=1" defer></script>
+    <script src="../app-updates/model.js?v=22.3.0" defer></script>
+    <script src="../app-updates/runtime.js?v=22.3.0" defer></script>
     <script src="../app-updates/github-release.js?v=1" defer></script>
     <script src="../app-updates/controls.js?v=1" defer></script>
+    <script src="./cast.js?v=22.3.0-2" defer></script>
     <script src="../ui/console.js?v=1" defer></script>
+    <link rel="stylesheet" href="./studio22.css?v=22.3.0-2" />
   </head>
   <body>
     <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -67,15 +70,15 @@
     <div class="ambient ambient-one"></div>
     <div class="ambient ambient-two"></div>
 
-    <div class="admin-shell">
+    <datalist id="cast-suggestions"></datalist><div class="admin-shell">
       <header class="admin-topbar">
         <a class="admin-brand" href="../" aria-label="Return to XotiicDuck Music">
           <span class="brand-mark">XD</span>
-          <span><strong>XOTIIC UPLOAD</strong><small>ARTIST CONSOLE</small></span>
+          <span><strong>XOTIIC STUDIO</strong><small>ARTIST CONSOLE</small></span>
         </a>
         <div class="topbar-actions">
-          <span id="connection-pill" class="connection-pill"><i></i><span>LOCKED</span></span>
-          <button class="install-button" type="button" data-install aria-label="Install Xotiic Upload"><span data-install-icon class="icon-frame" aria-hidden="true"><svg class="ui-icon"><use href="#admin-icon-download"></use></svg></span><span data-install-label>Install</span></button>
+          <button id="studio-lock" type="button" hidden>Lock</button><span id="connection-pill" class="connection-pill"><i></i><span>LOCKED</span></span>
+          <button class="install-button" type="button" data-install aria-label="Install Xotiic Studio"><span data-install-icon class="icon-frame" aria-hidden="true"><svg class="ui-icon"><use href="#admin-icon-download"></use></svg></span><span data-install-label>Install</span></button>
         </div>
       </header>
 
@@ -97,6 +100,7 @@
               <span class="lock-badge"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-lock"></use></svg></span>
               <div><p class="section-label">OWNER VAULT</p><h2>Create your login</h2></div>
             </div>
+            <div class="s-step"><strong id="owner-step">01 / 02</strong> &nbsp; X-S-M-X / Xotiic-Songs · main</div>
             <div id="setup-error" class="form-error" role="alert" hidden></div>
             <label class="field"><span>Admin username</span><input id="setup-username" name="username" autocomplete="username" minlength="3" maxlength="40" required placeholder="Choose your private username" /></label>
             <label class="field"><span>Password</span><span class="password-field"><input id="setup-password" name="password" type="password" autocomplete="new-password" minlength="12" required placeholder="At least 12 characters" /><button class="icon-only-button" type="button" data-password-toggle="setup-password" aria-label="Show password"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-eye"></use></svg></button></span></label>
@@ -112,6 +116,8 @@
               </ol>
               <a id="token-help-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">Open GitHub token settings ↗</a>
             </details>
+            <button type="button" class="primary-action" id="check-token">Verify GitHub access →</button>
+            <button type="button" class="panel-link" id="change-token" hidden>← Change token</button>
             <label class="check-field"><input id="setup-confirm-owner" type="checkbox" required /><span>I understand this vault is stored on this device and can be reset without deleting published music.</span></label>
             <button id="setup-submit" class="primary-action" type="submit"><span>Secure this device</span><span class="icon-frame"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-arrow-right"></use></svg></span></button>
             <p class="auth-footnote">Setup must be repeated once on each new phone or computer you authorize.</p>
@@ -128,7 +134,7 @@
               <div id="login-error" class="form-error" role="alert" hidden></div>
               <label class="field"><span>Username</span><input id="login-username" autocomplete="username" required /></label>
               <label class="field"><span>Password</span><span class="password-field"><input id="login-password" type="password" autocomplete="current-password" required /><button class="icon-only-button" type="button" data-password-toggle="login-password" aria-label="Show password"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-eye"></use></svg></button></span></label>
-              <button id="login-submit" class="primary-action" type="submit"><span>Unlock console</span><span class="icon-frame"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-arrow-right"></use></svg></span></button>
+              <button id="login-submit" class="primary-action" type="submit"><span>Unlock Studio</span><span class="icon-frame"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-arrow-right"></use></svg></span></button>
             </form>
             <div class="login-actions"><button id="reset-from-login" type="button">Reset this device</button><a href="../">Return to public player</a></div>
           </div>
@@ -147,6 +153,8 @@
               <button type="button" data-admin-panel="artwork"><span class="icon-frame"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-image"></use></svg></span><span>Artwork</span><b id="artwork-count-badge">0</b></button>
               <button type="button" data-admin-panel="upload"><span class="icon-frame"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-upload"></use></svg></span><span>New release</span></button>
               <button type="button" data-admin-panel="releases"><span class="icon-frame"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-music"></use></svg></span><span>Manage music</span><b id="release-count-badge">0</b></button>
+              <button type="button" data-admin-panel="characters"><span class="icon-frame"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-image"></use></svg></span><span>Characters</span></button>
+              <button type="button" data-admin-panel="timing"><span class="icon-frame"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-clock"></use></svg></span><span>Lyric Studio</span></button>
               <button type="button" data-admin-panel="branding" hidden><span class="icon-frame"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-refresh"></use></svg></span><span>App updates</span></button>
               <p class="section-label account-label">ACCOUNT</p>
               <button type="button" data-admin-panel="security"><span class="icon-frame"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-shield"></use></svg></span><span>Security</span></button>
@@ -161,6 +169,47 @@
               <div class="publish-health"><span><i></i> OWNER VERIFIED</span><strong id="catalog-health">Catalog ready</strong></div>
             </section>
 
+            <section class="admin-panel" data-panel="characters" hidden>
+              <div class="s-grid">
+                <article class="s-card"><p class="section-label">CHARACTER LIBRARY</p><h2>Choose a profile</h2>
+                  <label>Search by name or alias<input id="cast-find" type="search" placeholder="Try Ultima or Violet"></label>
+                  <button type="button" id="new-person">＋ New character</button><div id="cast-library"></div>
+                </article>
+                <form id="cast-form" class="s-card">
+                  <p class="section-label">PUBLIC PROFILE</p><div id="cast-face"></div>
+                  <label>Character name<input id="cast-name" required maxlength="64" pattern="[^,]+"></label>
+                  <label>Anime or series<input id="cast-anime" maxlength="80"></label>
+                  <label>Search aliases<input id="cast-alias" maxlength="140"></label>
+                  <label>Lyric colour<input type="color" id="cast-color"></label>
+                  <label>New portrait or logo<input type="file" accept="image/png,image/jpeg,image/webp" id="cast-art"></label>
+                  <p>Preview a square crop. Changes apply to every song featuring this name in Eclipse. Song covers stay as they are.</p>
+                  <button class="s-primary" id="cast-submit">Publish profile</button>
+                </form>
+              </div>
+            </section>
+            <section class="admin-panel" data-panel="timing" hidden>
+              <article class="s-card"><p class="section-label">LIVE CATALOG</p>
+                <label>Choose a released track<select id="sync-track"></select></label>
+                <label>Characters in verse order, separated by commas<input id="sync-names" maxlength="80"></label>
+                <div class="s-actions"><select id="sync-person" aria-label="Character to add"></select><button id="sync-add" type="button">Add to song</button></div>
+                <details><summary>Edit lyrics and section headings</summary>
+                  <label>Use [Verse 1] or [Chorus] on a separate line<textarea id="sync-text" maxlength="30000" rows="8"></textarea></label>
+                  <button id="sync-reset" type="button">Rebuild lines and reset times</button>
+                </details>
+                <label>Import matching LRC<input id="sync-file" type="file" accept=".lrc,.txt"></label>
+                <p>Tap Mark line as each lyric begins. Choose a voice for a line or apply it to the whole section. Unmarked lines must be timed before publishing.</p>
+                <div class="s-deck">
+                  <audio id="sync-player" controls preload="metadata"></audio>
+                  <button id="wave-build" type="button">Load waveform</button>
+                  <canvas id="wave-view" width="960" height="96" style="display:block;width:100%;height:64px;cursor:pointer" hidden aria-label="Audio waveform. Tap to seek or use the player controls."></canvas>
+                  <div class="s-actions"><button id="sync-back">−5 s</button><button id="sync-next">+5 s</button><button id="sync-tap" class="s-primary">Mark line</button><button id="sync-undo">Undo</button></div>
+                  <strong id="sync-note" role="status"></strong>
+                </div>
+                <div id="sync-lines"></div>
+                <div class="s-actions"><button id="sync-export">Export LRC</button><button id="sync-save" class="s-primary">Publish lyrics &amp; cast</button></div>
+                <p>Only lyrics, timings and character names change. Your existing audio and cover stay in place. Export a copy before leaving.</p>
+              </article>
+            </section>
             <section class="admin-panel" data-panel="branding" hidden>
               <button class="panel-link xd-updates-back" type="button" data-admin-panel="security" data-legacy-update-control hidden>Back to Security</button>
               <div class="xd-updates-tabs" role="tablist" aria-label="App update settings">
@@ -169,9 +218,9 @@
               </div>
               <section id="app-updates-versions" class="xd-updates-card" role="tabpanel" aria-labelledby="app-tab-versions">
                 <p class="xd-updates-label">OWNER APP CONTROL</p><h2>Versions &amp; recovery</h2>
-                <p>Choose one of the designs installed in this release. The v21 player and music storage stay in place in both designs. Future code releases still require an installer.</p>
-                <dl class="xd-update-summary"><div><dt>Hosted design</dt><dd id="app-update-current">Checking</dd></div><div><dt>GitHub selection</dt><dd id="app-update-git">Not checked</dd></div><div><dt>Player engine</dt><dd>v21.0.0</dd></div></dl>
-                <div class="xd-update-controls"><label for="app-update-target">Choose an app design<select id="app-update-target"><option value="21.0.0">v21.0.0 · Original</option><option value="21.1.0">v21.1.0 · Anime UI</option></select></label><button id="app-update-review" type="button">Review change</button></div>
+                <p>Switch the hosted appearance. Your music, device drafts and installed app icon stay in place. Studio tools remain available in older designs.</p>
+                <dl class="xd-update-summary"><div><dt>Hosted design</dt><dd id="app-update-current">Checking</dd></div><div><dt>GitHub selection</dt><dd id="app-update-git">Not checked</dd></div><div><dt>Installed build</dt><dd>v22.3.0</dd></div></dl>
+                <div id="s-versions" class="s-actions"></div><div class="xd-update-controls"><label for="app-update-target">Choose an app design<select id="app-update-target"><option value="21.0.0">v21.0.0 · Original</option><option value="21.1.0">v21.1.0 · Anime UI</option><option value="21.2.0">v21.2.0 · Eclipse Sessions</option><option value="22.3.0">v22.3.0 · Xotiic Studio + Eclipse</option></select></label><button id="app-update-review" type="button">Review change</button></div>
                 <div id="app-update-plan" class="xd-update-plan" hidden><h3>Publish design selection</h3><p id="app-update-description"></p><ul><li>Only app-release.json is committed for a design switch.</li><li>Songs, covers, all release states and device workspaces stay in place.</li><li>v21.0.0 restores the original XD badge. Your new logo preference stays saved.</li></ul><div class="xd-update-actions"><button id="app-update-publish" type="button">Publish to GitHub</button><button id="app-update-cancel" type="button">Cancel</button></div></div>
                 <p id="app-update-feedback" class="xd-update-feedback" role="status" aria-live="polite">Unlock the console, then review a change.</p>
                 <p><a class="xd-update-recovery-link" href="../app-updates/recovery.html">Open independent recovery page</a> · <a class="xd-update-recovery-link" href="https://github.com/X-S-M-X/Xotiic-Songs/actions" target="_blank" rel="noreferrer">Deployment status</a></p>
@@ -198,13 +247,16 @@
             </section>
 
             <section class="admin-panel" data-panel="overview">
+              <div class="s-actions"><button class="s-primary" type="button" data-admin-panel="upload">＋ New release</button><a href="../">Open player ↗</a></div>
               <div class="overview-metrics" aria-label="Catalog status summary">
                 <article><span>LIVE NOW</span><strong id="overview-live">0</strong><small>public releases</small></article>
                 <article><span>SCHEDULED</span><strong id="overview-scheduled">0</strong><small>upcoming releases</small></article>
-                <article><span>DRAFTS</span><strong id="overview-drafts">0</strong><small>hidden works</small></article>
+                <article><span>DRAFTS</span><strong id="overview-drafts">0</strong><small>on public GitHub</small></article>
                 <article><span>ARTWORK</span><strong id="overview-concepts">0</strong><small>local concepts</small></article>
                 <article><span>ARCHIVED</span><strong id="overview-archived">0</strong><small>recoverable releases</small></article>
               </div>
+              <div class="s-grid"><article class="panel-card"><p class="section-label">CATALOG</p><h2>Recent releases</h2><div id="s-recent"></div></article>
+                <article class="panel-card"><p class="section-label">CALENDAR</p><h2>Upcoming</h2><div id="s-calendar"></div></article></div>
               <div class="overview-grid">
                 <article class="panel-card overview-next-card">
                   <div class="panel-heading"><div><p class="section-label">NEXT RELEASE</p><h2>Schedule</h2></div><button type="button" class="panel-link" data-admin-panel="releases">Manage all</button></div>
@@ -259,6 +311,10 @@
             </section>
 
             <section class="admin-panel" data-panel="upload" hidden>
+              <article class="s-card"><p class="section-label">PRIVATE DRAFTS</p><h2>On this device</h2>
+                <p>Save an encrypted copy with any files already selected. Each save creates a new copy. These stay in this browser and require the same Studio login. Clearing site data deletes them. Keep your originals.</p>
+                <div class="s-actions"><button type="button" id="private-mode">Use draft mode</button><button type="button" id="save-device" class="s-primary">Save device copy</button><small id="device-count"></small></div><div id="device-entries"></div>
+                <p>Form autosave and workspace backups store plain text locally. Choose draft mode before entering details to turn off form autosave. Only publishing or scheduling sends files to public GitHub.</p></article>
               <nav class="release-stepper" aria-label="New release steps">
                 <button class="active" type="button" data-release-step-button="artwork"><span>1</span><strong>Artwork</strong><small>Square cover</small></button>
                 <button type="button" data-release-step-button="audio"><span>2</span><strong>Audio</strong><small>Final MP3</small></button>
@@ -319,13 +375,13 @@
                     <fieldset class="release-mode-selector">
                       <legend>Release visibility</legend>
                       <label><input type="radio" name="release-mode" value="published" checked /><span><strong>Publish now</strong><small>Use today automatically.</small></span></label>
-                      <label><input type="radio" name="release-mode" value="scheduled" /><span><strong>Schedule</strong><small>Go live at an exact time.</small></span></label>
-                      <label><input type="radio" name="release-mode" value="draft" /><span><strong>Draft</strong><small>Keep completely hidden.</small></span></label>
+                      <label><input type="radio" name="release-mode" value="scheduled" /><span><strong>Schedule</strong><small>Files public now.</small></span></label>
+                      <label><input type="radio" name="release-mode" value="draft" /><span><strong>Draft</strong><small>This device only.</small></span></label>
                     </fieldset>
                     <div id="schedule-fields" class="schedule-fields" hidden><label class="field"><span>Release date and time</span><input id="release-schedule" type="datetime-local" /><small id="release-timezone-copy">Uses this device's current timezone.</small></label></div>
                     <input id="release-date" type="hidden" />
                     <button id="review-release" class="primary-action" type="submit"><span>Review release</span><span class="icon-frame"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-arrow-right"></use></svg></span></button>
-                    <p class="publish-note">The MP3, cover and catalog are committed together. Listeners never see a half-finished release.</p>
+                    <p class="publish-note">Publishing and scheduling immediately upload the MP3, cover and lyrics to public GitHub. Drafts stay here.</p>
                   </div>
                 </div>
 
@@ -341,7 +397,7 @@
                       <label class="field"><span>Genre</span><input id="release-genre" required maxlength="60" value="Anime J-Rock" /></label>
                       <label class="field"><span>Franchise <small>optional</small></span><input id="release-franchise" maxlength="80" placeholder="e.g. Tensura" /></label>
                       <label class="field"><span>Mood <small>optional</small></span><input id="release-mood" maxlength="60" placeholder="e.g. Cinematic battle" /></label>
-                      <label class="field"><span>Character <small>optional</small></span><input id="release-character" maxlength="80" placeholder="e.g. Rimuru Tempest" /></label>
+                      <label class="field"><span>Character <small>optional</small></span><input id="release-character" list="cast-suggestions" maxlength="80" placeholder="e.g. Rimuru Tempest" /></label>
                       <label class="field"><span>Energy <small>optional</small></span><select id="release-energy"><option value="">Not set</option><option>Low</option><option>Medium</option><option>High</option></select></label>
                       <label class="field"><span>Vocal style <small>optional</small></span><input id="release-vocal-style" maxlength="60" placeholder="e.g. Anime rock duet" /></label>
                       <label class="field"><span>Performance <small>optional</small></span><select id="release-performance"><option value="">Not set</option><option>Solo</option><option>Versus</option><option>Collaboration</option></select></label>
@@ -368,7 +424,7 @@
 
             <section class="admin-panel" data-panel="releases" hidden>
               <div class="manage-toolbar"><div><p class="section-label">CATALOG CONTROL</p><h2>Your releases</h2></div><button id="refresh-catalog" type="button"><span class="icon-frame"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-refresh"></use></svg></span><span>Refresh</span></button></div>
-              <div class="private-preview-notice"><span><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-play"></use></svg></span><div><strong>Private full-song testing</strong><small>Use Play test on any release below. Draft, scheduled, and archived tracks remain hidden from listeners while you check the complete MP3.</small></div></div>
+              <p class="s-card">Everything in Manage music is stored on public GitHub. Hiding, scheduling or archiving only controls player visibility. For private work, use a device draft under New release.</p><div class="private-preview-notice"><span><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-play"></use></svg></span><div><strong>Private full-song testing</strong><small>Use Play test on any release below. Draft, scheduled, and archived tracks remain hidden from listeners while you check the complete MP3.</small></div></div>
               <div class="release-filters" role="group" aria-label="Filter releases"><button class="active" type="button" data-release-filter="all">All</button><button type="button" data-release-filter="published">Live</button><button type="button" data-release-filter="scheduled">Scheduled</button><button type="button" data-release-filter="draft">Drafts</button><button type="button" data-release-filter="archived">Archived</button></div>
               <div id="catalog-loading" class="loading-card"><span></span><div><strong>Reading the GitHub catalog</strong><p>Checking the latest main branch.</p></div></div>
               <div id="release-list" class="release-list" hidden></div>
@@ -376,6 +432,7 @@
             </section>
 
             <section class="admin-panel" data-panel="security" hidden>
+              <label class="s-card field"><span>Lock inactive Studio after</span><select id="idle-minutes"><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30" selected>30 minutes</option></select></label>
               <article class="panel-card xd-security-updates"><div><p class="section-label">APP CONTROL</p><h2>App updates</h2><p>Switch the installed design or change branding while keeping your music and device workspace.</p></div><button class="secondary-action" type="button" data-admin-panel="branding">Open App updates</button></article>
               <div class="security-grid">
                 <article class="panel-card security-overview"><p class="section-label">DEVICE VAULT</p><div class="security-icon"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-shield"></use></svg></div><h2>Encrypted on this device</h2><p>The GitHub token is protected with your password and remains encrypted whenever the console is locked.</p><dl><div><dt>Encryption</dt><dd>AES-256-GCM</dd></div><div><dt>Key derivation</dt><dd>PBKDF2-SHA256</dd></div><div><dt>Session</dt><dd>30-minute idle lock</dd></div></dl></article>
@@ -488,7 +545,7 @@
           <label class="field"><span>Genre</span><input id="edit-genre" required maxlength="60" /></label>
           <label class="field"><span>Franchise <small>optional</small></span><input id="edit-franchise" maxlength="80" /></label>
           <label class="field"><span>Mood <small>optional</small></span><input id="edit-mood" maxlength="60" /></label>
-          <label class="field"><span>Character <small>optional</small></span><input id="edit-character" maxlength="80" /></label>
+          <label class="field"><span>Character <small>optional</small></span><input id="edit-character" list="cast-suggestions" maxlength="80" /></label>
           <label class="field"><span>Energy <small>optional</small></span><select id="edit-energy"><option value="">Not set</option><option>Low</option><option>Medium</option><option>High</option></select></label>
           <label class="field"><span>Vocal style <small>optional</small></span><input id="edit-vocal-style" maxlength="60" /></label>
           <label class="field"><span>Performance <small>optional</small></span><select id="edit-performance"><option value="">Not set</option><option>Solo</option><option>Versus</option><option>Collaboration</option></select></label>
@@ -496,7 +553,7 @@
           <label class="field field-wide"><span>Similar release IDs <small>optional</small></span><input id="edit-similar" maxlength="300" /></label>
           <label class="field field-wide"><span>Credits <small>optional</small></span><input id="edit-credits" maxlength="500" /></label>
           <label class="check-field metadata-check"><input id="edit-explicit" type="checkbox" /><span>Explicit release</span></label>
-          <label class="field"><span>Visibility</span><select id="edit-status"><option value="published">Published now</option><option value="scheduled">Scheduled</option><option value="draft">Hidden draft</option><option value="archived">Archived</option></select></label>
+          <label class="field"><span>Visibility</span><select id="edit-status"><option value="published">Published now</option><option value="scheduled">Scheduled</option><option value="draft">Hidden in player · public files</option><option value="archived">Archived</option></select></label>
           <label id="edit-schedule-field" class="field" hidden><span>Release date and time</span><input id="edit-schedule" type="datetime-local" /><small id="edit-timezone-copy">Uses this device's current timezone.</small></label>
           <input id="edit-date" type="hidden" />
           <label class="field field-wide"><span>YouTube link <small>optional</small></span><input id="edit-youtube" type="url" maxlength="500" inputmode="url" /></label>
@@ -514,7 +571,7 @@
       <article class="install-help-modal" role="dialog" aria-modal="true" aria-labelledby="install-help-title">
         <button class="modal-close icon-only-button" type="button" data-install-close aria-label="Close"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-close"></use></svg></button>
         <p id="install-help-label" class="section-label">INSTALL ARTIST CONSOLE</p>
-        <h2 id="install-help-title">Add Xotiic Upload to this device</h2>
+        <h2 id="install-help-title">Add Xotiic Studio to this device</h2>
         <div id="install-help-copy"></div>
       </article>
     </div>

@@ -11,8 +11,9 @@
   const logoUrl = logo => new URL(`ui/assets/${logo==='portrait'?'artist.png':`xd-${logo==='anime'?'anime':'classic'}.svg`}`,base).href;
   const apply = value => {
     settings = model.validate(value);
-    const anime = settings.activeVersion === '21.1.0';
+    const anime = settings.activeVersion === '21.1.0' || (['21.2.0','22.3.0'].includes(settings.activeVersion) && location.pathname.includes('/admin/'));
     const root=document.documentElement;
+    root.toggleAttribute('data-studio',settings.activeVersion==='22.3.0' && location.pathname.includes('/admin/'));
     root.dataset.previewUi=anime?'anime':'baseline21'; root.dataset.brandLogo=settings.branding.logo;
     if (anime) {
       for (const file of ['shared.css',location.pathname.includes('/admin/')?'console.css':'player.css']) {

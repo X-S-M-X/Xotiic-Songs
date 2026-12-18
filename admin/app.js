@@ -5,7 +5,7 @@
   const vaultApi = window.XotiicVault;
   const { GitHubPublisher, GitHubError } = window.XotiicGitHub || {};
   if (!config || !vaultApi || !GitHubPublisher) {
-    document.body.textContent = "Xotiic Upload could not start. Required files are missing.";
+    document.body.textContent = "Xotiic Studio could not start. Required files are missing.";
     return;
   }
 
@@ -217,7 +217,7 @@
       ? [{ src: new URL(track.coverUrl, location.href).href, sizes: "512x512" }]
       : [];
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: track.title, artist: track.artist, album: "Xotiic Upload private preview", artwork });
+      navigator.mediaSession.metadata = new MediaMetadata({ title: track.title, artist: track.artist, album: "Xotiic Studio private preview", artwork });
       navigator.mediaSession.setActionHandler("play", () => previewAudio().play().catch(() => undefined));
       navigator.mediaSession.setActionHandler("pause", () => previewAudio().pause());
       navigator.mediaSession.setActionHandler("previoustrack", () => skipAdminPreview(-1));
@@ -295,6 +295,7 @@
   }
 
   const setView = (name) => {
+    $("#studio-lock").hidden = name !== "dashboard";
     Object.entries(views).forEach(([key, element]) => { element.hidden = key !== name; });
     window.scrollTo({ top: 0, behavior: "auto" });
   };
@@ -370,8 +371,8 @@
     if (icon) setIcon(icon, installed ? "check" : "download");
     if (button) {
       button.classList.toggle("is-installed", installed);
-      button.setAttribute("aria-label", installed ? "Xotiic Upload is installed" : "Install Xotiic Upload");
-      button.title = installed ? "Already installed. Tap for details" : "Install Xotiic Upload";
+      button.setAttribute("aria-label", installed ? "Xotiic Studio is installed" : "Install Xotiic Studio");
+      button.title = installed ? "Already installed. Tap for details" : "Install Xotiic Studio";
     }
   };
 
@@ -379,8 +380,8 @@
     if (isStandalone() || state.installAccepted || status === "accepted" || status === "installed") {
       return {
         label: "CONSOLE READY",
-        title: status === "accepted" ? "Installation accepted" : "Xotiic Upload is installed",
-        steps: ["Leave the browser and search your Home screen or app list for <strong>Xotiic Upload</strong>.", "Open it from that icon whenever you need to publish a song."],
+        title: status === "accepted" ? "Installation accepted" : "Xotiic Studio is installed",
+        steps: ["Leave the browser and search your Home screen or app list for <strong>Xotiic Studio</strong>.", "Open it from that icon whenever you need to publish a song."],
         note: "The encrypted owner setup is stored separately in each browser/app installation. Complete setup once inside the installed console if it asks again.",
       };
     }
@@ -397,21 +398,21 @@
         label: "INSTALL ON SAMSUNG INTERNET",
         title: "Add the console to your Galaxy",
         steps: ["Open the Samsung Internet menu <strong>☰</strong>.", "Tap <strong>Add page to</strong>.", "Choose <strong>Home screen</strong> or <strong>Install app</strong>, then confirm."],
-        note: "After it is added, search the Home screen or app list for Xotiic Upload.",
+        note: "After it is added, search the Home screen or app list for Xotiic Studio.",
       };
     }
     if (installDevice.android) {
       return {
         label: "INSTALL ON ANDROID",
         title: "Add the console from your browser",
-        steps: ["Open the browser menu <strong>⋮</strong>.", "Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.", "Confirm, then open Xotiic Upload from the new icon."],
+        steps: ["Open the browser menu <strong>⋮</strong>.", "Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.", "Confirm, then open Xotiic Studio from the new icon."],
         note: "If the option is missing, refresh once and wait a few seconds for the console files to finish saving.",
       };
     }
     return {
       label: "INSTALL ARTIST CONSOLE",
-      title: "Add Xotiic Upload to this device",
-      steps: ["Open this page in Chrome or Microsoft Edge.", "Use the install icon in the address bar or choose <strong>Install Xotiic Upload</strong> from the browser menu.", "Confirm and launch it from your apps."],
+      title: "Add Xotiic Studio to this device",
+      steps: ["Open this page in Chrome or Microsoft Edge.", "Use the install icon in the address bar or choose <strong>Install Xotiic Studio</strong> from the browser menu.", "Confirm and launch it from your apps."],
       note: "Safari on Mac uses File → Add to Dock. The console still works in browsers without installation support.",
     };
   };
@@ -472,10 +473,19 @@
     target.textContent = busy ? label : button.dataset.defaultLabel;
   };
 
+  const idleMinutes = () => Number($("#idle-minutes")?.value) || config.sessionMinutes;
+  $("#idle-minutes")?.addEventListener("change", () => {
+    try { localStorage.setItem("xd.studio.lock", String(idleMinutes())); } catch {}
+    resetIdleTimer();
+  });
+  try {
+    const minutes = localStorage.getItem("xd.studio.lock");
+    if (["5","15","30"].includes(minutes)) $("#idle-minutes").value = minutes;
+  } catch {}
   const resetIdleTimer = () => {
     if (!state.token) return;
     clearTimeout(state.idleTimer);
-    state.idleTimer = setTimeout(() => lockConsole("Console locked after being idle."), config.sessionMinutes * 60 * 1000);
+    state.idleTimer = setTimeout(() => lockConsole("Console locked after being idle."), idleMinutes() * 60 * 1000);
   };
 
   const lockConsole = (message = "") => {
@@ -509,7 +519,7 @@
     resetIdleTimer();
     await loadCatalog({ silent: false }).catch(() => undefined);
     const requestedPanel = new URLSearchParams(location.search).get("panel");
-    selectAdminPanel(["overview", "artwork", "upload", "releases", "security", "branding"].includes(requestedPanel) ? requestedPanel : "overview");
+    selectAdminPanel(["overview", "artwork", "upload", "releases", "security", "branding", "characters", "timing"].includes(requestedPanel) ? requestedPanel : "overview");
   };
 
   const loadCatalog = async ({ silent = false } = {}) => {
@@ -549,6 +559,30 @@
   };
 
   const renderOverview = () => {
+    const recent = $("#s-recent"), calendar = $("#s-calendar");
+    recent.replaceChildren();
+    calendar.replaceChildren();
+    const list = (container, releases) => {
+      for (const song of releases.slice(0, 4)) {
+        const row = document.createElement("button"), image = new Image(), title = document.createElement("strong"), date = document.createElement("small");
+        row.type = "button";
+        row.className = "s-row";
+        image.alt = "";
+        image.src = releaseAssetUrl(song, song.cover);
+        title.textContent = song.title;
+        date.textContent = container === calendar ? formatReleaseMoment(song) : effectiveStatus(song);
+        row.append(image, title, date);
+        row.onclick = () => { selectAdminPanel("releases"); openReleaseEditor(song.id); };
+        container.append(row);
+      }
+    };
+    const sorted = [...state.releases].sort((a,b) => releaseTimestamp(b) - releaseTimestamp(a));
+    list(recent, sorted.filter(r => effectiveStatus(r) === "published"));
+    list(calendar, sorted.filter(r => effectiveStatus(r) === "scheduled").reverse());
+    if (!calendar.childElementCount) calendar.textContent = "No scheduled releases.";
+    $("#dashboard-view").dataset.owner = $("#owner-name").textContent;
+    if (!$('[data-panel="overview"]').hidden) $("#dashboard-title").textContent = "Welcome back, " + $("#owner-name").textContent;
+
     const statuses = state.releases.map((release) => effectiveStatus(release));
     $("#overview-live").textContent = String(statuses.filter((status) => status === "published").length);
     $("#overview-scheduled").textContent = String(statuses.filter((status) => status === "scheduled").length);
@@ -685,7 +719,11 @@
   const selectAdminPanel = (name) => {
     $$('[data-panel]').forEach((panel) => { panel.hidden = panel.dataset.panel !== name; });
     $$('[data-admin-panel]').forEach((button) => button.classList.toggle("active", button.dataset.adminPanel === name));
+    const activeTab = $(".dashboard-nav nav button.active");
+    if (activeTab && window.innerWidth <= 720) activeTab.scrollIntoView({block:"nearest",inline:"center"});
     const headings = {
+      characters: ["Characters","Choose the portraits, search aliases and colours listeners see."],
+      timing: ["Lyric Studio","Time the words and choose who sings each verse."],
       overview: ["Release overview", "See what is live, scheduled, drafted, and ready for your next move."],
       artwork: ["Artwork Vault", "Store square covers and working song ideas now, then attach the final MP3 later."],
       upload: ["Publish a new release", "Upload the final MP3 and square artwork from this device."],
@@ -762,7 +800,7 @@
     const audioReady = Boolean(state.audioFile && state.audioDuration);
     const coverReady = Boolean(state.coverFile && state.coverObjectUrl);
     const mode = selectedReleaseMode();
-    const visibility = mode === "published" ? "Publishes now" : mode === "scheduled" ? "Scheduled release" : "Hidden draft";
+    const visibility = mode === "published" ? "Publishes now" : mode === "scheduled" ? "Scheduled release" : "Device draft";
     $("#summary-title").textContent = title || "Waiting for release details";
     $("#summary-meta").textContent = audioReady && coverReady
       ? `${formatDuration(state.audioDuration)} · ${visibility}`
@@ -779,6 +817,12 @@
   };
 
   const updateReleaseMode = () => {
+    if (selectedReleaseMode() === "draft") {
+      clearTimeout(state.draftTimer);
+      $("#metadata-save-state").textContent = "SAVE A DEVICE COPY";
+    }
+    $("#private-mode").textContent = selectedReleaseMode() === "draft" ? "Draft mode on" : "Use draft mode";
+    $("#private-mode").disabled = selectedReleaseMode() === "draft";
     const scheduled = selectedReleaseMode() === "scheduled";
     $$(".release-mode-selector label").forEach((label) => label.classList.toggle("is-selected", Boolean(label.querySelector("input")?.checked)));
     $("#schedule-fields").hidden = !scheduled;
@@ -806,7 +850,7 @@
   };
 
   const saveReleaseDraft = () => {
-    if (state.suppressDraftSave) return;
+    if (state.suppressDraftSave || selectedReleaseMode() === "draft") return;
     const mode = selectedReleaseMode();
     const draft = {
       version: 3,
@@ -851,6 +895,10 @@
   const scheduleReleaseDraftSave = (event) => {
     if (state.suppressDraftSave || event?.target?.matches?.('input[type="file"], #release-duration, #release-date')) return;
     clearTimeout(state.draftTimer);
+    if (selectedReleaseMode() === "draft") {
+      $("#metadata-save-state").textContent = "SAVE A DEVICE COPY";
+      return;
+    }
     $("#metadata-save-state").textContent = "SAVING...";
     state.draftTimer = setTimeout(saveReleaseDraft, 420);
   };
@@ -1039,15 +1087,16 @@
   const openReview = () => {
     if (!validateReleaseForm()) return;
     state.pendingRelease = buildPendingRelease();
+    $("#review-title").textContent = state.pendingRelease.status === "draft" ? "Save on this device?" : "Ready to publish?";
     $("#review-song-title").textContent = state.pendingRelease.title;
     $("#review-song-meta").textContent = `${state.pendingRelease.artist} · ${state.pendingRelease.collection || state.pendingRelease.releaseType || state.pendingRelease.album} · ${formatDuration(state.pendingRelease.duration)}`;
     $("#review-file-meta").textContent = `${state.audioFile.name} · ${formatBytes(state.audioFile.size)}`;
     $("#review-visibility").textContent = state.pendingRelease.status === "published"
       ? "This release will become public after GitHub Pages finishes its deployment."
       : state.pendingRelease.status === "scheduled"
-        ? `This release stays hidden until ${formatReleaseMoment(state.pendingRelease)}, then appears automatically.`
-        : "This release will be uploaded as a hidden draft and will not appear in the public player.";
-    $("#publish-release").querySelector("span").textContent = state.pendingRelease.status === "published" ? "Publish to GitHub" : state.pendingRelease.status === "scheduled" ? "Schedule on GitHub" : "Save draft to GitHub";
+        ? `Files go to public GitHub now. The player hides this release until ${formatReleaseMoment(state.pendingRelease)}, then appears automatically.`
+        : "Only an encrypted copy on this device will be saved.";
+    $("#publish-release").querySelector("span").textContent = state.pendingRelease.status === "published" ? "Publish to GitHub" : state.pendingRelease.status === "scheduled" ? "Schedule on GitHub" : "Save on device";
     const cover = $("#review-cover");
     cover.style.backgroundImage = `url(${JSON.stringify(state.coverObjectUrl).slice(1, -1)})`;
     cover.textContent = "";
@@ -1069,6 +1118,11 @@
   const publishPendingRelease = async () => {
     if (!state.pendingRelease || state.busy) return;
     const pendingStatus = state.pendingRelease.status;
+    if (pendingStatus === "draft") {
+      $("#review-modal").hidden = true;
+      state.pendingRelease = null;
+      return saveDeviceCopy();
+    }
     state.busy = true;
     $("#review-modal").hidden = true;
     $("#progress-modal").hidden = false;
@@ -1086,7 +1140,7 @@
       await new Promise((resolve) => setTimeout(resolve, 650));
       $("#progress-modal").hidden = true;
       resetReleaseForm({ clearDraft: true });
-      showToast(pendingStatus === "scheduled" ? "Release scheduled. It will appear automatically at the chosen time." : pendingStatus === "draft" ? "Draft saved privately in the catalog." : "Release committed. GitHub Pages will update the player shortly.");
+      showToast(pendingStatus === "scheduled" ? "Release scheduled. It will appear automatically at the chosen time." : "Release committed. GitHub Pages will update the player shortly.");
     } catch (error) {
       $("#progress-modal").hidden = true;
       showToast(friendlyError(error), "error");
@@ -1226,6 +1280,10 @@
     const description = $("#edit-description").value.trim();
     const lyrics = $("#edit-lyrics").value.trim();
     if (description) next.description = description; else delete next.description;
+    if (next.lyricSync && (lyrics !== (previous.lyrics || "").trim() || state.editAudioFile || character !== (previous.character || ""))) {
+      if (!confirm("Changing the lyrics, audio or characters clears published line timing. Continue?")) return;
+      delete next.lyricSync;
+    }
     if (lyrics) next.lyrics = lyrics; else delete next.lyrics;
     if (collection) next.collection = collection; else delete next.collection;
     if (trackNumber) next.trackNumber = trackNumber; else delete next.trackNumber;
@@ -1251,6 +1309,7 @@
       const result = await state.publisher.updateRelease({
         id: previous.id,
         release: next,
+        expected: previous,
         audioFile: state.editAudioFile,
         coverFile: state.editCoverFile,
         onStep: updateProgress,
@@ -1277,9 +1336,128 @@
     }
   };
 
+  let deviceStore = null;
+  const draftInputs = () => $$("#release-form [id]").filter(node =>
+    node.matches("textarea, select, input:not([type=file],[type=radio])") && node.id !== "release-duration");
+  const localError = error => showToast(error.name === "QuotaExceededError" ? "Storage full. Your draft was not saved." : (error.message || "Device storage unavailable."), "error");
+  const loadSnapshots = async () => {
+    const store = deviceStore;
+    if (!store) return;
+    const entries = await store.list();
+    if (store !== deviceStore) return;
+    const list = $("#device-entries");
+    list.replaceChildren();
+    $("#device-count").textContent = entries.length + " on device";
+    for (const entry of entries) {
+      const row = document.createElement("div"), title = document.createElement("strong");
+      row.className = "s-actions";
+      title.textContent = (entry.values["release-title"] || "Untitled") + " · " + new Date(entry.updated).toLocaleString();
+      row.append(title);
+      const action = (label, fn) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.onclick = () => fn().catch(localError);
+        row.append(button);
+      };
+      action("Open", async () => {
+        if (!confirm("Replace this form with the saved copy? Save any current changes first.")) return;
+        const files = await store.files(entry);
+        if (store !== deviceStore) return;
+        resetReleaseForm({clearDraft:true});
+        for (const input of draftInputs()) {
+          if (Object.hasOwn(entry.values,input.id)) input[input.type === "checkbox" ? "checked" : "value"] = entry.values[input.id];
+        }
+        state.idTouched = Boolean($("#release-id").value);
+        $("input[name=release-mode][value=draft]").checked = true;
+        updateReleaseMode();
+        for (const [id,file] of Object.entries(files)) {
+          const input = document.getElementById(id), transfer = new DataTransfer();
+          transfer.items.add(file);
+          input.files = transfer.files;
+          input.dispatchEvent(new Event("change",{bubbles:true}));
+        }
+        $("#release-lyrics").dispatchEvent(new Event("input",{bubbles:true}));
+        updateReleaseSummary();
+        showToast("Opened a copy. Select Publish or Schedule when ready.");
+      });
+      action("Delete", async () => {
+        if (!confirm("Permanently delete this device copy and its attached files?")) return;
+        await store.remove(entry.id);
+        await loadSnapshots();
+      });
+      list.append(row);
+    }
+  };
+  const saveDeviceCopy = async () => {
+    if (state.busy || !state.token) return;
+    if (!deviceStore) return showToast("Device storage unavailable. Nothing uploaded.","error");
+    if (($("#audio-file").files.length && !state.audioFile) || ($("#cover-file").files.length && !state.coverFile)) return showToast("Wait for the selected files to finish checking.","error");
+    const values = Object.fromEntries(draftInputs().map(node=>[node.id,node.type === "checkbox" ? node.checked : node.value]));
+    state.busy = true;
+    try {
+      await deviceStore.save(values,{"audio-file":state.audioFile,"cover-file":state.coverFile});
+      await loadSnapshots();
+      showToast("Encrypted copy saved on this device.");
+    } catch (error) { localError(error); }
+    finally { state.busy = false; }
+  };
+  $("#save-device").onclick = saveDeviceCopy;
+  $("#private-mode").onclick = () => {
+    $("input[name=release-mode][value=draft]").click();
+    showToast("Draft mode on. Use Save device copy to keep your changes.");
+  };
+  window.addEventListener("xotiic:adminlocked", () => {
+    deviceStore?.close();
+    deviceStore = null;
+    $("#device-entries").replaceChildren();
+    $("#device-count").textContent = "";
+    if (selectedReleaseMode() === "draft") resetReleaseForm();
+  });
+  const startDevice = async (username,password) => {
+    try {
+      deviceStore = await openDeviceDrafts(username,password);
+      await loadSnapshots();
+    } catch {
+      $("#device-count").textContent = "Storage unavailable";
+      showToast("Private drafts unavailable here. Check browser storage.","error");
+    }
+  };
+
+  const ownerStep = verified => {
+    const form = $("#setup-form");
+    for (const label of form.querySelectorAll(":scope > label")) {
+      const token = label.contains($("#setup-token"));
+      label.hidden = token ? verified : !verified;
+      if (!token) label.querySelector("input").disabled = !verified;
+    }
+    $("#owner-step").textContent = verified ? "02 / 02" : "01 / 02";
+    $("#setup-form h2").textContent = verified ? "Create your login" : "Connect GitHub";
+    $(".token-help").hidden = $("#check-token").hidden = verified;
+    $("#change-token").hidden = $("#setup-submit").hidden = !verified;
+    setFormError("#setup-error");
+  };
+  ownerStep(false);
+  $("#change-token").onclick = () => ownerStep(false);
+  $("#check-token").onclick = async () => {
+    const field = $("#setup-token"), button = $("#check-token");
+    if (!field.reportValidity() || button.disabled) return;
+    const token = field.value.trim();
+    button.disabled = true;
+    button.textContent = "Checking access…";
+    try {
+      await makePublisher(token).verifyOwner();
+      if (field.value.trim() !== token) return;
+      ownerStep(true);
+      $("#setup-username").focus();
+    } catch (error) { setFormError("#setup-error", friendlyError(error)); }
+    finally { button.disabled = false; button.textContent = "Verify GitHub access →"; }
+  };
+
   const setup = async (event) => {
     event.preventDefault();
     if (state.busy) return;
+    if (!$("#check-token").hidden) return $("#check-token").click();
     const username = $("#setup-username").value.trim();
     const password = $("#setup-password").value;
     const confirm = $("#setup-confirm").value;
@@ -1301,6 +1479,8 @@
       state.token = token;
       state.publisher = publisher;
       $("#setup-form").reset();
+      ownerStep(false);
+      await startDevice(username,password);
       await enterDashboard(username);
       showToast("Owner vault created and GitHub connected.");
     } catch (error) {
@@ -1332,6 +1512,7 @@
       state.token = token;
       state.publisher = publisher;
       $("#login-password").value = "";
+      await startDevice(vault.username,password);
       await enterDashboard(vault.username);
     } catch (error) {
       setFormError("#login-error", friendlyError(error));
@@ -1373,7 +1554,7 @@
   };
 
   const resetVault = () => {
-    const confirmed = window.confirm("Reset owner access on this device? Published music will stay online.");
+    const confirmed = window.confirm("Reset owner access on this device? Private drafts will need the same username and password again. Published music stays online.");
     if (!confirmed) return;
     vaultApi.clearVault();
     resetReleaseForm({ clearDraft: true });
@@ -1414,7 +1595,7 @@
       $("#login-username").value = vault.username;
       lockConsole("Encrypted vault restored. Enter its username and password to verify it.");
     } catch {
-      showToast("That file is not a valid Xotiic Upload vault backup.", "error");
+      showToast("That file is not a valid Xotiic Studio vault backup.", "error");
     } finally {
       $("#import-vault-file").value = "";
     }
@@ -1462,6 +1643,7 @@
   $("#release-form").addEventListener("change", scheduleReleaseDraftSave);
   $("#edit-release-form").addEventListener("submit", saveReleaseEdit);
   $("#publish-release").addEventListener("click", publishPendingRelease);
+  $("#studio-lock").onclick = () => lockConsole("Studio locked.");
   $("#logout-button").addEventListener("click", () => lockConsole("Console locked."));
   $("#reset-from-login").addEventListener("click", resetVault);
   $("#reset-vault-button").addEventListener("click", resetVault);
@@ -1492,6 +1674,7 @@
     }
     try {
       const duration = await readAudioDuration(file);
+      if (event.target.files?.[0] !== file) return;
       state.audioFile = file;
       state.audioDuration = duration;
       $("#release-duration").value = formatDuration(duration);
@@ -1529,6 +1712,7 @@
     }
     try {
       const prepared = await prepareCoverFile(file);
+      if (event.target.files?.[0] !== file) { URL.revokeObjectURL(prepared.url); return; }
       if (state.coverObjectUrl) URL.revokeObjectURL(state.coverObjectUrl);
       state.coverFile = prepared.file;
       state.coverWidth = prepared.width;
@@ -1578,6 +1762,7 @@
     }
     try {
       const prepared = await prepareCoverFile(file);
+      if (event.target.files?.[0] !== file) { URL.revokeObjectURL(prepared.url); return; }
       state.editCoverFile = prepared.file;
       URL.revokeObjectURL(prepared.url);
       $("#edit-cover-copy").textContent = `${prepared.file.name} · ${prepared.width} × ${prepared.height} · ${formatBytes(prepared.file.size)}${prepared.optimized ? " · Optimized" : ""}`;
@@ -1602,7 +1787,7 @@
   $("#edit-status").addEventListener("change", updateEditScheduleVisibility);
   $("#copy-diagnostics").addEventListener("click", async () => {
     const diagnostics = [
-      "Xotiic Upload diagnostics",
+      "Xotiic Studio diagnostics",
       `Generated: ${new Date().toISOString()}`,
       `Catalog format: ${$("#diagnostics-catalog").textContent}`,
       `Releases: ${state.releases.length}`,
@@ -1703,7 +1888,7 @@
     state.installPrompt = null;
     state.installAccepted = true;
     updateInstallButton();
-    showToast("Installed. Open Xotiic Upload from your Home screen or apps.");
+    showToast("Installed. Open Xotiic Studio from your Home screen or apps.");
   });
   window.addEventListener("pageshow", updateInstallButton);
   window.addEventListener("beforeunload", releasePreviewObjectUrl);
@@ -1714,7 +1899,7 @@
   }
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) state.hiddenAt = Date.now();
-    else if (state.token && state.hiddenAt && Date.now() - state.hiddenAt > config.sessionMinutes * 60 * 1000) lockConsole("Console locked while away.");
+    else if (state.token && state.hiddenAt && Date.now() - state.hiddenAt > idleMinutes() * 60 * 1000) lockConsole("Console locked while away.");
     state.hiddenAt = 0;
   });
 
@@ -1754,7 +1939,20 @@
   }
 
   globalThis.XotiicAdmin = Object.freeze({
-    version: "21.0.0",
+    version: "21.0.0", // Public extension API version
+    studioVersion: "22.3.0",
+    liveSongs: () => structuredClone(state.releases.filter(song => effectiveStatus(song) === "published")),
+    releaseAssetUrl,
+    saveLyrics: async (previous, changes) => {
+      if (effectiveStatus(previous) !== "published") throw Error("Select a live song.");
+      const {lyrics, character, lyricSync} = changes;
+      const release = {...previous, lyrics, character, lyricSync};
+      const result = await globalThis.XotiicAdmin.withAppUpdateSession((publisher,active) =>
+        publisher.updateRelease({id:previous.id, release, expected:previous, active}));
+      state.releases = result.releases;
+      renderReleases();
+      return structuredClone(release);
+    },
     isUnlocked: () => Boolean(state.publisher && state.token),
     withAppUpdateSession: async (action) => {
       if (!state.publisher || !state.token) throw new Error("Unlock the Artist Console first.");
