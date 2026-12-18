@@ -2288,12 +2288,12 @@ for(const [key,name] of scenes){
  $('.ec-options').append(b); b.onclick=()=>applyScene(key,true);
 }
 function applyScene(key,save=false) {
- root.dataset.scene=(scenes.some(entry=>entry[0]===key)||/^face-([0-9]|[12][0-9]|3[0-5])$/.test(key))?key:'duo';
+ root.dataset.scene=(scenes.some(entry=>entry[0]===key)||(/^face-(0|[1-9]\d*)$/.test(key)&&Number(key.slice(5))<castNames.length))?key:'duo';
  if(save)syncHero();
  $$('.ec-choice').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===root.dataset.scene)));
  if(save)try{localStorage.setItem('eclipse-scene',root.dataset.scene)}catch{}
 }
-try{applyScene(localStorage.getItem('eclipse-scene'))}catch{applyScene('duo')}
+
 $('#appearance-reset').addEventListener('click',()=>applyScene('duo',true));
 $('.discover-toolbar').before(el('label','ec-field ec-find',iconMarkup('search')+'<input id="discover-search" type="search" aria-label="Filter releases" placeholder="Filter songs, characters or anime">'));
 $('#discover-search').oninput=e=>{discoverQuery=e.target.value;renderDiscover()};
@@ -2338,6 +2338,13 @@ const extra=globalThis.XotiicCredits||{};
 Object.assign(aliases,extra.credits);
 const castNames='Monkey D. Luffy|Rimuru Tempest|Ainz Ooal Gown|Makoto Misumi|Cid Kagenou|Goku|Madara Uchiha|Veldora Tempest|Milim Nava|Gilgamesh|Orihime Inoue|Ichigo Kurosaki|Yuuki Kagurazaka|Sōsuke Aizen|Asta|Rudeus Greyrat|Carrera|Ultima|Diablo|Sung Jinwoo|Pain|Donquixote Doflamingo|Shion|Will Serfort|Souei|Minato Namikaze|Yami Sukehiro|Roronoa Zoro|All For One|Subaru Natsuki|Kazuma Satou|Feldway|Michael|Rudra|Dino|Testarossa'.split('|');
 const castColors='ff8579 71e1ff d7a4ff 71f4d6 bf94ff ffb86b ff808c 80bcff ff98ca ffdb74 ffbc97 ffa563 76efbc b9a5ff ff7684 99ed88 ffd85a f883ee ff6f83 b493ff ffa362 ff91c5 d7afff 67e8b3 74bbff ffe27a cb9eff 8feb90 ff8795 ffba76 79f0b8 acdaff ff9490 ffd878 c0b2ff ff93ac'.split(' ');
+const tiles=new Map();
+for(const [name,hex,sheet,tile] of extra.portraits||[]){
+ castNames.push(name);
+ castColors.push(hex);
+ tiles.set(name,sheet*9+tile);
+}
+for(const [name,sheet,tile] of extra.refreshed||[])tiles.set(name,sheet*9+tile);
 const profiles=new Map();
 function applyProfiles(items){
  for(const person of items) {
@@ -2351,7 +2358,8 @@ function hueFor(name){return profiles.get(name)?.color|| '#'+(castColors[castNam
 function portrait(name){
  const src=profiles.get(name)?.art;
  if(validPortrait(src))return '<i aria-hidden="true" class="ec-face" style="--face:'+hueFor(name)+';background-size:cover;background-image:url('+src+')"></i>';
- const i=castNames.indexOf(name);
+ if(name==='Will Serfort' && extra.refreshed)return '<i aria-hidden="true" class="ec-face" style="--face:'+hueFor(name)+';background-size:cover;background-image:var(--cast-will)"></i>';
+ const i=tiles.get(name)??castNames.indexOf(name);
  return i<0?'<i class="ec-face ec-initial" aria-hidden="true">'+esc(name.slice(0,1))+'</i>':'<i aria-hidden="true" class="ec-face" style="--face:'+hueFor(name)+';background-image:var(--cast'+Math.floor(i/9)+');background-position:'+i%3*50+'% '+Math.floor((i%9)/3)*50+'%"></i>';
 }
 const namesOf=t=>(fields(t)[0]||'').split(',').map(n=>n.trim()).filter(Boolean);
@@ -2390,6 +2398,7 @@ function eclipseMatches(t,query,scope){const d=docFor(t);return norm(query).spli
 function rank(t,q){const d=docFor(t);return d.title===q?10:d.title.startsWith(q)?8:d.title.includes(q)?7:d.Characters.includes(q)?6:d.Anime.includes(q)?5:1}
 applyProfiles(globalThis.XDProfiles||[]);
 const search=$('.search-modal'), field=$('#search-input'), wrap=$('.search-input-wrap');
+try{applyScene(localStorage.getItem('eclipse-scene'))}catch{applyScene('duo')}
 let scope='All';
 const head=el('header','ec-search-head','<h2>Search</h2>');
 head.append(wrap.querySelector('button')); head.lastChild.setAttribute('aria-label','Close search');

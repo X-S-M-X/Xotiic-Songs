@@ -93,5 +93,16 @@
   'Re:Zero':'rezero starting life in another world', Wistoria:'wand and sword',
   'A Wild Last Boss Appeared!':'yasei no last boss ga arawareta', 'Solo Leveling':'sololeveling'
  };
- globalThis.XotiicCredits = {credits,nicknames,series};
+ // Append only. The order also defines saved character choices on this device.
+ // Each tuple stores the display name, accent, sheet and tile within a 3x3 grid.
+ const portraits = [
+  ['Natsu Dragneel','ff7842',4,0], ['Lucy Heartfilia','ffdf77',4,1], ['Erza Scarlet','ff647b',4,2],
+  ['Gray Fullbuster','69ceff',4,3], ['Bell Cranel','aacfff',4,4], ['Ban','fa7983',4,5],
+  ['Anos Voldigoad','ff4566',4,6], ['Benimaru','ff895c',4,7], ['Beerus','cc85ff',4,8],
+  ['Chat Blanc','99ddff',5,0], ['Chrysalis','df99ff',5,1], ['Choi Jong-In','ff8762',5,2],
+  ['Eren Yeager','7ae5ba',5,7], ['Ken Kaneki','ff6378',5,8], ['Arthur Leywin','7ebaff',5,5]
+ ];
+ // Updated art must keep the original indices used by saved Home selections.
+ const refreshed = [['Feldway',5,3],['Michael',5,4],['Dino',5,6]];
+ globalThis.XotiicCredits = {credits,nicknames,series,portraits,refreshed};
 })();

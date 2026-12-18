@@ -39,6 +39,13 @@ const extra=globalThis.XotiicCredits||{};
 Object.assign(aliases,extra.credits);
 const castNames='Monkey D. Luffy|Rimuru Tempest|Ainz Ooal Gown|Makoto Misumi|Cid Kagenou|Goku|Madara Uchiha|Veldora Tempest|Milim Nava|Gilgamesh|Orihime Inoue|Ichigo Kurosaki|Yuuki Kagurazaka|Sōsuke Aizen|Asta|Rudeus Greyrat|Carrera|Ultima|Diablo|Sung Jinwoo|Pain|Donquixote Doflamingo|Shion|Will Serfort|Souei|Minato Namikaze|Yami Sukehiro|Roronoa Zoro|All For One|Subaru Natsuki|Kazuma Satou|Feldway|Michael|Rudra|Dino|Testarossa'.split('|');
 const castColors='ff8579 71e1ff d7a4ff 71f4d6 bf94ff ffb86b ff808c 80bcff ff98ca ffdb74 ffbc97 ffa563 76efbc b9a5ff ff7684 99ed88 ffd85a f883ee ff6f83 b493ff ffa362 ff91c5 d7afff 67e8b3 74bbff ffe27a cb9eff 8feb90 ff8795 ffba76 79f0b8 acdaff ff9490 ffd878 c0b2ff ff93ac'.split(' ');
+const tiles=new Map();
+for(const [name,hex,sheet,tile] of extra.portraits||[]){
+ castNames.push(name);
+ castColors.push(hex);
+ tiles.set(name,sheet*9+tile);
+}
+for(const [name,sheet,tile] of extra.refreshed||[])tiles.set(name,sheet*9+tile);
 const profiles=new Map();
 function applyProfiles(items){
  for(const person of items) {
@@ -52,7 +59,8 @@ function hueFor(name){return profiles.get(name)?.color|| '#'+(castColors[castNam
 function portrait(name){
  const src=profiles.get(name)?.art;
  if(validPortrait(src))return '<i aria-hidden="true" class="ec-face" style="--face:'+hueFor(name)+';background-size:cover;background-image:url('+src+')"></i>';
- const i=castNames.indexOf(name);
+ if(name==='Will Serfort' && extra.refreshed)return '<i aria-hidden="true" class="ec-face" style="--face:'+hueFor(name)+';background-size:cover;background-image:var(--cast-will)"></i>';
+ const i=tiles.get(name)??castNames.indexOf(name);
  return i<0?'<i class="ec-face ec-initial" aria-hidden="true">'+esc(name.slice(0,1))+'</i>':'<i aria-hidden="true" class="ec-face" style="--face:'+hueFor(name)+';background-image:var(--cast'+Math.floor(i/9)+');background-position:'+i%3*50+'% '+Math.floor((i%9)/3)*50+'%"></i>';
 }
 const namesOf=t=>(fields(t)[0]||'').split(',').map(n=>n.trim()).filter(Boolean);

@@ -74,7 +74,7 @@ test('The service worker caches every versioned Eclipse script, style and portra
  new vm.Script(loader);new vm.Script(player);
  const refs=[...(page+loader).matchAll(/\.\/sessions\/[\w.-]+\?v=[\d.-]+/g)].map(m=>m[0]);
  assert.equal(refs.length,4);
- for(const file of refs.concat([0,1,2,3].map(i=>'./sessions/portraits-'+i+'.webp'))){
+ for(const file of refs.concat("./sessions/will-serfort.webp",[0,1,2,3,4,5].map(i=>'./sessions/portraits-'+i+'.webp'))){
    assert.ok(worker.includes('"'+file+'"'),file);
    assert.ok(read(file.split('?')[0]).length>0);
  }
