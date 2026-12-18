@@ -29,7 +29,7 @@
     <script src="./crypto.js?v=20" defer></script>
     <script src="./github.js?v=22.3.0" defer></script>
     <script src="./device.js?v=22.3.0" defer></script>
-    <script src="./app.js?v=22.3.0-3" defer></script>
+    <script src="./app.js?v=22.3.1" defer></script>
     <script src="./studio.js?v=20" defer></script>
     <script src="./artwork-vault.js?v=21.0.0" defer></script>
     <link rel="stylesheet" href="../app-updates/controls.css?v=1" />
@@ -37,9 +37,10 @@
     <script src="../app-updates/runtime.js?v=22.3.0" defer></script>
     <script src="../app-updates/github-release.js?v=1" defer></script>
     <script src="../app-updates/controls.js?v=1" defer></script>
-    <script src="./cast.js?v=22.3.0-2" defer></script>
+    <script src="../sessions/credits.js?v=22.3.1" defer></script>
+    <script src="./cast.js?v=22.3.1" defer></script>
     <script src="../ui/console.js?v=1" defer></script>
-    <link rel="stylesheet" href="./studio22.css?v=22.3.0-2" />
+    <link rel="stylesheet" href="./studio22.css?v=22.3.1" />
   </head>
   <body>
     <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -158,11 +159,19 @@
               <button type="button" data-admin-panel="branding" hidden><span class="icon-frame"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-refresh"></use></svg></span><span>App updates</span></button>
               <p class="section-label account-label">ACCOUNT</p>
               <button type="button" data-admin-panel="security"><span class="icon-frame"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-shield"></use></svg></span><span>Security</span></button>
+              <button type="button" id="nav-more" aria-haspopup="dialog" aria-controls="studio-more"><span class="icon-frame" aria-hidden="true">•••</span><span>More</span></button>
             </nav>
             <div class="repo-card"><span>CONNECTED REPOSITORY</span><strong>x-s-m-x/<br />Xotiic-Songs</strong><small><i></i> GitHub Pages source</small></div>
             <button id="logout-button" class="logout-button" type="button"><span class="icon-frame"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-lock"></use></svg></span><span>Lock console</span></button>
           </aside>
 
+          <dialog id="studio-more" aria-labelledby="more-heading">
+            <header><h2 id="more-heading">More tools</h2><button type="button" id="more-close" aria-label="Close menu">×</button></header>
+            <button type="button" data-admin-panel="characters">Characters <small>Portraits, aliases and colours</small></button>
+            <button type="button" data-admin-panel="timing">Lyric Studio <small>Sync lines and assign voices</small></button>
+            <button type="button" data-admin-panel="branding">App updates <small>Versions, recovery and logos</small></button>
+            <button type="button" data-admin-panel="security">Security <small>Owner access and auto-lock</small></button>
+          </dialog>
           <div class="dashboard-main">
             <section class="dashboard-header">
               <div><p class="eyebrow"><span></span> ARTIST CONTROL</p><h1 id="dashboard-title">Release overview</h1><p id="dashboard-subtitle">See what is live, scheduled, drafted, and ready for your next move.</p></div>
@@ -219,7 +228,7 @@
               <section id="app-updates-versions" class="xd-updates-card" role="tabpanel" aria-labelledby="app-tab-versions">
                 <p class="xd-updates-label">OWNER APP CONTROL</p><h2>Versions &amp; recovery</h2>
                 <p>Switch the hosted appearance. Your music, device drafts and installed app icon stay in place. Studio tools remain available in older designs.</p>
-                <dl class="xd-update-summary"><div><dt>Hosted design</dt><dd id="app-update-current">Checking</dd></div><div><dt>GitHub selection</dt><dd id="app-update-git">Not checked</dd></div><div><dt>Installed build</dt><dd>v22.3.0</dd></div></dl>
+                <dl class="xd-update-summary"><div><dt>Hosted design</dt><dd id="app-update-current">Checking</dd></div><div><dt>GitHub selection</dt><dd id="app-update-git">Not checked</dd></div><div><dt>Installed build</dt><dd>v22.3.1</dd></div></dl>
                 <div id="s-versions" class="s-actions"></div><div class="xd-update-controls"><label for="app-update-target">Choose an app design<select id="app-update-target"><option value="21.0.0">v21.0.0 · Original</option><option value="21.1.0">v21.1.0 · Anime UI</option><option value="21.2.0">v21.2.0 · Eclipse Sessions</option><option value="22.3.0">v22.3.0 · Xotiic Studio + Eclipse</option></select></label><button id="app-update-review" type="button">Review change</button></div>
                 <div id="app-update-plan" class="xd-update-plan" hidden><h3>Publish design selection</h3><p id="app-update-description"></p><ul><li>Only app-release.json is committed for a design switch.</li><li>Songs, covers, all release states and device workspaces stay in place.</li><li>v21.0.0 restores the original XD badge. Your new logo preference stays saved.</li></ul><div class="xd-update-actions"><button id="app-update-publish" type="button">Publish to GitHub</button><button id="app-update-cancel" type="button">Cancel</button></div></div>
                 <p id="app-update-feedback" class="xd-update-feedback" role="status" aria-live="polite">Unlock the console, then review a change.</p>
@@ -311,10 +320,14 @@
             </section>
 
             <section class="admin-panel" data-panel="upload" hidden>
-              <article class="s-card"><p class="section-label">PRIVATE DRAFTS</p><h2>On this device</h2>
-                <p>Save an encrypted copy with any files already selected. Each save creates a new copy. These stay in this browser and require the same Studio login. Clearing site data deletes them. Keep your originals.</p>
-                <div class="s-actions"><button type="button" id="private-mode">Use draft mode</button><button type="button" id="save-device" class="s-primary">Save device copy</button><small id="device-count"></small></div><div id="device-entries"></div>
-                <p>Form autosave and workspace backups store plain text locally. Choose draft mode before entering details to turn off form autosave. Only publishing or scheduling sends files to public GitHub.</p></article>
+              <article class="s-card" id="device-library">
+                <div class="s-actions"><button type="button" id="private-mode">Use draft mode</button><button type="button" id="save-device" class="s-primary">Save device copy</button></div>
+                <details><summary>Private drafts · <span id="device-count"></span></summary>
+                  <p>Each save makes a new encrypted copy, including selected files. Use the same Studio login on this browser to reopen it. Clearing site data deletes drafts. Keep your originals.</p>
+                  <div id="device-entries"></div>
+                  <p>Use draft mode before entering details to stop plain text form autosave. Workspace backups also contain plain text. Scheduling or publishing uploads files to public GitHub.</p>
+                </details>
+              </article>
               <nav class="release-stepper" aria-label="New release steps">
                 <button class="active" type="button" data-release-step-button="artwork"><span>1</span><strong>Artwork</strong><small>Square cover</small></button>
                 <button type="button" data-release-step-button="audio"><span>2</span><strong>Audio</strong><small>Final MP3</small></button>

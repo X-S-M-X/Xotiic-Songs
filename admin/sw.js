@@ -1,14 +1,15 @@
-const CACHE_NAME = "xotiic-upload-v21-artwork-vault-studio-22.3.0";
+const CACHE_NAME = "xotiic-upload-v21-artwork-vault-studio-22.3.1";
 const SHARED_DB = "xotiic-upload-share-inbox-v1";
 const SHARED_STORE = "files";
 const scoped = (file) => new URL(file, self.registration.scope).href;
 const RELEASE_URL = scoped("../app-release.json");
 const SHELL = [
+  "../sessions/credits.js?v=22.3.1",
   "../sessions/profiles.json",
   "../app-updates/banner.png",
   "./device.js?v=22.3.0",
-  "./cast.js?v=22.3.0-2",
-  "./studio22.css?v=22.3.0-2",
+  "./cast.js?v=22.3.1",
+  "./studio22.css?v=22.3.1",
   "../sessions/portraits-0.webp",
   "../sessions/portraits-1.webp",
   "../sessions/portraits-2.webp",
@@ -43,7 +44,7 @@ const SHELL = [
   "./config.js?v=20",
   "./crypto.js?v=20",
   "./github.js?v=22.3.0",
-  "./app.js?v=22.3.0-3",
+  "./app.js?v=22.3.1",
   "./studio.js?v=20",
   "./artwork-vault.js?v=21.0.0",
   "./manifest.webmanifest?v=22.3.0",

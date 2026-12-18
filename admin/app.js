@@ -716,11 +716,23 @@
     syncPreviewUi();
   };
 
+  const moreMenu = $("#studio-more");
+  const phoneNav = matchMedia("(max-width: 720px)");
+  $("#nav-more").onclick = () => moreMenu.showModal();
+  $("#more-close").onclick = () => moreMenu.close();
+  moreMenu.addEventListener("click", e => { if (e.target === moreMenu) moreMenu.close(); });
+  phoneNav.addEventListener("change", () => moreMenu.close());
+  window.addEventListener("xotiic:adminlocked", () => moreMenu.close());
+
   const selectAdminPanel = (name) => {
+    moreMenu.close();
+    $("#nav-more").classList.toggle("active", ["characters","timing","branding","security"].includes(name));
     $$('[data-panel]').forEach((panel) => { panel.hidden = panel.dataset.panel !== name; });
     $$('[data-admin-panel]').forEach((button) => button.classList.toggle("active", button.dataset.adminPanel === name));
-    const activeTab = $(".dashboard-nav nav button.active");
-    if (activeTab && window.innerWidth <= 720) activeTab.scrollIntoView({block:"nearest",inline:"center"});
+    $$(".dashboard-nav nav [data-admin-panel], #studio-more [data-admin-panel]").forEach(button => {
+      if (button.dataset.adminPanel === name) button.setAttribute("aria-current","page");
+      else button.removeAttribute("aria-current");
+    });
     const headings = {
       characters: ["Characters","Choose the portraits, search aliases and colours listeners see."],
       timing: ["Lyric Studio","Time the words and choose who sings each verse."],
@@ -1398,6 +1410,7 @@
     try {
       await deviceStore.save(values,{"audio-file":state.audioFile,"cover-file":state.coverFile});
       await loadSnapshots();
+      $("#device-library details").open = true;
       showToast("Encrypted copy saved on this device.");
     } catch (error) { localError(error); }
     finally { state.busy = false; }

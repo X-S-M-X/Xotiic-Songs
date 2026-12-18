@@ -25,7 +25,7 @@
     if (['21.2.0','22.3.0'].includes(config?.activeVersion)) {
       let style;
       try {
-        style = await load('./sessions/player.css?v=22.3.0', true);
+        style = await load('./sessions/player.css?v=22.3.1', true);
         root.dataset.eclipse = '';
         for (let sheet = 0; sheet < 4; sheet++) {
           const file = new URL('./sessions/portraits-' + sheet + '.webp', document.baseURI);
@@ -41,7 +41,7 @@
           const custom = await response.json();
           if (Array.isArray(custom)) window.XDProfiles = custom;
         } catch { /* Built-in cast is always available. */ }
-        await load('./sessions/player.js?v=22.3.0');
+        await load('./sessions/player.js?v=22.3.1');
         if (!window.XotiicPlayer) throw new Error('Player failed to start');
       } catch (error) {
         if (window.XotiicPlayer) throw error;

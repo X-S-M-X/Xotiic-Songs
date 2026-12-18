@@ -420,15 +420,21 @@
     return `<span class="playlist-cover-grid count-${entries.length}">${entries.map((track) => `<img src="${escapeHtml(track.cover)}" alt="" loading="lazy" decoding="async" />`).join("")}</span>`;
   };
 
+  const playlistStats = entries => {
+    const seconds = entries.reduce((total,track)=>total+track.duration,0);
+    const hours = Math.floor(seconds/3600), minutes = Math.floor(seconds%3600/60);
+    const length = hours ? hours+"h "+minutes+"m" : minutes ? minutes+" min" : seconds+" sec";
+    return entries.length ? entries.length+" song"+(entries.length===1?"":"s")+" · "+length : "Empty playlist";
+  };
   const playlistCard = (playlist) => {
-    const count = playlistTracks(playlist).length;
+    const entries = playlistTracks(playlist), count=entries.length;
     const active = activeQueuePlaylistId === playlist.id && Boolean(currentTrack) && playlist.trackIds.includes(currentTrack.id);
     const playing = active && isTrackPlaying(currentTrack.id);
     const verb = playing ? "Pause" : active && !audio.ended ? "Resume" : "Play";
     return `<article class="playlist-card${active ? " is-current-playlist" : ""}${playing ? " is-playing" : ""}">
       <button class="playlist-card-main" data-playlist-open="${escapeHtml(playlist.id)}" aria-label="Open ${escapeHtml(playlist.name)}">
         ${playlistArtwork(playlist)}
-        <span class="playlist-card-copy"><strong>${escapeHtml(playlist.name)}</strong><small>${count} song${count === 1 ? "" : "s"} · saved on this device</small></span>
+        <span class="playlist-card-copy"><strong>${escapeHtml(playlist.name)}</strong><small>${playlistStats(entries)}</small></span>
       </button>
       <button class="playlist-card-play icon-only-button${active ? " is-current-playlist" : ""}${playing ? " is-playing" : ""}" data-playlist-play="${escapeHtml(playlist.id)}" data-playlist-action="${escapeHtml(playlist.id)}" aria-label="${verb} ${escapeHtml(playlist.name)}" ${count ? "" : "disabled"}><span data-playlist-play-icon>${iconMarkup(playing ? "pause" : "play")}</span></button>
     </article>`;
@@ -755,6 +761,7 @@
     $("#library-playlist-count").textContent = String(playlists.length);
     $("#library-liked-count").textContent = String(liked.length);
     $("#library-offline-count").textContent = String(saved.length);
+    $("#library-panel-playlists h2").textContent = playlists.length ? "Playlists · " + playlists.length : "Playlists";
     $("#playlist-library").innerHTML = playlists.length
       ? `<div class="playlist-grid">${playlists.map(playlistCard).join("")}</div>`
       : `<div class="playlist-empty"><span aria-hidden="true">${iconMarkup("plus")}</span><div><strong>Create your first playlist</strong><p>Build your own listening order from the XotiicDuck catalog.</p></div><button data-playlist-create>Create playlist</button></div>`;
@@ -916,7 +923,7 @@
     const entries = playlistTracks(playlist);
     $("#playlist-detail-cover").innerHTML = playlistArtwork(playlist);
     $("#playlist-detail-title").textContent = playlist.name;
-    $("#playlist-detail-count").textContent = `${entries.length} song${entries.length === 1 ? "" : "s"} · saved on this device`;
+    $("#playlist-detail-count").textContent = playlistStats(entries);
     $("#playlist-detail-play").disabled = entries.length === 0;
     $("#playlist-detail-play").dataset.playlistAction = playlist.id;
     $("#playlist-detail-shuffle").disabled = entries.length === 0;
@@ -1015,9 +1022,24 @@
     openModal($("#devices-layer"), "#device-picker-button:not([disabled]), #device-share-link:not([hidden]), #device-copy-link");
   };
 
+  const arrange = document.createElement("button");
+  arrange.id = "ec-arrange";
+  arrange.type = "button";
+  arrange.setAttribute("aria-label","Edit playlist order and details");
+  arrange.onclick = () => {
+    const editing=$("#playlist-layer").classList.toggle("ec-editing");
+    arrange.setAttribute("aria-pressed",String(editing));
+    arrange.textContent=editing ? "Done" : "Edit";
+    arrange.setAttribute("aria-label", editing ? "Done editing playlist" : "Edit playlist order and details");
+  };
+  $(".playlist-modal-actions").prepend(arrange);
   const openPlaylist = (id) => {
     if (!playlists.some((playlist) => playlist.id === id)) return;
     activePlaylistId = id;
+    $("#playlist-layer").classList.remove("ec-editing");
+    $("#ec-arrange").setAttribute("aria-pressed","false");
+    arrange.textContent="Edit";
+    arrange.setAttribute("aria-label","Edit playlist order and details");
     renderPlaylistDetail();
     openModal($("#playlist-layer"), "[data-modal-close]");
   };
@@ -2053,7 +2075,6 @@
   audio.addEventListener("durationchange", () => updateProgressUI());
   audio.addEventListener("ended", () => {
     resetListenProgress();
-    if (typeof marking !== 'undefined' && marking) {audio.pause();updatePlayButtons();return}
     if (stopAfterCurrent) {
       clearSleepTimer({ announce: false });
       seekTo(0);
@@ -2313,6 +2334,8 @@ Object.assign(aliases,{
  'broken-chains-of-heaven':['Rudra, Dino','Tensura','']
 });
 aliases['primordial-anthem'][0]+=', Testarossa';
+const extra=globalThis.XotiicCredits||{};
+Object.assign(aliases,extra.credits);
 const castNames='Monkey D. Luffy|Rimuru Tempest|Ainz Ooal Gown|Makoto Misumi|Cid Kagenou|Goku|Madara Uchiha|Veldora Tempest|Milim Nava|Gilgamesh|Orihime Inoue|Ichigo Kurosaki|Yuuki Kagurazaka|Sōsuke Aizen|Asta|Rudeus Greyrat|Carrera|Ultima|Diablo|Sung Jinwoo|Pain|Donquixote Doflamingo|Shion|Will Serfort|Souei|Minato Namikaze|Yami Sukehiro|Roronoa Zoro|All For One|Subaru Natsuki|Kazuma Satou|Feldway|Michael|Rudra|Dino|Testarossa'.split('|');
 const castColors='ff8579 71e1ff d7a4ff 71f4d6 bf94ff ffb86b ff808c 80bcff ff98ca ffdb74 ffbc97 ffa563 76efbc b9a5ff ff7684 99ed88 ffd85a f883ee ff6f83 b493ff ffa362 ff91c5 d7afff 67e8b3 74bbff ffe27a cb9eff 8feb90 ff8795 ffba76 79f0b8 acdaff ff9490 ffd878 c0b2ff ff93ac'.split(' ');
 const profiles=new Map();
@@ -2334,6 +2357,9 @@ function portrait(name){
 const namesOf=t=>(fields(t)[0]||'').split(',').map(n=>n.trim()).filter(Boolean);
 const forPerson=name=>latestTracks().filter(t=>namesOf(t).includes(name));
 const nicknames={'Monkey D. Luffy':'straw hat','Sung Jinwoo':'sung jin woo shadow monarch','Goku':'kakarot','Pain':'nagato','Rimuru Tempest':'slime','Diablo':'noir','Carrera':'jaune','Ultima':'violet','Testarossa':'blanc','Cid Kagenou':'shadow'};
+Object.assign(nicknames,extra.nicknames);
+const splitTerms=value=>String(value||'').split(/[,;|、]/).map(s=>s.trim()).filter(Boolean);
+const seriesText=name=>norm(name+' '+(extra.series?.[name]||''));
 function personMatch(n,q){const full=norm(n+' '+(nicknames[n]||''));return q.split(' ').every(word=>full.includes(word))}
 function characterPage(name){
  const hits=forPerson(name), box=$('#search-results');
@@ -2344,13 +2370,19 @@ function characterPage(name){
  box.querySelector('.ec-back').focus({preventScroll:true});
 }
 
-const fields=t=>{const a=aliases[t.id]||['','',''];const names=t.character||a[0];return [names,[...new Set([a[1]||t.franchise,...names.split(',').map(n=>profiles.get(n.trim())?.anime)].filter(Boolean))].join(', '),a[2]]};
+const fields=t=>{
+ const [fallback='',franchise='',tags='']=Object.hasOwn(aliases,t.id)?aliases[t.id]:[];
+ const names=splitTerms(t.character||fallback);
+ const shows=new Set([...splitTerms(franchise||t.franchise),...names.flatMap(n=>splitTerms(profiles.get(n)?.anime))]);
+ return [names.join(', '),[...shows].join(', '),tags];
+};
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/['’]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const searchIndex=new Map();
 function docFor(t){
  if(!searchIndex.has(t)) {
   const [names,shows,tags]=fields(t);
-  searchIndex.set(t,{All:norm([t.title,namesOf(t).map(n=>nicknames[n]).join(' '),names,shows,tags,searchableTrackText(t)].join(' ')),Songs:norm([t.title,t.artist,t.lyrics].join(' ')),Characters:norm(namesOf(t).map(n=>n+" "+(nicknames[n]||"")).join(" ")),Anime:norm(shows),title:norm(t.title)});
+  const anime=splitTerms(shows).map(seriesText).join(" ");
+  searchIndex.set(t,{All:norm([t.title,namesOf(t).map(n=>nicknames[n]).join(' '),names,anime,tags,searchableTrackText(t)].join(' ')),Songs:norm([t.title,t.artist,t.lyrics].join(' ')),Characters:norm(namesOf(t).map(n=>n+" "+(nicknames[n]||"")).join(" ")),Anime:anime,title:norm(t.title)});
  }
  return searchIndex.get(t);
 }
@@ -2386,11 +2418,11 @@ function eclipseSearch(input){
  const facets=(type,idx,itemsToGroup=list)=>{
   const options=new Map();
   for(const t of itemsToGroup)for(const raw of (fields(t)[idx]||"").split(',')){
-   const name=raw.trim();if(!name||(q&&idx===0&&!personMatch(name,q))||(q&&idx===1&&scope!=='All'&&!norm(name).includes(q)))continue;
+   const name=raw.trim();if(!name||(q&&idx===0&&!personMatch(name,q))||(q&&idx===1&&scope!=='All'&&!q.split(' ').every(word=>seriesText(name).includes(word))))continue;
    if(!options.has(name))options.set(name,idx===0?forPerson(name):latestTracks().filter(song=>(fields(song)[1]||'').split(',').map(s=>s.trim()).includes(name)));
   }
   if(!options.size)return '';
-  const items=[...options].sort(([a],[b])=>Number(norm(b)===q)-Number(norm(a)===q)||a.localeCompare(b)).slice(0,scope==='All'?3:100);
+  const items=[...options].sort(([a],[b])=>Number(norm(b)===q)-Number(norm(a)===q)||a.localeCompare(b)).slice(0,scope==='All'?3:options.size);
   return '<h3>'+type+' · '+options.size+'</h3>'+items.map(([name,tracks])=>'<button class="ec-facet" '+(idx?'data-pick':'data-profile')+'="'+esc(name)+'">'+(idx?artwork(tracks[0],true):portrait(name))+'<span class="ec-copy"><strong>'+esc(name)+'</strong><small>'+tracks.length+' '+(tracks.length===1?'song':'songs')+'</small></span>'+iconMarkup('chevron-right')+'</button>').join('');
  };
  label.textContent=q?list.length+(list.length===1?' result':' results'):'';
@@ -2404,19 +2436,19 @@ function eclipseSearch(input){
  }else if(scope==='All'&&!q){
   content='<div class="ec-suggestions"><button data-lyric-list>Songs with lyrics</button>'+['Luffy','Rimuru','Bleach'].map(s=>'<button data-pick="'+s+'">'+s+'</button>').join('')+'</div>';
  }else if(scope==='Characters'||scope==='Anime')content=facets(scope,scope==='Characters'?0:1);
- if(scope==='Characters'&&!q)list=[];
+ if((scope==='Characters'||scope==='Anime')&&!q)list=[];
  if(list.length) content+='<h3>'+(!q&&scope==='All'?'Latest releases':'Songs')+'</h3>'+list.map(t=>resultButton(t)).join('');
  box.innerHTML=content;
 }
 search.addEventListener('click',e=>{
  if(e.target.closest('[data-lyric-list]')){
-  field.blur();const box=$('#search-results'),songs=latestTracks().filter(t=>t.lyrics||localCues.get(t.id)?.rows?.length||stash.get('lyrics.'+t.id,null)?.rows?.length);
+  field.blur();const box=$('#search-results'),songs=latestTracks().filter(t=>t.lyrics);
   box.innerHTML='<button class="ec-back">‹ Back to results</button><h3>Songs with lyrics · '+songs.length+'</h3>'+songs.map(t=>resultButton(t)).join('');box.scrollTop=0;
   box.querySelector('.ec-back').onclick=()=>eclipseSearch(field.value);box.querySelector('.ec-back').focus({preventScroll:true});return
  }
  const profile=e.target.closest('[data-profile]');if(profile)return characterPage(profile.dataset.profile);
  const b=e.target.closest('[data-pick]'); if(!b)return;
- field.value=b.dataset.pick;eclipseScope('All');
+ field.value=b.dataset.pick;eclipseScope(b.classList.contains('ec-facet')?'Anime':'All');
 });
 $('#search-label').setAttribute('role','status');
 
@@ -2599,7 +2631,7 @@ function trackTint(){lightTint(currentTrack&&namesOf(currentTrack)[0])}
 document.addEventListener('xotiic:statechange',trackTint);
 trackTint();
 
-// Pass 4 • The original lyric text is immutable. Playback cues are local overlays.
+// Use Studio timing when available. Only playback delay is device-specific.
 function lyricParts(song){
  const cast=namesOf(song),out=[];
  let section='',n=0;
@@ -2623,7 +2655,7 @@ function lyricParts(song){
 function sharedCues(song,lines,duration){
  const cues=song?.lyricSync;
  if(!Array.isArray(cues)||!cues.length||lines.length!==cues.length||!cues.every((r,i)=>Array.isArray(r)&&Number.isFinite(r[0])&&r[0]>=0&&r[0]<duration&&(!i||r[0]>cues[i-1][0])&&typeof r[1]==='string'&&(!r[1]||namesOf(song).includes(r[1]))))return null;
- return lines.map((row,i)=>({...row,t:cues[i][0],voice:cues[i][1]}))
+ return lines.map((row,i)=>({...row,t:cues[i][0],voice:cues[i][1],end:Number.isFinite(cues[i][2])&&cues[i][2]>cues[i][0]?cues[i][2]:undefined}))
 }
 function estimateCues(lines,duration){
  let sum=0;
@@ -2634,39 +2666,10 @@ function estimateCues(lines,duration){
  const intro=Math.min(7,duration*.023);
  return lines.map((l,i)=>({...l,t:intro+pos[i]/sum*(duration-intro-Math.min(6,duration*.022))}))
 }
-function decodeLRC(text,original,duration){
- const cues=[],offset=Number(text.match(/\[offset:\s*([+-]?\d+)\]/i)?.[1]||0)/1000;
- for(const row of text.split(/\r?\n/)){
-  const re=/\[(\d{1,3}):([0-5]\d)(?:[.:](\d{1,3}))?\]/g;
-  const line=row.replace(re,'').replace(/<\d+:\d+(?:\.\d+)?>/g,'').trim();
-  if(!line)continue;
-  for(const [,m,s,f] of row.matchAll(re)){
-   const t=Math.max(0,Number(m)*60+Number(s)+Number('0.'+(f||'0'))-offset);
-   if(t>=duration||line.length>600||cues.length>=2000)throw Error('Check this file against the song length.');
-   cues.push({t,line})
-  }
- }
- if(!cues.length)throw Error('Choose a timed LRC file with [mm:ss.xx] lines.');
- cues.sort((a,b)=>a.t-b.t);
- let last=-1;const aligned=[];
- for(const cue of cues){
-  const matches=l=>norm(l.line)===norm(cue.line);
-  let i=original.findIndex((l,i)=>i>last&&matches(l));
-  if(i<0)i=original.findIndex(matches);
-  if(i>=0)last=i;
-  const prev=aligned.at(-1);
-  if(prev&&prev.t===cue.t)prev.line+=' / '+cue.line;
-  else aligned.push({...original[i],...cue})
- }
- return aligned
-}
 function lineIndex(rows,t){
  let left=0,right=rows.length;
  while(left<right){const mid=(left+right)>>1;if(rows[mid].t<=t)left=mid+1;else right=mid}
  return left-1
-}
-function toLRC(rows,shift){
- return rows.map(r=>{const ticks=Math.max(0,Math.round((r.t+shift)*1000));return '['+String(Math.floor(ticks/60000)).padStart(2,'0')+':'+String(Math.floor(ticks/1000)%60).padStart(2,'0')+'.'+String(ticks%1000).padStart(3,'0')+']'+r.line}).join('\n')
 }
 const lyricStage=el('dialog','verse',`
 <header><div class="vs-cover"></div><div><strong id="vs-title"></strong><small id="vs-mode"></small></div><button id="vs-close" aria-label="Close lyrics">`+iconMarkup('close')+`</button></header>
@@ -2674,56 +2677,55 @@ const lyricStage=el('dialog','verse',`
 <div class="vs-scroll" tabindex="0" aria-label="Song lyrics"></div>
 <section id="vs-settings" hidden>
  <div class="vs-bar"><b>Lyric delay</b><button id="vs-minus" aria-label="Show lyrics half a second earlier">−</button><span id="vs-delay">0 s</span><button id="vs-plus" aria-label="Show lyrics half a second later">+</button></div>
- <div class="vs-tools"><button id="vs-import">Import LRC</button><input id="vs-file" type="file" accept=".lrc,.txt" hidden><button id="vs-time">Tap to sync</button><button id="vs-save">Export LRC</button><button id="vs-reset">Reset</button></div>
+ <div class="vs-tools"><button id="vs-reset">Reset delay</button></div>
  <small id="vs-note" role="status"></small>
 </section>
-<section id="vs-editor" hidden><small id="vs-prompt"></small><div class="vs-tools"><button id="vs-undo">Undo</button><button id="vs-mark">Mark line</button><button id="vs-cancel">Exit</button></div></section>
 <footer><div class="vs-bar"><span id="vs-clock"></span><input id="vs-seek" aria-label="Song position" type="range" min="0" step=".01"><span id="vs-length"></span></div>
 <div class="vs-transport"><button id="vs-rewind" aria-label="Back five seconds">−5s</button><button id="vs-play"></button><button id="vs-menu" aria-expanded="false">Timing</button></div></footer>`);
 lyricStage.setAttribute('aria-labelledby','vs-title');document.body.append(lyricStage);lightLayer(lyricStage);
 const vsScroll=$('.vs-scroll'),vsSettings=$('#vs-settings'),vsSeek=$('#vs-seek'),vsFollow=$('#vs-follow');
-const localCues=new Map();
-let verseID='',sourceLines=[],verseRows=[],verseKind='',verseOffset=0,verseNow=-2,following=true,marking=null,verseDuration=0;
+let lyricFrame=0;
+let verseID='',sourceLines=[],verseRows=[],verseKind='',verseOffset=0,verseNow=-2,following=true,verseDuration=0;
 function setFollow(value){
  following=value;vsFollow.textContent=value?'Following':'Follow';vsFollow.setAttribute('aria-pressed',String(value));
  if(value&&lyricStage.open)centerLine()
 }
 function centerLine(){
- const line=vsScroll.children[Math.max(0,marking?marking.length:verseNow)];
+ const line=vsScroll.children[Math.max(0,verseNow)];
  if(!line)return;
- vsScroll.scrollTo({top:line.offsetTop+line.offsetHeight/2-vsScroll.clientHeight*.42,behavior:quietMode()||marking?'instant':'smooth'})
+ vsScroll.scrollTo({top:line.offsetTop+line.offsetHeight/2-vsScroll.clientHeight*.42,behavior:quietMode()?'instant':'smooth'})
 }
 function renderVerses(){
  $('#vs-title').textContent=currentTrack.title;$('.vs-cover').innerHTML=artwork(currentTrack,true);
- $('#vs-mode').textContent=marking?'Tap timing':verseKind;
+ $('#vs-mode').textContent=verseKind;
  $('#vs-delay').textContent=(verseOffset>0?'+':'')+verseOffset.toFixed(1)+' s';
- $('#vs-time').hidden=!sourceLines.length;$('#vs-time').textContent=getDraft().length?'Resume sync':'Tap to sync';$('#vs-save').hidden=!verseRows.length;
- $('#vs-save').disabled=verseKind==='Estimated timing';
- const lines=marking?sourceLines:verseRows;
+ const lines=verseRows;
  vsScroll.innerHTML=lines.map(({line,voice,part,start},i)=>{
   const newPart=start||!i||lines[i-1].voice!==voice||lines[i-1].part!==part;
   const label=[part,voice||((part&&namesOf(currentTrack).length>1)?'Together':'')].filter(Boolean).join(' · ');
   return '<button data-line="'+i+'" style="--ink:'+hueFor(voice)+'">'+(newPart&&label?'<small>'+esc(label)+'</small>':'')+esc(line)+'</button>'
- }).join('')||'<div class="vs-empty"><strong>Bring your own lyrics</strong><p>Choose a timed .lrc file for this track. It stays on this device.</p><button id="vs-add">Import LRC</button></div>';
- if($('#vs-add'))$('#vs-add').onclick=()=>$('#vs-file').click();
- vsFollow.hidden=!lines.length||!!marking;$('#vs-editor').hidden=!marking;$('#vs-menu').disabled=!!marking;
+ }).join('')|| ' <div class="vs-empty"><strong>Lyrics aren’t available yet</strong><p>Published lyrics will appear here.</p></div>';
+ vsFollow.hidden=!lines.length;
+ $('#vs-menu').hidden=!lines.length;
+ if(!lines.length)showTiming(false);
  verseNow=-2;following=true;verseTick();setFollow(true);
 }
 function verseTick(){
  const t=audio.currentTime||0;
  if(!currentTrack||currentTrack.id!==verseID)return;
- const i=marking?marking.length:lineIndex(verseRows,t-verseOffset);
+ const pos=lineIndex(verseRows,t-verseOffset);
+ const i=verseRows[pos]?.end<=t-verseOffset ? -3 : pos;
  if(i!==verseNow){
-  const cue=(marking?sourceLines:verseRows)[i];
+  const cue=verseRows[i];
   lightTint(cue?.voice||(cue?'Together':namesOf(currentTrack)[0]));
   if(lyricStage.open){
-   vsScroll.children[verseNow]?.removeAttribute('aria-current');
+   vsScroll.querySelector('[aria-current]')?.removeAttribute('aria-current');
    if(cue)vsScroll.children[i]?.setAttribute('aria-current','true');
-   $('#vs-person').innerHTML=cue?.voice?portrait(cue.voice)+'<b>'+esc(cue.voice)+'</b>':'<b>'+esc(cue?.part||(verseRows.length?'Intro':'Lyrics'))+'</b>';
+   $('#vs-person').innerHTML=cue?.voice?portrait(cue.voice)+'<b>'+esc(cue.voice)+'</b>':'<b>'+esc(cue?.part||(i===-3?'Instrumental':verseRows.length?'Intro':'Lyrics'))+'</b>';
    $('#vs-person').style.color=hueFor(cue?.voice);
   }
   verseNow=i;
-  if(lyricStage.open&&following)centerLine()
+  if(lyricStage.open&&following&&i!==-3)centerLine()
  }
  if(!lyricStage.open)return;
  const duration=playbackDuration();vsSeek.max=duration;vsSeek.value=t;setRangeFill(vsSeek,t,duration);
@@ -2733,88 +2735,56 @@ function verseTick(){
 }
 function loadVerses(){
  verseID=currentTrack.id;verseDuration=playbackDuration();sourceLines=lyricParts(currentTrack);
- const entry=localCues.get(verseID)||stash.get('lyrics.'+verseID,{});
- verseOffset=Number.isFinite(entry.delay)?entry.delay:0;
- const valid=Array.isArray(entry.rows)&&entry.rows.length&&entry.rows.every((r,i,a)=>r&&typeof r.line==='string'&&Number.isFinite(r.t)&&r.t>=0&&r.t<verseDuration&&(!i||r.t>a[i-1].t));
+ const delay=stash.get('delay.'+verseID,0);
+ verseOffset=Number.isFinite(delay)&&Math.abs(delay)<=60?delay:0;
  const synced=sharedCues(rawCatalog.find(s=>s.id===verseID),sourceLines,verseDuration);
- verseRows=valid?entry.rows:synced||estimateCues(sourceLines,verseDuration);
- verseKind=valid?(entry.kind==='Tap synced'?'Tap synced':'Imported LRC'):synced?'Studio sync':sourceLines.length?'Estimated timing':'No lyrics yet';
+ verseRows=synced||estimateCues(sourceLines,verseDuration);
+ verseKind=synced?'Studio sync':sourceLines.length?'Estimated timing':'No lyrics yet';
  verseNow=-2;
  if(lyricStage.open)renderVerses();else verseTick()
 }
-function storeVerses(rows,kind,delay=0){
- const entry={rows,kind,delay};localCues.set(verseID,entry);
- const saved=stash.put('lyrics.'+verseID,entry);loadVerses();
- $('#vs-note').textContent=saved?'Saved on this device.':'Session only. Storage unavailable.';
- if(!saved){showTiming(true);$('#vs-note').textContent='Session only. Storage unavailable.'}
+function setLyricDelay(seconds){
+ verseOffset=Math.max(-60,Math.min(60,seconds));
+ stash.put('delay.'+verseID,verseOffset);
+ $('#vs-delay').textContent=(verseOffset>0?'+':'')+verseOffset.toFixed(1)+' s';
+ verseTick()
 }
+function animateLyrics(){
+ cancelAnimationFrame(lyricFrame);
+ if(lyricStage.open&&!audio.paused&&!document.hidden){
+  verseTick();lyricFrame=requestAnimationFrame(animateLyrics)
+ }
+}
+audio.addEventListener('play',animateLyrics);
+document.addEventListener('visibilitychange',animateLyrics);
 function showTiming(on){
  vsSettings.hidden=!on;$('#vs-menu').setAttribute('aria-expanded',String(on));
- $('#vs-note').textContent=verseKind==='Estimated timing'?'Timing is estimated. Import timestamps or mark lines as they’re sung.': 'Positive delay shows each line later. Reset removes local timing.';
+ $('#vs-note').textContent=verseKind==='Estimated timing'?'Timing is estimated. Delay changes only affect this device.':'Positive delay shows each line later on this device.';
  if(following)requestAnimationFrame(centerLine)
 }
 function openLyricsStage(){
  if(!currentTrack||lyricStage.open)return;
- marking=null;lyricStage.showModal();showTiming(false);loadVerses();
+ lyricStage.showModal();loadVerses();showTiming(false);animateLyrics();
  $('#now-playing-lyrics-toggle').setAttribute('aria-expanded','true');
 }
 $('#vs-close').onclick=()=>lyricStage.close();
-lyricStage.addEventListener('close',()=>{marking=null;$('#now-playing-lyrics-toggle').setAttribute('aria-expanded','false');loadVerses()});
+lyricStage.addEventListener('close',()=>{cancelAnimationFrame(lyricFrame);$('#now-playing-lyrics-toggle').setAttribute('aria-expanded','false');loadVerses()});
 lyricStage.addEventListener('keydown',e=>{e.stopPropagation();if(e.key===' '&&!e.target.closest('button,input')){e.preventDefault();togglePlay()}});
 $('#vs-play').onclick=()=>togglePlay();
 function lyricSeek(t){pendingRestorePosition=0;seekTo(t);verseTick()}
 $('#vs-rewind').onclick=()=>lyricSeek(audio.currentTime-5);
 vsSeek.oninput=()=>lyricSeek(Number(vsSeek.value));
 vsFollow.onclick=()=>setFollow(!following);
-for(const type of ['touchmove','wheel','keydown'])vsScroll.addEventListener(type,()=>{if(!marking&&following)setFollow(false)},{passive:true});
-vsScroll.onclick=e=>{const button=e.target.closest('[data-line]');if(!button||marking)return;lyricSeek(verseRows[+button.dataset.line].t+verseOffset+.001);setFollow(true)};
+for(const type of ['touchmove','wheel','keydown'])vsScroll.addEventListener(type,()=>{if(following)setFollow(false)},{passive:true});
+vsScroll.onclick=e=>{const button=e.target.closest('[data-line]');if(!button)return;lyricSeek(verseRows[+button.dataset.line].t+verseOffset+.001);setFollow(true)};
 $('#vs-menu').onclick=()=>showTiming(vsSettings.hidden);
-for(const [id,step] of [['minus',-.5],['plus',.5]])$('#vs-'+id).onclick=()=>storeVerses(verseKind==='Estimated timing'?null:verseRows,verseKind,Math.max(-60,Math.min(60,verseOffset+step)));
-$('#vs-reset').onclick=()=>{
- if(verseKind==='Tap synced'||verseKind==='Imported LRC'||getDraft().length){if(!confirm('Remove local lyrics timing for this song?'))return}
- stash.put('draft.'+verseID,[]);storeVerses(null,'')
-};
-$('#vs-import').onclick=()=>$('#vs-file').click();
-$('#vs-file').onchange=async e=>{
- const file=e.target.files[0],id=verseID;e.target.value='';if(!file)return;
- try{
-  if(file.size>250000)throw Error('Use a file smaller than 250 KB.');
-  const text=await file.text();if(id!==verseID||!lyricStage.open)return;
-  const rows=decodeLRC(text,sourceLines,verseDuration);
-  if(['Tap synced','Imported LRC'].includes(verseKind)&&!confirm('Replace local timing for this song?'))return;
-  stash.put('draft.'+verseID,[]);showTiming(false);storeVerses(rows,'Imported LRC')
- }catch(err){showTiming(true);$('#vs-note').textContent=err.message}
-};
-$('#vs-save').onclick=()=>{
- const link=el('a',''),url=URL.createObjectURL(new Blob([toLRC(verseRows,verseOffset)],{type:'text/plain;charset=utf-8'}));
- link.href=url;link.download=verseID+'.lrc';link.click();setTimeout(()=>URL.revokeObjectURL(url),15000)
-};
-function getDraft(){
- const draft=stash.get('draft.'+verseID,[]);
- return Array.isArray(draft)&&draft.length<=sourceLines.length&&draft.every((r,i)=>r?.line===sourceLines[i].line&&Number.isFinite(r.t)&&r.t>=0&&r.t<verseDuration&&(!i||r.t>draft[i-1].t))?draft:[]
-}
-function updateMarks(){
- stash.put('draft.'+verseID,marking);
-
- const done=marking.length===sourceLines.length;
- $('#vs-undo').disabled=!marking.length;$('#vs-mark').textContent=done?'Save timing':'Mark line '+(marking.length+1);
- $('#vs-prompt').textContent=done?'All lines marked. Save to use these timings.':'Tap Mark line as the highlighted words begin. '+marking.length+' / '+sourceLines.length;
- verseTick()
-}
-$('#vs-time').onclick=()=>{marking=getDraft();showTiming(false);lyricSeek(Math.max(0,(marking.at(-1)?.t||0)-1));renderVerses();updateMarks();if(audio.paused&&marking.length<sourceLines.length)togglePlay()};
-$('#vs-cancel').onclick=()=>{marking=null;loadVerses()};
-$('#vs-undo').onclick=()=>{marking.pop();updateMarks()};
-$('#vs-mark').onclick=()=>{
- if(marking.length===sourceLines.length){const rows=marking;marking=null;stash.put('draft.'+verseID,[]);storeVerses(rows,'Tap synced');return}
- const t=audio.currentTime;
- if(!Number.isFinite(t)||t>=verseDuration||t<=(marking.at(-1)?.t??-1)+.05){$('#vs-prompt').textContent='Resume playback or move past the previous line.';return}
- marking.push({...sourceLines[marking.length],t});if(marking.length===sourceLines.length)audio.pause();updateMarks()
-};
+for(const [id,step] of [['minus',-.5],['plus',.5]])$('#vs-'+id).onclick=()=>setLyricDelay(verseOffset+step);
+$('#vs-reset').onclick=()=>setLyricDelay(0);
 document.addEventListener('xotiic:statechange',()=>{
  if(!currentTrack)return;
- if(currentTrack.id!==verseID){marking=null;showTiming(false);loadVerses()}else{verseNow=-2;verseTick()}
+ if(currentTrack.id!==verseID){showTiming(false);loadVerses()}else{verseNow=-2;verseTick()}
 });
-audio.addEventListener('durationchange',()=>{if(!marking&&currentTrack&&Math.abs(playbackDuration()-verseDuration)>.05)loadVerses()});
+audio.addEventListener('durationchange',()=>{if(currentTrack&&Math.abs(playbackDuration()-verseDuration)>.05)loadVerses()});
 for(const type of ['timeupdate','seeking','play','pause','seeked'])audio.addEventListener(type,verseTick);
 if(currentTrack)loadVerses();
 

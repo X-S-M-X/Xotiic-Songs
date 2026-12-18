@@ -1,17 +1,18 @@
 importScripts("./range.js?v=20");
 
-const CACHE_NAME = "xotiicduck-portable-v21-adaptive-ui-for-you-fix-studio-22.3.0";
+const CACHE_NAME = "xotiicduck-portable-v21-adaptive-ui-for-you-fix-studio-22.3.1";
 const MEDIA_CACHE = "xotiic-media-v1";
 const scoped = (file) => new URL(file, self.registration.scope).href;
 const CATALOG_URL = scoped("./catalog.js");
 const RELEASE_URL = scoped("./app-release.json");
 const SHELL = [
+  "./sessions/credits.js?v=22.3.1",
   "./sessions/profiles.json",
   "./app-updates/banner.png",
 
-  "./sessions/start.js?v=22.3.0",
-  "./sessions/player.js?v=22.3.0",
-  "./sessions/player.css?v=22.3.0",
+  "./sessions/start.js?v=22.3.1",
+  "./sessions/player.js?v=22.3.1",
+  "./sessions/player.css?v=22.3.1",
   "./sessions/portraits-0.webp",
   "./sessions/portraits-1.webp",
   "./sessions/portraits-2.webp",

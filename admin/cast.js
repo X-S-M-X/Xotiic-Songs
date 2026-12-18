@@ -35,6 +35,8 @@ Object.assign(aliases,{
  'broken-chains-of-heaven':['Rudra, Dino','Tensura','']
 });
 aliases['primordial-anthem'][0]+=', Testarossa';
+const extra=globalThis.XotiicCredits||{};
+Object.assign(aliases,extra.credits);
 const castNames='Monkey D. Luffy|Rimuru Tempest|Ainz Ooal Gown|Makoto Misumi|Cid Kagenou|Goku|Madara Uchiha|Veldora Tempest|Milim Nava|Gilgamesh|Orihime Inoue|Ichigo Kurosaki|Yuuki Kagurazaka|Sōsuke Aizen|Asta|Rudeus Greyrat|Carrera|Ultima|Diablo|Sung Jinwoo|Pain|Donquixote Doflamingo|Shion|Will Serfort|Souei|Minato Namikaze|Yami Sukehiro|Roronoa Zoro|All For One|Subaru Natsuki|Kazuma Satou|Feldway|Michael|Rudra|Dino|Testarossa'.split('|');
 const castColors='ff8579 71e1ff d7a4ff 71f4d6 bf94ff ffb86b ff808c 80bcff ff98ca ffdb74 ffbc97 ffa563 76efbc b9a5ff ff7684 99ed88 ffd85a f883ee ff6f83 b493ff ffa362 ff91c5 d7afff 67e8b3 74bbff ffe27a cb9eff 8feb90 ff8795 ffba76 79f0b8 acdaff ff9490 ffd878 c0b2ff ff93ac'.split(' ');
 const profiles=new Map();
@@ -55,8 +57,16 @@ function portrait(name){
 }
 const namesOf=t=>(fields(t)[0]||'').split(',').map(n=>n.trim()).filter(Boolean);
 const nicknames={'Monkey D. Luffy':'straw hat','Sung Jinwoo':'sung jin woo shadow monarch','Goku':'kakarot','Pain':'nagato','Rimuru Tempest':'slime','Diablo':'noir','Carrera':'jaune','Ultima':'violet','Testarossa':'blanc','Cid Kagenou':'shadow'};
+Object.assign(nicknames,extra.nicknames);
+const splitTerms=value=>String(value||'').split(/[,;|、]/).map(s=>s.trim()).filter(Boolean);
+const seriesText=name=>norm(name+' '+(extra.series?.[name]||''));
 function personMatch(n,q){const full=norm(n+' '+(nicknames[n]||''));return q.split(' ').every(word=>full.includes(word))}
-const fields=t=>{const a=aliases[t.id]||['','',''];const names=t.character||a[0];return [names,[...new Set([a[1]||t.franchise,...names.split(',').map(n=>profiles.get(n.trim())?.anime)].filter(Boolean))].join(', '),a[2]]};
+const fields=t=>{
+ const [fallback='',franchise='',tags='']=Object.hasOwn(aliases,t.id)?aliases[t.id]:[];
+ const names=splitTerms(t.character||fallback);
+ const shows=new Set([...splitTerms(franchise||t.franchise),...names.flatMap(n=>splitTerms(profiles.get(n)?.anime))]);
+ return [names.join(', '),[...shows].join(', '),tags];
+};
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/['’]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 function lyricParts(song){
  const cast=namesOf(song),out=[];
@@ -81,7 +91,7 @@ function lyricParts(song){
 function sharedCues(song,lines,duration){
  const cues=song?.lyricSync;
  if(!Array.isArray(cues)||!cues.length||lines.length!==cues.length||!cues.every((r,i)=>Array.isArray(r)&&Number.isFinite(r[0])&&r[0]>=0&&r[0]<duration&&(!i||r[0]>cues[i-1][0])&&typeof r[1]==='string'&&(!r[1]||namesOf(song).includes(r[1]))))return null;
- return lines.map((row,i)=>({...row,t:cues[i][0],voice:cues[i][1]}))
+ return lines.map((row,i)=>({...row,t:cues[i][0],voice:cues[i][1],end:Number.isFinite(cues[i][2])&&cues[i][2]>cues[i][0]?cues[i][2]:undefined}))
 }
 function estimateCues(lines,duration){
  let sum=0;
@@ -132,7 +142,7 @@ const admin = window.XotiicAdmin;
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const warn = e => admin.showToast(e.message || 'Check this change and try again.','error');
 const create = (tag,text) => {const node=document.createElement(tag); node.textContent=text; return node};
-const people = () => Array.from(new Set([...castNames,...profiles.keys()])).sort((a,b)=>a.localeCompare(b));
+const people = () => Array.from(new Set([...castNames,...Object.values(aliases).flatMap(a=>splitTerms(a[0])),...profiles.keys(),...admin.liveSongs().flatMap(namesOf)])).sort((a,b)=>a.localeCompare(b));
 function catalog(){
  const list=by('cast-library'), q=norm(by('cast-find').value);
  list.replaceChildren();
@@ -365,7 +375,7 @@ function checked(){
  if(!song||!rows.length||words.value!==source)throw Error('Rebuild lines after changing the words.');
  const character=cast().join(', ');
  if(character.length>80)throw Error('Use a shorter character list.');
- const lyricSync=rows.map(r=>[r.t,r.voice||'']);
+ const lyricSync=rows.map((r,i)=>[r.t,r.voice||'',...(r.end>r.t&&r.end<(rows[i+1]?.t??song.duration)?[r.end]:[])]);
  const lyrics=source.trim();
  if(!sharedCues({...song,character,lyricSync},rows,song.duration))throw Error('Time every line in order and check the assigned voices.');
  return {character,lyrics,lyricSync};
@@ -390,6 +400,7 @@ by('sync-save').onclick=async()=>{
 };
 document.addEventListener('xotiic:adminpanel',e=>{
  const panel=e.detail.panel;
+ if(['characters','upload','timing'].includes(panel))catalog();
  if(panel==='upload')refreshChoices();
  if(panel!=='timing'){player.pause();return}
  const live=admin.liveSongs().sort((a,b)=>a.title.localeCompare(b.title));

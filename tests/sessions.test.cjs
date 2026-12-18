@@ -15,7 +15,8 @@ vm.runInNewContext(read('catalog.js'),context);
 const getCatalogue = source => vm.runInNewContext(slice(source,'const rawCatalog','let tracks =')+'buildPublicTracks',{window:context.window});
 const date = Date.parse('2026-12-18T06:00:00Z');
 const tracks = getCatalogue(player)(date);
-const api = vm.runInNewContext(slice(player,'const aliases=',"const search=$")+slice(player,'function lyricParts','const lyricStage=')+
+const studio = read('admin/cast.js');
+const api = vm.runInNewContext(slice(studio,'function decodeLRC','function lineIndex')+slice(studio,'function toLRC','const by =')+slice(player,'const aliases=',"const search=$")+slice(player,'function lyricParts','const lyricStage=')+
   '({castNames,castColors,portrait,personMatch,lyricParts,estimateCues,decodeLRC,toLRC,lineIndex,forPerson})',{latestTracks:()=>tracks});
 
 test('All three designs validate and are offered in the existing chooser',()=>{
@@ -72,7 +73,7 @@ test('The service worker caches every versioned Eclipse script, style and portra
  const worker=read('sw.js'), loader=read('sessions/start.js'), page=read('index.html');
  new vm.Script(loader);new vm.Script(player);
  const refs=[...(page+loader).matchAll(/\.\/sessions\/[\w.-]+\?v=[\d.-]+/g)].map(m=>m[0]);
- assert.equal(refs.length,3);
+ assert.equal(refs.length,4);
  for(const file of refs.concat([0,1,2,3].map(i=>'./sessions/portraits-'+i+'.webp'))){
    assert.ok(worker.includes('"'+file+'"'),file);
    assert.ok(read(file.split('?')[0]).length>0);

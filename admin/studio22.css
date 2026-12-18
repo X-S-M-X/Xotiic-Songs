@@ -100,15 +100,43 @@ html[data-studio] .s-card .section-label{margin:0}
  html[data-studio] .xd-console-art{object-position:center 16%!important}
 }
 @media(max-width:720px){
- html body #dashboard-view .dashboard-nav nav{display:flex!important;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;gap:3px;scroll-snap-type:x proximity}
- html body #dashboard-view .dashboard-nav nav button[data-admin-panel]:not([hidden]){display:flex!important;flex:0 0 21.5%;width:auto;min-width:76px;order:0;font-size:10px;scroll-snap-align:start}
- html #dashboard-view .dashboard-nav nav button>span:nth-child(2){display:block!important}
- html #dashboard-view .dashboard-nav{overflow:hidden;border-radius:0}
- html #dashboard-view .release-step-actions{display:grid;grid-template-columns:72px minmax(0,1fr) 108px;grid-template-rows:1fr;bottom:calc(68px + env(safe-area-inset-bottom));background:var(--panel);gap:5px}
- #release-step-back,#release-step-next,#release-step-status{grid-area:auto!important;min-width:0;font-size:12px!important;padding:0 3px}
- #release-step-status{font-size:10px!important;white-space:normal}
- #release-step-next .icon-frame{display:none}
  html[data-studio] .admin-brand strong{font-size:19px}
  .s-actions select{font-size:14px;width:100%;min-height:44px}
  html[data-studio] .topbar-actions{gap:5px}
+}
+
+@media(min-width:721px){#nav-more{display:none!important}}
+#studio-more:not([open]){display:none!important}
+#studio-more{margin:auto auto max(12px,env(safe-area-inset-bottom));background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:22px;padding:16px;width:min(430px,96vw);max-height:88dvh;overflow:auto}
+#studio-more::backdrop{background:#030308b8;backdrop-filter:blur(6px)}
+#studio-more header{display:flex;align-items:center;justify-content:space-between}
+#studio-more h2{margin:0 4px;font-size:27px}
+#studio-more button{display:grid;text-align:left;color:inherit;background:transparent;font-size:16px;font-weight:700;border:none;min-height:44px}
+#studio-more #more-close{width:44px;place-content:center;font-size:28px}
+#studio-more>button{padding:15px 8px;gap:4px;width:100%;border-top:1px solid var(--line)}
+#studio-more small{font-weight:400;color:var(--muted)}
+#studio-more .active{color:var(--acid)}
+#device-library{padding:14px 16px}
+#device-library .s-actions{margin:0 0 10px;gap:8px}
+#device-library .s-actions button{flex:auto;font-size:13px;padding:8px}
+#device-library summary{font-size:13px;color:var(--muted);padding:6px 0;cursor:pointer}
+#device-library details[open] summary{color:var(--acid)}
+#device-entries strong{width:100%}
+@media(max-width:720px){
+ html body #dashboard-view .dashboard-nav{overflow:hidden;border-radius:0;max-height:none;height:calc(68px + env(safe-area-inset-bottom));padding:0 3px env(safe-area-inset-bottom)}
+ html body #dashboard-view .dashboard-nav nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:1fr;overflow:hidden;height:100%;gap:1px}
+ html body #dashboard-view .dashboard-nav nav button:is([data-admin-panel=characters],[data-admin-panel=timing],[data-admin-panel=branding],[data-admin-panel=security]){display:none!important}
+ html body #dashboard-view .dashboard-nav nav button:is([data-admin-panel=overview],[data-admin-panel=artwork],[data-admin-panel=upload],[data-admin-panel=releases],#nav-more){display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;width:100%;height:100%;padding:2px 0;order:0;font-size:clamp(9px,2.55vw,12px);line-height:1.2;white-space:normal}
+ html body #dashboard-view .dashboard-nav nav button>span:nth-child(2){display:block!important;max-width:100%;text-align:center}
+ #nav-more .icon-frame{font:700 17px/1 system-ui;letter-spacing:1px}
+ html #dashboard-view .release-step-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);grid-template-rows:auto auto;bottom:calc(68px + env(safe-area-inset-bottom));background:var(--panel);gap:6px 10px;padding:10px;isolation:isolate}
+ #dashboard-view .release-step-actions::before,#dashboard-view .release-step-actions::after{display:none!important}
+ #release-step-status{grid-column:1/-1;grid-row:1;font-size:12px;line-height:1.3;font-weight:600;text-align:center}
+ #dashboard-view :is(#release-step-next,#release-step-back,#review-release){display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;min-height:48px;padding:8px!important;text-align:center;min-width:0;font-size:14px!important}
+ #release-step-next{grid-column:2;grid-row:2}
+ #release-step-back{grid-column:1;grid-row:2}
+ #dashboard-view :is(#release-step-next,#review-release) .icon-frame{display:none!important}
+ #dashboard-view :is(#release-step-next,#review-release)>span:first-child{width:100%;display:block;text-align:center;margin:0;padding:0;transform:none}
+ #dashboard-view .release-stepper button{min-width:0;min-height:54px;border-radius:12px}
+ #dashboard-view .release-stepper button strong{font-size:11px}
 }
