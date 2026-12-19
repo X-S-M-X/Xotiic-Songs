@@ -79,7 +79,12 @@ test('Both players use one output module and the versioned listener shell includ
   const worker=read('sw.js');
   assert.ok(html.indexOf('device-output.js')<html.indexOf('sessions/start.js'));
   for(const file of ['device-output.js','connected-devices.js','sessions/player.js','sessions/start.js','app.js']){
-    assert.ok(worker.includes('./'+file+'?v=22.3.5'));
+    // Artwork releases can rev the listener scripts independently of device output.
+    const loader=file==='sessions/player.js'?read('sessions/start.js'):html;
+    const url=[...loader.matchAll(/['"](\.\/[^'"]+?\.js\?v=\d+\.\d+\.\d+)['"]/g)]
+      .map(match=>match[1]).find(src=>src.startsWith('./'+file+'?v='));
+    assert.ok(url,'Missing versioned script '+file);
+    assert.ok(worker.includes(JSON.stringify(url)),'Offline cache missing '+url);
     new vm.Script(read(file));
   }
   assert.match(html,/script-src 'self' https:\/\/www\.gstatic\.com\/cv\/js\/sender\//);
