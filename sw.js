@@ -1,6 +1,6 @@
 importScripts("./range.js?v=20");
 
-const CACHE_NAME = "xotiicduck-portable-v21-adaptive-ui-for-you-fix-studio-22.3.3";
+const CACHE_NAME = "xotiicduck-portable-v21-adaptive-ui-for-you-fix-studio-22.3.5";
 const MEDIA_CACHE = "xotiic-media-v1";
 const scoped = (file) => new URL(file, self.registration.scope).href;
 const CATALOG_URL = scoped("./catalog.js");
@@ -10,8 +10,8 @@ const SHELL = [
   "./sessions/profiles.json",
   "./app-updates/banner.png",
 
-  "./sessions/start.js?v=22.3.3",
-  "./sessions/player.js?v=22.3.3",
+  "./sessions/start.js?v=22.3.5",
+  "./sessions/player.js?v=22.3.5",
   "./sessions/player.css?v=22.3.1",
   "./sessions/portraits-0.webp",
   "./sessions/portraits-1.webp",
@@ -55,13 +55,14 @@ const SHELL = [
   "./catalog.js",
   "./range.js?v=20",
   "./offline.js?v=20",
-  "./app.js?v=21.0.0",
+  "./app.js?v=22.3.5",
   "./download-manager.js?v=20",
   "./discovery.js?v=20",
   "./storage-tools.js?v=20",
   "./online-config.js?v=20",
   "./online-platform.js?v=20",
-  "./connected-devices.js?v=20.1",
+  "./device-output.js?v=22.3.5",
+  "./connected-devices.js?v=22.3.5",
   "./manifest.webmanifest?v=22.3.0",
   "./favicon.svg?v=20261218",
   "./apple-touch-icon.png?v=20261218",

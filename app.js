@@ -126,7 +126,7 @@
   const byId = (id) => tracks.find((track) => track.id === id);
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
-  const audio = $("#audio");
+  const audio = globalThis.XotiicOutput?.media || $("#audio");
   const app = $("#app");
   const FAVORITES_KEY = "xotiicduck-favorites";
   const PLAYLISTS_KEY = "xotiicduck-playlists-v1";
@@ -274,7 +274,7 @@
       localStorage.setItem(SESSION_KEY, JSON.stringify({
         trackId: currentTrack?.id || null,
         position: Number.isFinite(audio.currentTime) ? Math.round(audio.currentTime * 10) / 10 : 0,
-        volume: Number.isFinite(audio.volume) ? audio.volume : 0.72,
+        volume: $("#audio").volume,
         queueIds: activeQueueIds.filter((id) => byId(id)),
         context: playbackContextLabel,
         playlistId: activeQueuePlaylistId,
@@ -1009,7 +1009,7 @@
 
   const openDevices = () => {
     document.dispatchEvent(new CustomEvent("xotiic:devicesopen"));
-    openModal($("#devices-layer"), "#device-picker-button:not([disabled]), #device-share-link:not([hidden]), #device-copy-link");
+    openModal($("#devices-layer"), "#cast-action:not([disabled]), #output-choose:not([hidden]):not([disabled]), #device-picker-button:not([disabled]), #device-share-link:not([hidden]), #device-copy-link");
   };
 
   const openPlaylist = (id) => {
@@ -1443,7 +1443,7 @@
         title: currentTrack.title,
         artist: currentTrack.artist,
         album: currentTrack.album,
-        artwork: [{ src: currentTrack.cover, sizes: "1200x1200" }],
+        artwork: [{ src: new URL(currentTrack.cover, document.baseURI).href }],
       });
     } catch {
       // Playback still works in browsers with partial Media Session support.

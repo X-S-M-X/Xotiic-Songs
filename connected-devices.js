@@ -103,7 +103,112 @@
 
     $("#now-playing-devices").classList.toggle("is-connected", connected);
     $("#now-playing-devices-label").textContent = connected ? "Connected" : "Devices";
+    renderRoutes();
   };
+
+  const output = window.XotiicOutput;
+  const castButton = $("#cast-action");
+  const choose = $("#output-choose"), reset = $("#output-reset");
+  const devices = navigator.mediaDevices;
+  const canChoose = !!(devices?.selectAudioOutput && audio.setSinkId);
+  const listBox = $("#output-list");
+  let allowed = [];
+  async function listOutputs() {
+    if (canChoose || !audio.setSinkId || !devices?.enumerateDevices) return;
+    try {
+      const items = await devices.enumerateDevices();
+      allowed = items.filter(d => d.kind === "audiooutput" && d.label && d.deviceId && d.deviceId !== "default");
+      listBox.replaceChildren(new Option("Choose speaker…", ""), ...allowed.map(d => new Option(d.label, d.deviceId)));
+      update();
+    } catch { /* Use the phone or computer’s own output menu. */ }
+  }
+  let sinkLabel = "", routeMessage = "", choosing = false;
+  const outputHelp = /Android/i.test(navigator.userAgent)
+    ? "Pair in Bluetooth settings. While music plays, swipe down and use Media output to pick the speaker or headphones."
+    : "Pair in Bluetooth settings, then choose the speaker or headphones in your system’s audio output menu.";
+  function renderRoutes() {
+    const route = output?.state();
+    const other = !!(route?.active || route?.busy || route?.native);
+    const explicit = !!audio.sinkId && audio.sinkId !== "default";
+    $("#output-card").hidden = false;
+    listBox.hidden = !allowed.length || explicit;
+    listBox.disabled = choosing || other;
+    choose.hidden = !canChoose || explicit;
+    reset.hidden = !explicit || !audio.setSinkId;
+    choose.disabled = reset.disabled = other || choosing;
+    $("#output-copy").textContent = other ? "Disconnect remote playback to use local speakers." :
+      routeMessage || (explicit ? "Selected output · " + (sinkLabel || "External speaker") :
+      canChoose || allowed.length ? "Using the system output. You can choose another paired speaker or headphones." : outputHelp);
+    if (!route) return;
+    const { active, busy, native, sdk, none, name, error } = route;
+    $("#cast-card").hidden = false;
+    $("#cast-card").dataset.state = active ? "connected" : busy ? "connecting" : "available";
+    $("#cast-title").textContent = active ? "Casting to " + name : "Google Cast";
+    const ready = sdk === "ready";
+    const pending = sdk === "idle" || sdk === "loading";
+    $("#cast-copy").textContent = error || (native ? "Disconnect the browser device below before switching to Google Cast." :
+      busy ? "Connecting to your receiver…" :
+      active ? "Use the player to pause, seek or skip. Stop casting to bring the song back here." :
+      pending ? "Checking Google Cast support…" :
+      !ready ? "Cast is unavailable here. Try Chrome on Android or desktop, or use the browser picker below." :
+      !player.getCurrentTrack() ? "Choose a song to cast." :
+      none ? "No receivers found yet. Check Wi-Fi, local network permissions and the TV’s Cast settings." :
+      "Send the music, title and cover to a Cast-enabled TV or speaker.");
+    castButton.querySelector("span").textContent = busy ? "Connecting…" : active ? "Stop casting" :
+      !ready && !pending ? "Cast unavailable" : "Choose Chromecast";
+    castButton.disabled = choosing || native || busy || !ready || (!active && !player.getCurrentTrack());
+    if (active || busy || choosing) $("#device-picker-button").disabled = true;
+    if (active) {
+      $("#now-playing-devices").classList.add("is-connected");
+      $("#now-playing-devices-label").textContent = "Casting";
+    }
+    $("#device-status-card").hidden = active || busy;
+  }
+
+  async function selectOutput(useDefault, approved) {
+    if (choosing || (useDefault ? reset : choose).disabled) return;
+    choosing = true;
+    routeMessage = "";
+    update();
+    try {
+      const selected = useDefault ? {deviceId:"", label:""} : approved || await devices.selectAudioOutput();
+      const route = output?.state();
+      if (route?.native || route?.active || route?.busy) return;
+      await audio.setSinkId(selected.deviceId);
+      sinkLabel = selected.label || "";
+      routeMessage = useDefault ? "Using your system’s audio output." : "";
+    } catch (e) {
+      routeMessage = e.name === "NotAllowedError" || e.name === "AbortError"
+        ? "Output unchanged. " + outputHelp
+        : "Unable to switch outputs here. " + outputHelp;
+    } finally { choosing = false; update(); }
+  }
+  listBox.addEventListener("change", () => {
+    const selected = allowed.find(d => d.deviceId === listBox.value);
+    listBox.value = "";
+    if (selected) selectOutput(false, selected);
+  });
+  choose.addEventListener("click", () => selectOutput(false));
+  reset.addEventListener("click", () => selectOutput(true));
+  devices?.addEventListener?.("devicechange", async () => {
+    if (!layer.hidden) listOutputs();
+    const id = audio.sinkId;
+    if (!id || id === "default" || !devices.enumerateDevices) return;
+    try {
+      const list = await devices.enumerateDevices();
+      if (audio.sinkId !== id || list.some(d => d.kind === "audiooutput" && d.deviceId === id)) return;
+      if (!output?.state().active) audio.pause();
+      routeMessage = "Selected output unavailable. Choose the system default or reconnect the device.";
+      update();
+    } catch { /* Some browsers restrict the device list. */ }
+  });
+  castButton.addEventListener("click", () => {
+    if (!output || castButton.disabled) return;
+    if (output.state().active) output.disconnect();
+    else output.connect();
+  });
+  document.addEventListener("xotiic:output", update);
+  document.addEventListener("xotiic:statechange", () => { if (!layer.hidden) update(); });
 
   const copyLink = async () => {
     const value = publicUrl();
@@ -167,6 +272,8 @@
   };
 
   document.addEventListener("xotiic:devicesopen", () => {
+    output?.prepare();
+    listOutputs();
     $("#device-player-url").textContent = publicUrl().replace(/^https?:\/\//, "");
     $("#device-share-link").hidden = !supportsShare;
     $(".device-link-actions").classList.toggle("single-action", !supportsShare);

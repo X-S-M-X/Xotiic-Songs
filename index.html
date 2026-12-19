@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.gstatic.com/cv/js/sender/ https://www.gstatic.com/cast/ https://www.gstatic.com/eureka/; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#050705" />
     <meta name="description" content="The official home of XotiicDuck Music." />
@@ -27,13 +27,13 @@
     <script src="./catalog.js?v=22.3.1" defer></script>
     <script src="./offline.js?v=20" defer></script>
     <template id="listener-modules">
-    <script src="./app.js?v=21.0.0" defer></script>
+    <script src="./app.js?v=22.3.5" defer></script>
     <script src="./download-manager.js?v=20" defer></script>
     <script src="./discovery.js?v=20" defer></script>
     <script src="./storage-tools.js?v=20" defer></script>
     <script src="./online-config.js?v=20" defer></script>
     <script src="./online-platform.js?v=20" defer></script>
-    <script src="./connected-devices.js?v=20.1" defer></script>
+    <script src="./connected-devices.js?v=22.3.5" defer></script>
     </template>
     <link rel="stylesheet" href="./player-hotfix.css?v=1" />
     <link rel="stylesheet" href="./update-20-1.css?v=20.1.1" />
@@ -42,7 +42,8 @@
     <script src="./app-updates/model.js?v=22.3.0" defer></script>
     <script src="./app-updates/runtime.js?v=22.3.0" defer></script>
     <script src="./sessions/credits.js?v=22.3.3" defer></script>
-    <script src="./sessions/start.js?v=22.3.3" defer></script>
+    <script src="./device-output.js?v=22.3.5" defer></script>
+    <script src="./sessions/start.js?v=22.3.5" defer></script>
   </head>
   <body>
     <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -375,7 +376,17 @@
         <button class="modal-backdrop" data-modal-close aria-label="Close connected devices"></button>
         <article class="devices-modal">
           <button class="modal-close icon-only-button" data-modal-close aria-label="Close connected devices"><svg class="ui-icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
-          <header class="devices-heading"><span><svg class="ui-icon" aria-hidden="true"><use href="#icon-devices"></use></svg></span><div><p class="section-kicker">PLAY ON ANOTHER DEVICE</p><h2 id="devices-title">Choose where you listen</h2><p>Your browser controls which wireless players it can show. XotiicDuck will only enable controls that can work here.</p></div></header>
+          <header class="devices-heading"><span><svg class="ui-icon" aria-hidden="true"><use href="#icon-devices"></use></svg></span><div><p class="section-kicker">PLAY ON ANOTHER DEVICE</p><h2 id="devices-title">Choose where you listen</h2><p>Use the same Wi-Fi for Chromecast. For Bluetooth, pair your headphones or speaker in the device settings first.</p></div></header>
+          <section id="cast-card" class="device-status-card" hidden>
+            <div class="device-status-copy" role="status" aria-live="polite"><strong id="cast-title">Google Cast</strong><p id="cast-copy">Send this song and its artwork to a TV or speaker.</p></div>
+            <button id="cast-action" class="device-primary-action" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-cast"></use></svg><span>Choose Chromecast</span></button>
+          </section>
+          <section id="output-card" class="device-status-card" hidden>
+            <div class="device-status-copy" role="status" aria-live="polite"><strong>Bluetooth &amp; speakers</strong><p id="output-copy"></p></div>
+            <select id="output-list" aria-label="Audio output" style="min-width:0;max-width:min(100%,240px);min-height:44px;padding:8px;border-radius:12px;color:var(--text);background:var(--ui-raised);border:1px solid var(--ui-border)" hidden></select>
+            <button id="output-choose" class="device-primary-action" type="button" hidden>Choose output</button>
+            <button id="output-reset" class="device-primary-action" type="button" hidden>Use system default</button>
+          </section>
           <section id="device-status-card" class="device-status-card" data-state="checking" role="status" aria-live="polite">
             <div class="device-status-copy"><span id="device-support-badge" class="device-support-badge"><i></i>CHECKING</span><strong id="device-picker-title">Checking this browser</strong><p id="device-picker-copy">Looking for Remote Playback or AirPlay support.</p></div>
             <button id="device-picker-button" class="device-primary-action" type="button" disabled><svg class="ui-icon" aria-hidden="true"><use href="#icon-devices"></use></svg><span>Checking support</span></button>
@@ -387,7 +398,7 @@
           <details class="device-help">
             <summary><span><strong>Ways to listen elsewhere</strong><small>TV, console, speaker, or another phone</small></span><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron-down"></use></svg></summary>
             <div class="device-help-grid">
-              <article><span>01</span><div><strong>Cast or AirPlay</strong><p>Use the enabled picker above when your browser finds a compatible target.</p></div></article>
+              <article><span>01</span><div><strong>Chromecast or AirPlay</strong><p>For a TV, try Google Cast first for cover art. The browser picker can also send audio to supported devices.</p></div></article>
               <article><span>02</span><div><strong>TV or console browser</strong><p>Share or copy the player link, then open it directly on the other screen.</p></div></article>
               <article><span>03</span><div><strong>Bluetooth audio</strong><p>Pair headphones or speakers in the phone's own Bluetooth settings, then play normally.</p></div></article>
             </div>

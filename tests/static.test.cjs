@@ -267,7 +267,7 @@ test("Updates 19 and 20 keep online services optional and prepare connected devi
   assert.match(devices, /webkitShowPlaybackTargetPicker/);
   assert.match(devices, /watchAvailability/);
   assert.match(worker, /update-19-20\.css\?v=20/);
-  assert.match(worker, /connected-devices\.js\?v=20\.1/);
+  assert.match(worker, /connected-devices\.js\?v=22\.3\.5/);
   assert.equal(wrapper.status, "ready-to-initialize");
   assert.equal(wrapper.signingKeyIncluded, false);
   assert.match(assetLinks, /REPLACE_WITH_THE_REAL_SIGNING_CERTIFICATE/);
@@ -350,7 +350,7 @@ test("Update 20.1.1 queue safeguards remain active in Update 21", () => {
   assert.match(mobile, /\.queue-heading-actions #queue-clear\s*\{[^}]*max-width:\s*none;[^}]*min-height:\s*44px;[^}]*height:\s*auto;/s);
   assert.match(mobile, /white-space:\s*normal;/);
   assert.match(html, /update-20-1\.css\?v=20\.1\.1/);
-  assert.match(html, /app\.js\?v=21\.0\.0/);
+  assert.match(html, /app\.js\?v=22\.3\.5/);
   assert.match(app, /const APP_VERSION = "21\.0\.0"/);
   assert.match(worker, /xotiicduck-portable-v21-adaptive-ui/);
   assert.equal(manifest.version, "21.0.0");
