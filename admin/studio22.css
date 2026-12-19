@@ -76,7 +76,7 @@ html[data-studio] .admin-panel{min-width:0}
 .s-card .ec-face{display:inline-grid;place-content:center;width:72px;height:72px;border-radius:17px;background-size:300% 300%;border:1px solid var(--face);font-size:26px}
 #cast-face .ec-face{width:108px;height:108px}
 #cast-library button:hover,#s-versions button[aria-pressed=true]{border-color:var(--acid);box-shadow:inset 0 0 0 1px var(--acid)}
-.s-card{--cast0:url('../sessions/portraits-0.webp');--cast1:url('../sessions/portraits-1.webp');--cast2:url('../sessions/portraits-2.webp');--cast3:url('../sessions/portraits-3.webp');--cast4:url('../sessions/portraits-4.webp');--cast5:url('../sessions/portraits-5.webp');--cast6:url('../sessions/portraits-6.webp');--cast7:url('../sessions/portraits-7.webp');--cast8:url('../sessions/portraits-8.webp');--cast9:url('../sessions/portraits-9.webp');--cast10:url('../sessions/portraits-10.webp');--cast-will:url('../sessions/will-serfort.webp')}
+.s-card{--cast0:url('../sessions/portraits-0.webp');--cast1:url('../sessions/portraits-1.webp');--cast2:url('../sessions/portraits-2.webp');--cast3:url('../sessions/portraits-3.webp');--cast4:url('../sessions/portraits-4.webp');--cast5:url('../sessions/portraits-5.webp');--cast6:url('../sessions/portraits-6.webp');--cast7:url('../sessions/portraits-7.webp');--cast8:url('../sessions/portraits-8.webp');--cast9:url('../sessions/portraits-9.webp');--cast10:url('../sessions/portraits-10.webp');--cast11:url('../sessions/portraits-11.webp');--cast-will:url('../sessions/will-serfort.webp')}
 .s-deck{padding:12px 0;background:var(--panel)}
 .s-deck audio{width:100%;max-height:46px}
 .s-deck .s-actions{gap:6px}

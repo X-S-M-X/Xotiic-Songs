@@ -27,7 +27,7 @@
       try {
         style = await load('./sessions/player.css?v=22.3.1', true);
         root.dataset.eclipse = '';
-        for (let sheet = 0; sheet < 11; sheet++) {
+        for (let sheet = 0; sheet < 12; sheet++) {
           const file = new URL('./sessions/portraits-' + sheet + '.webp', document.baseURI);
           root.style.setProperty('--cast' + sheet, 'url("' + file.href + '")');
         }
@@ -42,7 +42,7 @@
           const custom = await response.json();
           if (Array.isArray(custom)) window.XDProfiles = custom;
         } catch { /* Built-in cast is always available. */ }
-        await load('./sessions/player.js?v=22.3.5');
+        await load('./sessions/player.js?v=22.3.7');
         if (!window.XotiicPlayer) throw new Error('Player failed to start');
       } catch (error) {
         if (window.XotiicPlayer) throw error;

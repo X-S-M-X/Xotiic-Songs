@@ -2365,7 +2365,13 @@ function portrait(name){
  return '<i aria-hidden="true" class="ec-face" style="--face:'+hueFor(name)+';'+style+'"></i>';
 }
 const namesOf=t=>(fields(t)[0]||'').split(',').map(n=>n.trim()).filter(Boolean);
-const forPerson=name=>latestTracks().filter(t=>namesOf(t).includes(name));
+// Offer a separate Chronoa portrait without rewriting original song or lyric credits.
+const profileNames=t=>{
+ const names=namesOf(t);
+ if(names.includes('Chloe Aubert')&&!names.includes('Chronoa'))names.push('Chronoa');
+ return names;
+};
+const forPerson=name=>latestTracks().filter(t=>profileNames(t).includes(name));
 const nicknames={'Monkey D. Luffy':'straw hat','Sung Jinwoo':'sung jin woo shadow monarch','Goku':'kakarot','Pain':'nagato','Rimuru Tempest':'slime','Diablo':'noir','Carrera':'jaune','Ultima':'violet','Testarossa':'blanc','Cid Kagenou':'shadow'};
 Object.assign(nicknames,extra.nicknames);
 const splitTerms=value=>String(value||'').split(/[,;|、]/).map(s=>s.trim()).filter(Boolean);
@@ -2392,7 +2398,7 @@ function docFor(t){
  if(!searchIndex.has(t)) {
   const [names,shows,tags]=fields(t);
   const anime=splitTerms(shows).map(seriesText).join(" ");
-  searchIndex.set(t,{All:norm([t.title,namesOf(t).map(n=>nicknames[n]).join(' '),names,anime,tags,searchableTrackText(t)].join(' ')),Songs:norm([t.title,t.artist,t.lyrics].join(' ')),Characters:norm(namesOf(t).map(n=>n+" "+(nicknames[n]||"")).join(" ")),Anime:anime,title:norm(t.title)});
+  searchIndex.set(t,{All:norm([t.title,profileNames(t).map(n=>nicknames[n]).join(' '),names,anime,tags,searchableTrackText(t)].join(' ')),Songs:norm([t.title,t.artist,t.lyrics].join(' ')),Characters:norm(profileNames(t).map(n=>n+" "+(nicknames[n]||"")).join(" ")),Anime:anime,title:norm(t.title)});
  }
  return searchIndex.get(t);
 }
@@ -2428,8 +2434,9 @@ function eclipseSearch(input){
  if(q)list.sort((a,b)=>rank(b,q)-rank(a,q));
  const facets=(type,idx,itemsToGroup=list)=>{
   const options=new Map();
-  for(const t of itemsToGroup)for(const raw of (fields(t)[idx]||"").split(',')){
-   const name=raw.trim();if(!name||(q&&idx===0&&!personMatch(name,q))||(q&&idx===1&&scope!=='All'&&!q.split(' ').every(word=>seriesText(name).includes(word))))continue;
+  for(const t of itemsToGroup)for(const raw of (idx===0?profileNames(t):splitTerms(fields(t)[idx]))){
+   const name=raw.trim();if(idx===0&&name==='Chloe Aubert'&&q&&personMatch('Chronoa',q))continue;
+   if(!name||(q&&idx===0&&!personMatch(name,q))||(q&&idx===1&&scope!=='All'&&!q.split(' ').every(word=>seriesText(name).includes(word))))continue;
    if(!options.has(name))options.set(name,idx===0?forPerson(name):latestTracks().filter(song=>(fields(song)[1]||'').split(',').map(s=>s.trim()).includes(name)));
   }
   if(!options.size)return '';
