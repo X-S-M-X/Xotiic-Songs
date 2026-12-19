@@ -61,7 +61,9 @@ function portrait(name){
  if(validPortrait(src))return '<i aria-hidden="true" class="ec-face" style="--face:'+hueFor(name)+';background-size:cover;background-image:url('+src+')"></i>';
  if(name==='Will Serfort' && extra.refreshed)return '<i aria-hidden="true" class="ec-face" style="--face:'+hueFor(name)+';background-size:cover;background-image:var(--cast-will)"></i>';
  const i=tiles.get(name)??castNames.indexOf(name);
- return i<0?'<i class="ec-face ec-initial" aria-hidden="true">'+esc(name.slice(0,1))+'</i>':'<i aria-hidden="true" class="ec-face" style="--face:'+hueFor(name)+';background-image:var(--cast'+Math.floor(i/9)+');background-position:'+i%3*50+'% '+Math.floor((i%9)/3)*50+'%"></i>';
+ if(i<0)return '<i class="ec-face ec-initial" aria-hidden="true">'+esc(name.slice(0,1))+'</i>';
+ const style=extra.tileStyle?.(i)??('background-image:var(--cast'+Math.floor(i/9)+');background-position:'+i%3*50+'% '+Math.floor((i%9)/3)*50+'%');
+ return '<i aria-hidden="true" class="ec-face" style="--face:'+hueFor(name)+';'+style+'"></i>';
 }
 const namesOf=t=>(fields(t)[0]||'').split(',').map(n=>n.trim()).filter(Boolean);
 const nicknames={'Monkey D. Luffy':'straw hat','Sung Jinwoo':'sung jin woo shadow monarch','Goku':'kakarot','Pain':'nagato','Rimuru Tempest':'slime','Diablo':'noir','Carrera':'jaune','Ultima':'violet','Testarossa':'blanc','Cid Kagenou':'shadow'};

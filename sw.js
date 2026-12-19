@@ -1,17 +1,17 @@
 importScripts("./range.js?v=20");
 
-const CACHE_NAME = "xotiicduck-portable-v21-adaptive-ui-for-you-fix-studio-22.3.2";
+const CACHE_NAME = "xotiicduck-portable-v21-adaptive-ui-for-you-fix-studio-22.3.3";
 const MEDIA_CACHE = "xotiic-media-v1";
 const scoped = (file) => new URL(file, self.registration.scope).href;
 const CATALOG_URL = scoped("./catalog.js");
 const RELEASE_URL = scoped("./app-release.json");
 const SHELL = [
-  "./sessions/credits.js?v=22.3.2",
+  "./sessions/credits.js?v=22.3.3",
   "./sessions/profiles.json",
   "./app-updates/banner.png",
 
-  "./sessions/start.js?v=22.3.2",
-  "./sessions/player.js?v=22.3.2",
+  "./sessions/start.js?v=22.3.3",
+  "./sessions/player.js?v=22.3.3",
   "./sessions/player.css?v=22.3.1",
   "./sessions/portraits-0.webp",
   "./sessions/portraits-1.webp",
@@ -19,6 +19,11 @@ const SHELL = [
   "./sessions/portraits-3.webp",
   "./sessions/portraits-4.webp",
   "./sessions/portraits-5.webp",
+  "./sessions/portraits-6.webp",
+  "./sessions/portraits-7.webp",
+  "./sessions/portraits-8.webp",
+  "./sessions/portraits-9.webp",
+  "./sessions/portraits-10.webp",
   "./sessions/will-serfort.webp",
 
   "./app-release.json",

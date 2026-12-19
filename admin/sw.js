@@ -1,21 +1,26 @@
-const CACHE_NAME = "xotiic-upload-v21-artwork-vault-studio-22.3.2";
+const CACHE_NAME = "xotiic-upload-v21-artwork-vault-studio-22.3.3";
 const SHARED_DB = "xotiic-upload-share-inbox-v1";
 const SHARED_STORE = "files";
 const scoped = (file) => new URL(file, self.registration.scope).href;
 const RELEASE_URL = scoped("../app-release.json");
 const SHELL = [
-  "../sessions/credits.js?v=22.3.2",
+  "../sessions/credits.js?v=22.3.3",
   "../sessions/profiles.json",
   "../app-updates/banner.png",
   "./device.js?v=22.3.0",
-  "./cast.js?v=22.3.2",
-  "./studio22.css?v=22.3.2",
+  "./cast.js?v=22.3.3",
+  "./studio22.css?v=22.3.3",
   "../sessions/portraits-0.webp",
   "../sessions/portraits-1.webp",
   "../sessions/portraits-2.webp",
   "../sessions/portraits-3.webp",
   "../sessions/portraits-4.webp",
   "../sessions/portraits-5.webp",
+  "../sessions/portraits-6.webp",
+  "../sessions/portraits-7.webp",
+  "../sessions/portraits-8.webp",
+  "../sessions/portraits-9.webp",
+  "../sessions/portraits-10.webp",
   "../sessions/will-serfort.webp",
 
   "../app-release.json",
@@ -43,7 +48,7 @@ const SHELL = [
   "./admin-hotfix.css?v=20.1",
   "./admin-player-v2.css?v=20.2",
   "./update-21.css?v=21.0.0",
-  "./theme-sync.js?v=20.1",
+  "./theme-sync.js?v=22.3.3",
   "./config.js?v=20",
   "./crypto.js?v=20",
   "./github.js?v=22.3.0",

@@ -94,15 +94,60 @@
   'A Wild Last Boss Appeared!':'yasei no last boss ga arawareta', 'Solo Leveling':'sololeveling'
  };
  // Append only. The order also defines saved character choices on this device.
- // Each tuple stores the display name, accent, sheet and tile within a 3x3 grid.
+ // Each tuple stores the display name, accent, sheet and tile. Sheet 10 is a 2x2 grid, the others are 3x3.
  const portraits = [
   ['Natsu Dragneel','ff7842',4,0], ['Lucy Heartfilia','ffdf77',4,1], ['Erza Scarlet','ff647b',4,2],
   ['Gray Fullbuster','69ceff',4,3], ['Bell Cranel','aacfff',4,4], ['Ban','fa7983',4,5],
   ['Anos Voldigoad','ff4566',4,6], ['Benimaru','ff895c',4,7], ['Beerus','cc85ff',4,8],
   ['Chat Blanc','99ddff',5,0], ['Chrysalis','df99ff',5,1], ['Choi Jong-In','ff8762',5,2],
-  ['Eren Yeager','7ae5ba',5,7], ['Ken Kaneki','ff6378',5,8], ['Arthur Leywin','7ebaff',5,5]
+  ['Eren Yeager','7ae5ba',5,7], ['Ken Kaneki','ff6378',5,8], ['Arthur Leywin','7ebaff',5,5],
+  ['Chloe Aubert','999aff',6,0],
+  ['Meliodas','e4ff69',6,1],
+  ['Shinei Nouzen','f46970',6,2],
+  ['Dagruel','70b5ff',6,3],
+  ['Luminous Valentine','c298ff',6,4],
+  ['Leon Cromwell','ffc867',6,5],
+  ['Eris Boreas Greyrat','ff8763',6,6],
+  ['Guy Crimson','ff4755',6,7],
+  ['Light Yagami','ff7054',6,8],
+  ['Lelouch Lamperouge','c379ff',7,0],
+  ['Shin Reglia','b39cff',7,1],
+  ['Dabi','59baff',7,2],
+  ['Gobta','bdff51',7,3],
+  ['Kaido','c17aff',7,4],
+  ['Granbell Rosso','ffe5af',7,5],
+  ['Ivarage','c267ff',7,6],
+  ['Hinata Sakaguchi','d489ff',7,7],
+  ['Tōshirō Hitsugaya','97eaff',7,8],
+  ['Kuzan','88caff',8,0],
+  ['Ciel','7adfff',8,1],
+  ['Naruto Uzumaki','ffad42',8,2],
+  ['Sasuke Uchiha','aa8bff',8,3],
+  ['Zeldris','ff5381',8,4],
+  ['Eftal','4f9bff',8,5],
+  ['Lumiere Silvamillion Clover','ffe38e',8,6],
+  ['Oldeus','b290ff',8,7],
+  ['Vladilena Milizé','c4c2ff',8,8],
+  ['Esdeath','78daff',9,0],
+  ['Rain','608aff',9,1],
+  ['Misery','56e9ae',9,2],
+  ['Shuna','ff97cf',9,3],
+  ['Zegion','7b89ff',9,4],
+  ['Suzaku Kururugi','ffc972',9,5],
+  ['Tanya von Degurechaff','eacc64',9,6],
+  ['Lufas Maphaahl','ffee8a',9,7],
+  ['Yuu Otosaka','858aff',9,8],
+  ['Nao Tomori','99bbff',10,0],
+  ['Gowther','ff8bca',10,1],
+  ['Naito Mudano','638aff',10,2],
+  ['Magna Swing','ff9346',10,3]
  ];
  // Updated art must keep the original indices used by saved Home selections.
  const refreshed = [['Feldway',5,3],['Michael',5,4],['Dino',5,6]];
- globalThis.XotiicCredits = {credits,nicknames,series,portraits,refreshed};
+ function tileStyle(i){
+  const sheet=Math.floor(i/9), tile=i%9;
+  const side=sheet===10?2:3, step=100/(side-1);
+  return 'background-image:var(--cast'+sheet+');background-size:'+side*100+'% '+side*100+'%;background-position:'+tile%side*step+'% '+Math.floor(tile/side)*step+'%';
+ }
+ globalThis.XotiicCredits = {credits,nicknames,series,portraits,refreshed,tileStyle};
 })();

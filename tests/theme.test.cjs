@@ -71,3 +71,36 @@ test("invalid saved colours return to safe palette values", () => {
   assert.equal(api.current.primary, api.defaults.primary);
   assert.equal(api.current.secondary, api.defaults.secondary);
 });
+
+test('Studio follows the listener on changes, tab restore, logo unlinking and reset',()=>{
+ const listener=loadTheme();
+ const styles=new Map(),root={dataset:{},style:{setProperty:(k,v)=>styles.set(k,v)}};
+ const events={};
+ const addEventListener=(key,f)=>{events[key]=f};
+ const window={addEventListener},document={addEventListener,documentElement:root,querySelector:()=>null};
+ const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+ vm.runInNewContext(read('admin/theme-sync.js'),{window,document,localStorage:{getItem:k=>listener.storage.get(k)||null}});
+ assert.equal(root.dataset.look,'pulse');
+ for(const [theme,accent,key] of [['anime','aqua','tempest'],['anime','void','eclipse'],['classic','pulse','pulse']]){
+  listener.api.apply({theme,accent},{persist:true});
+  events.storage({key:listener.api.STORAGE_KEY});
+  assert.equal(root.dataset.look,key);
+  assert.equal(root.dataset.playerLogo,key);
+  assert.equal(window.XotiicAdminAppearance.current.accent,accent);
+ }
+ listener.storage.set('eclipse.v2.pair','false');
+ listener.storage.set('eclipse.v2.logo','"tempest"');
+ events.storage({key:'eclipse.v2.logo'});
+ assert.equal(root.dataset.playerLogo,'tempest');
+ listener.api.apply({theme:'anime',accent:'custom',primary:'#2244cc'},{persist:true});
+ events.pageshow();
+ assert.equal(styles.get('--admin-custom-primary'),'#2244cc');
+ listener.storage.clear();
+ events.storage({key:null});
+ assert.equal(root.dataset.playerLogo,'pulse');
+ assert.equal(root.dataset.theme,'classic');
+ const css=read('admin/studio22.css');
+ assert.doesNotMatch(css,/--acid:\s*#[a-f0-9]+\s*!important/i);
+ assert.match(css,/html\[data-studio\]\[data-look=tempest\]/);
+ assert.match(css,/html\[data-studio\]\[data-look=eclipse\]/);
+});

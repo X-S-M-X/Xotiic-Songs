@@ -63,6 +63,18 @@
     root.dataset.theme = settings.theme;
     root.dataset.accent = settings.accent;
     root.dataset.motion = settings.motion;
+    // The listener derives its look from the same persisted appearance.
+    const mapped = settings.theme === "classic" ? "pulse"
+      : settings.accent === "void" ? "eclipse" : settings.accent === "aqua" ? "tempest" : null;
+    let previous;
+    try { previous = JSON.parse(localStorage.getItem("eclipse.v2.look")); } catch {}
+    root.dataset.look = mapped || (["pulse","eclipse","tempest"].includes(previous) ? previous : "pulse");
+    let mark = root.dataset.look;
+    try {
+      const key = JSON.parse(localStorage.getItem("eclipse.v2.logo"));
+      if (localStorage.getItem("eclipse.v2.pair") === "false" && ["pulse","eclipse","tempest"].includes(key)) mark = key;
+    } catch {}
+    root.dataset.playerLogo = mark;
     const third = mixHex(settings.primary, settings.secondary, 0.48);
     root.style.setProperty("--admin-custom-primary", settings.primary);
     root.style.setProperty("--admin-custom-primary-rgb", hexToRgb(settings.primary).join(", "));
@@ -79,11 +91,12 @@
   const sync = () => { current = apply(read()); return current; };
 
   window.addEventListener("storage", (event) => {
-    if (event.key === STORAGE_KEY) sync();
+    if (event.key === STORAGE_KEY || ["eclipse.v2.look","eclipse.v2.pair","eclipse.v2.logo"].includes(event.key) || event.key === null) sync();
   });
+  window.addEventListener("pageshow", sync);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) sync();
   });
 
-  window.XotiicAdminAppearance = { STORAGE_KEY, defaults, sanitize, read, apply, sync, current };
+  window.XotiicAdminAppearance = { STORAGE_KEY, defaults, sanitize, read, apply, sync, get current() { return current; } };
 })();
