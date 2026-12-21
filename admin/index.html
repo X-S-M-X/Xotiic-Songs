@@ -43,6 +43,8 @@
     <script src="./cast.js?v=22.3.7" defer></script>
     <script src="../ui/console.js?v=1" defer></script>
     <link rel="stylesheet" href="./studio22.css?v=22.3.7" />
+    <link rel="stylesheet" href="./release.css?v=22.3.9" />
+    <script src="./release.js?v=22.3.9" defer></script>
   </head>
   <body>
     <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -390,9 +392,9 @@
                     <div class="publish-summary"><span class="summary-art" id="summary-art">XD</span><div><p class="section-label">READY CHECK</p><strong id="summary-title">Waiting for release details</strong><small id="summary-meta">MP3 and cover required</small></div></div>
                     <fieldset class="release-mode-selector">
                       <legend>Release visibility</legend>
-                      <label><input type="radio" name="release-mode" value="published" checked /><span><strong>Publish now</strong><small>Use today automatically.</small></span></label>
-                      <label><input type="radio" name="release-mode" value="scheduled" /><span><strong>Schedule</strong><small>Files public now.</small></span></label>
-                      <label><input type="radio" name="release-mode" value="draft" /><span><strong>Draft</strong><small>This device only.</small></span></label>
+                      <label><input type="radio" name="release-mode" value="published" checked /><span><strong>Publish now</strong><small>Show in Music after publishing.</small></span></label>
+                      <label><input type="radio" name="release-mode" value="scheduled" /><span><strong>Schedule</strong><small>Choose when it appears in Music.</small></span></label>
+                      <label><input type="radio" name="release-mode" value="draft" /><span><strong>Draft</strong><small>Save an encrypted copy here.</small></span></label>
                     </fieldset>
                     <div id="schedule-fields" class="schedule-fields" hidden><label class="field"><span>Release date and time</span><input id="release-schedule" type="datetime-local" /><small id="release-timezone-copy">Uses this device's current timezone.</small></label></div>
                     <input id="release-date" type="hidden" />
@@ -408,24 +410,30 @@
                       <label class="field field-wide"><span>Song title</span><input id="release-title" required maxlength="100" placeholder="e.g. Monarchs Collide" /></label>
                       <label class="field"><span>Artist</span><input id="release-artist" required maxlength="80" value="XotiicDuck" /></label>
                       <label class="field"><span>Release type</span><select id="release-album"><option>Single</option><option>EP</option><option>Album</option><option>Soundtrack</option></select></label>
+                      <details class="release-extras"><summary>Album and track number</summary><div class="field-grid">
                       <label class="field field-wide"><span>Album or collection title <small>optional</small></span><input id="release-collection" maxlength="100" placeholder="Leave empty for a standalone single" /><small>Songs with the same title are grouped into one collection page.</small></label>
                       <label class="field"><span>Track number <small>optional</small></span><input id="release-track-number" type="number" inputmode="numeric" min="1" max="999" placeholder="1" /></label>
+                      </div></details>
                       <label class="field"><span>Genre</span><input id="release-genre" required maxlength="60" value="Anime J-Rock" /></label>
                       <label class="field"><span>Franchise <small>optional</small></span><input id="release-franchise" maxlength="80" placeholder="e.g. Tensura" /></label>
                       <label class="field"><span>Mood <small>optional</small></span><input id="release-mood" maxlength="60" placeholder="e.g. Cinematic battle" /></label>
                       <label class="field"><span>Character <small>optional</small></span><input id="release-character" list="cast-suggestions" maxlength="80" placeholder="e.g. Rimuru Tempest" /></label>
+                      <details class="release-extras"><summary>Vocals, credits and discovery tags</summary><div class="field-grid">
                       <label class="field"><span>Energy <small>optional</small></span><select id="release-energy"><option value="">Not set</option><option>Low</option><option>Medium</option><option>High</option></select></label>
                       <label class="field"><span>Vocal style <small>optional</small></span><input id="release-vocal-style" maxlength="60" placeholder="e.g. Anime rock duet" /></label>
                       <label class="field"><span>Performance <small>optional</small></span><select id="release-performance"><option value="">Not set</option><option>Solo</option><option>Versus</option><option>Collaboration</option></select></label>
                       <label class="field field-wide"><span>Discovery tags <small>optional</small></span><input id="release-tags" maxlength="240" placeholder="Rimuru, battle anthem, anime opening" /><small>Separate tags with commas. They improve search without changing the visible title.</small></label>
                       <label class="field field-wide"><span>Similar release IDs <small>optional</small></span><input id="release-similar" maxlength="300" placeholder="rise, monarchs-collide" /><small>Comma-separated release IDs improve local More Like This collections.</small></label>
                       <label class="field field-wide"><span>Credits <small>optional</small></span><input id="release-credits" maxlength="500" placeholder="Writing, production or featured vocal credits" /></label>
+                      </div></details>
                       <label class="check-field metadata-check"><input id="release-explicit" type="checkbox" /><span>Mark this release as explicit</span></label>
                       <label class="field"><span>Duration</span><input id="release-duration" inputmode="numeric" readonly placeholder="Detected from MP3" /></label>
                       <label class="field"><span>Release ID</span><input id="release-id" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" maxlength="80" placeholder="generated-from-title" /><small>Lowercase letters, numbers and hyphens.</small></label>
+                      <details class="release-extras"><summary>YouTube, description and lyrics</summary><div class="field-grid">
                       <label class="field field-wide"><span>YouTube link <small>optional</small></span><input id="release-youtube" type="url" maxlength="500" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." /><small>Only youtube.com and youtu.be links are accepted.</small></label>
                       <label class="field field-wide"><span>Short description <small>optional</small></span><textarea id="release-description" maxlength="280" rows="4" placeholder="A short line about the track or matchup."></textarea><small><span id="description-count">0</span>/280</small></label>
                       <label class="field field-wide"><span>Lyrics <small>optional · can be added later</small></span><textarea id="release-lyrics" maxlength="30000" rows="8" placeholder="Paste the final lyrics here whenever you want them available in Now Playing."></textarea><small><span id="lyrics-count">0</span>/30,000 · Leave empty to hide the Lyrics button.</small></label>
+                      </div></details>
                     </div>
                   </div>
                   <div class="safety-strip"><span><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-shield"></use></svg></span><div><strong>Owner-only publishing</strong><p>The console verifies your GitHub identity before every session. Your token is decrypted only while this page is unlocked.</p></div></div>

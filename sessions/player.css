@@ -647,3 +647,44 @@ html[data-scene^="face-"] #app .hero-copy h1{max-width:58%;font-size:clamp(38px,
  #app #playlist-detail-list small{font-size:12px!important}
 }
 
+
+/* Wide screens share the transport and focus boundary with the open panel. */
+@media(min-width:960px){
+ #app #now-playing-layer[data-panel]{
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(420px,43vw,700px);
+  gap:clamp(18px,3vw,56px);padding:clamp(16px,2.4vw,40px);box-sizing:border-box;
+  height:100dvh;overflow:hidden;align-items:stretch;
+  background:radial-gradient(ellipse at 15% 25%,color-mix(in srgb,var(--ec-accent) 12%,transparent),transparent 58%),var(--ec-bg)!important
+ }
+ #app #now-playing-layer[data-panel] .now-playing-surface{width:100%;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 10px;scrollbar-width:thin}
+ #app #now-playing-layer[data-panel] .now-playing-header{min-height:52px;padding:0}
+ #app #now-playing-layer[data-panel] .now-playing-body{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:10px 0 28px;width:min(100%,510px);margin:auto;min-height:0}
+ #app #now-playing-layer[data-panel] .now-playing-art>.artwork{width:min(100%,clamp(145px,calc(100dvh - 435px),420px));margin:auto;aspect-ratio:1}
+ #app #now-playing-layer[data-panel] .now-playing-title-row h2{font-size:clamp(22px,2vw,34px)}
+ #app #now-playing-layer[data-panel] .now-playing-actions{margin-top:10px;padding-top:6px}
+ #app #now-playing-layer[data-panel=lyrics] #now-playing-lyrics-toggle,
+ #app #now-playing-layer[data-panel=queue] #now-playing-queue{background:color-mix(in srgb,var(--ec-accent) 14%,transparent);color:var(--ec-accent)}
+ #app #now-playing-layer[data-panel] :is(#queue-layer,.verse[open]){
+  position:relative;inset:auto;align-self:stretch;z-index:1;margin:0;width:100%;height:100%;min-width:0;min-height:0;
+  max-width:none;max-height:100%;overflow:hidden;box-sizing:border-box;background:transparent;backdrop-filter:none
+ }
+ #app #now-playing-layer[data-panel] #queue-layer{display:block;padding:0}
+ #app #now-playing-layer[data-panel] #queue-layer>.modal-backdrop{display:none}
+ #app #now-playing-layer[data-panel] :is(.queue-modal,.verse[open]){
+  position:relative;box-sizing:border-box;margin:0;width:100%;height:100%;max-height:100%;padding:24px;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--ec-accent) 8%,var(--ec-pane)),var(--ec-bg) 78%)!important;
+  border:1px solid #ffffff1c;border-radius:22px;box-shadow:0 15px 50px #0002;overflow:hidden
+ }
+ #app #now-playing-layer[data-panel] .verse .ec-atmos{position:absolute}
+ #app #now-playing-layer[data-panel] .verse .vs-scroll button[data-line]{font-size:clamp(21px,2vw,31px)}
+ #app #now-playing-layer[data-panel] .verse .vs-transport{display:flex;justify-content:flex-end;margin:0}
+ #app #now-playing-layer[data-panel] .verse :is(#vs-play,footer>.vs-bar){display:none}
+ #app #now-playing-layer[data-panel] .verse .vs-scroll{max-height:none;flex:1}
+ #app #now-playing-layer[data-panel] #queue-list{min-height:0;overflow-y:auto}
+ @media(max-height:620px){
+  #app #now-playing-layer[data-panel] .now-playing-body{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:start}
+  #app #now-playing-layer[data-panel] .now-playing-details{min-width:0}
+  #app #now-playing-layer[data-panel] .verse[open]{display:flex;overflow-y:auto}
+  #app #now-playing-layer[data-panel] .verse .vs-scroll{min-height:105px}
+ }
+}

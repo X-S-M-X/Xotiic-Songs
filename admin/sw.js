@@ -1,9 +1,11 @@
-const CACHE_NAME = "xotiic-upload-v21-artwork-vault-studio-22.3.7-xm12b";
+const CACHE_NAME = "xotiic-upload-v21-artwork-vault-studio-22.3.7-xm13";
 const SHARED_DB = "xotiic-upload-share-inbox-v1";
 const SHARED_STORE = "files";
 const scoped = (file) => new URL(file, self.registration.scope).href;
 const RELEASE_URL = scoped("../app-release.json");
 const SHELL = [
+  "./release.css?v=22.3.9",
+  "./release.js?v=22.3.9",
   "../ui/identity.js?v=22.3.8", "../ui/identity.css?v=22.3.8", "../ui/assets/xs-192.png?v=20261221", "../ui/assets/xs-512.png?v=20261221",
   "../sessions/credits.js?v=22.3.7",
   "../sessions/profiles.json",
