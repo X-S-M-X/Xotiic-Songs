@@ -65,14 +65,14 @@
     root.dataset.motion = settings.motion;
     // The listener derives its look from the same persisted appearance.
     const mapped = settings.theme === "classic" ? "pulse"
-      : settings.accent === "void" ? "eclipse" : settings.accent === "aqua" ? "tempest" : null;
+      : settings.accent === "void" ? "eclipse" : settings.accent === "aqua" ? "tempest" : window.XMIdentity?.match(settings);
     let previous;
     try { previous = JSON.parse(localStorage.getItem("eclipse.v2.look")); } catch {}
-    root.dataset.look = mapped || (["pulse","eclipse","tempest"].includes(previous) ? previous : "pulse");
+    root.dataset.look = mapped || (Object.keys(window.XMIdentity?.palette || {pulse:1,eclipse:1,tempest:1}).includes(previous) ? previous : "pulse");
     let mark = root.dataset.look;
     try {
       const key = JSON.parse(localStorage.getItem("eclipse.v2.logo"));
-      if (localStorage.getItem("eclipse.v2.pair") === "false" && ["pulse","eclipse","tempest"].includes(key)) mark = key;
+      if (localStorage.getItem("eclipse.v2.pair") === "false" && Object.keys(window.XMIdentity?.palette || {pulse:1,eclipse:1,tempest:1}).includes(key)) mark = key;
     } catch {}
     root.dataset.playerLogo = mark;
     const third = mixHex(settings.primary, settings.secondary, 0.48);

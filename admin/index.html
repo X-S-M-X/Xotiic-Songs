@@ -14,10 +14,12 @@
     <meta name="format-detection" content="telephone=no" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <title>Xotiic Studio | Artist Console</title>
-    <link rel="manifest" href="./manifest.webmanifest?v=22.3.0" />
-    <link rel="icon" href="../favicon.svg?v=20261218" />
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=20261218" />
-    <script src="./theme-sync.js?v=22.3.7"></script>
+    <script src="../ui/identity.js?v=xm12"></script>
+    <link rel="stylesheet" href="../ui/identity.css?v=xm12" />
+    <link rel="manifest" href="./manifest.webmanifest?v=xm12" />
+    <link rel="icon" href="../ui/assets/xs-192.png" />
+    <link rel="apple-touch-icon" href="../ui/assets/xs-192.png" />
+    <script src="./theme-sync.js?v=xm12"></script>
     <link rel="stylesheet" href="./styles.css?v=20" />
     <link rel="stylesheet" href="./update-12.css?v=20" />
     <link rel="stylesheet" href="./update-13-14.css?v=20" />
@@ -74,7 +76,7 @@
     <datalist id="cast-suggestions"></datalist><div class="admin-shell">
       <header class="admin-topbar">
         <a class="admin-brand" href="../" aria-label="Return to XotiicDuck Music">
-          <span class="brand-mark">XD</span>
+          <span class="brand-mark" data-xs-icon>XS</span>
           <span><strong>XOTIIC STUDIO</strong><small>ARTIST CONSOLE</small></span>
         </a>
         <div class="topbar-actions">
@@ -221,6 +223,7 @@
             </section>
             <section class="admin-panel" data-panel="branding" hidden>
               <button class="panel-link xd-updates-back" type="button" data-admin-panel="security" data-legacy-update-control hidden>Back to Security</button>
+              <label class="xs-picker">Studio design<select id="xs-look" aria-label="Studio design on this device"><option value="auto">Match Music</option></select></label>
               <div class="xd-updates-tabs" role="tablist" aria-label="App update settings">
                 <button id="app-tab-versions" type="button" role="tab" aria-controls="app-updates-versions" aria-selected="true" data-updates-tab="versions">Versions &amp; recovery</button>
                 <button id="app-tab-branding" type="button" role="tab" aria-controls="branding-form" aria-selected="false" data-updates-tab="branding">Branding &amp; logos</button>

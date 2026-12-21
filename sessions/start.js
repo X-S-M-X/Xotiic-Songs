@@ -42,7 +42,7 @@
           const custom = await response.json();
           if (Array.isArray(custom)) window.XDProfiles = custom;
         } catch { /* Built-in cast is always available. */ }
-        await load('./sessions/player.js?v=22.3.7');
+        await load('./sessions/player.js?v=xm12');
         if (!window.XotiicPlayer) throw new Error('Player failed to start');
       } catch (error) {
         if (window.XotiicPlayer) throw error;

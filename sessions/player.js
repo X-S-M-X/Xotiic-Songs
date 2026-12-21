@@ -2289,7 +2289,7 @@ for(const [key,name] of scenes){
 }
 function applyScene(key,save=false) {
  root.dataset.scene=(scenes.some(entry=>entry[0]===key)||(/^face-(0|[1-9]\d*)$/.test(key)&&Number(key.slice(5))<castNames.length))?key:'duo';
- if(save)syncHero();
+ if(save){syncHero();if($('#xm-emblem')){xmArt=false;updateBrand()}}
  $$('.ec-choice').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===root.dataset.scene)));
  if(save)try{localStorage.setItem('eclipse-scene',root.dataset.scene)}catch{}
 }
@@ -2572,12 +2572,14 @@ const marks={
  eclipse:'<svg class="ec-logo" viewBox="0 0 112 60" aria-hidden="true"><path fill="#ab73ff" fill-rule="evenodd" d="M11 6H32L42 19 57 6H77L50 31 63 54H43L35 42 21 54H1L28 29ZM76 6H90Q115 7 102 34 93 54 72 54H58ZM84 18 74 42Q84 43 90 31 96 17 84 18Z"/><path d="M1 59C24 37 94 28 111 0 105 28 34 41 1 59" fill="#ffd66a"/></svg>',
  tempest:'<svg class="ec-logo" viewBox="0 0 125 60" aria-hidden="true"><path fill="#50e8ff" fill-rule="evenodd" d="M0 4 33 12 39 23 10 17ZM9 23 38 28 31 35 15 32ZM18 38 29 39 24 45ZM89 6H109L124 22 110 49 97 55H68ZM96 19 86 42H98L109 23 105 19Z"/><path fill="white" d="M33 5H52L59 19 72 5H91L66 32 77 55H57L51 42 30 57 47 30Z"/></svg>'
 };
+const xmDesign=window.XMIdentity;
 const stylesets={
  pulse:['Pulse','#c2ff39','#9970ff','classic','pulse'],
  eclipse:['Eclipse','#be99ff','#ffba4d','anime','void'],
- tempest:['Tempest','#59e8ff','#477dff','anime','aqua']
+ tempest:['Tempest','#59e8ff','#477dff','anime','aqua'],
+ ...xmDesign.extra
 };
-const studio=el('section','ec-studio','<div class="ec-section-line"><b>Player design</b><small>Choose a look</small></div><div class="ec-styles"></div><div class="ec-section-line"><b>XD logo</b><label><input type="checkbox" id="ec-link-logo"> Match design</label></div><div class="ec-logos"></div>');
+const studio=el('section','ec-studio','<div class="ec-section-line"><b>Player design</b><small>Choose a look</small></div><div class="ec-styles"></div><div class="ec-section-line" id="xm-emblem-row"><label><input type="checkbox" id="xm-emblem"> Use theme artwork on Home</label></div><div class="ec-section-line"><b>Music logo</b><label><input type="checkbox" id="ec-link-logo"> Match design</label></div><div class="xm-family"><button type="button" data-family="XM">XM</button><button type="button" data-family="XD">XD</button><button type="button" data-family="original">Classic XD</button></div><div class="ec-logos"></div>');
 $('.ec-scenes').before(studio);
 $('.settings-heading h2').textContent='Appearance';
 $('.settings-heading p:last-child').textContent='Your look, saved on this device.';
@@ -2587,11 +2589,21 @@ $('.appearance-options').before(fine);
 fine.append($('.appearance-options'),$('#accent-settings'),$('#custom-accent-fields'));
 function known(key){return Object.hasOwn(stylesets,key)?key:'pulse'}
 let selectedLook=known(stash.get('look',window.XotiicRelease?.config?.activeVersion==='22.3.0'?'eclipse':'pulse')), selectedLogo=known(stash.get('logo',selectedLook)),linkLogo=stash.get('pair',true);
+let xmFamily=stash.get('monogram','XM'),xmArt=stash.get('emblem',true);
+if(!['XM','XD','original'].includes(xmFamily))xmFamily='XM';
+const xmMark=key=>xmFamily==='original'&&marks[key]?marks[key]:xmDesign.mark(xmFamily==='XM'?'XM':'XD',key);
 function updateBrand(){
  root.dataset.look=selectedLook;
  $('#ec-link-logo').checked=linkLogo;
  if(linkLogo)selectedLogo=selectedLook;
- $$('.brand-mark').forEach(node=>node.innerHTML=marks[selectedLogo]);
+ xmDesign.paint(root,selectedLook);
+ root.dataset.emblem=xmDesign.extra[selectedLook]&&xmArt?'on':'off';
+ $('#xm-emblem-row').hidden=!xmDesign.extra[selectedLook];
+ $('#xm-emblem').checked=xmArt&&root.dataset.scene==='duo';
+ $$('.brand-mark').forEach(node=>node.innerHTML=xmMark(selectedLogo));
+ $$('.xm-family button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.family===xmFamily)));
+ $$('.ec-logos button').forEach(b=>{b.querySelector('svg').outerHTML=xmMark(b.dataset.key)});
+ stash.put('monogram',xmFamily);stash.put('emblem',xmArt);
  $$('.ec-logos button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===selectedLogo)));
  $$('.ec-styles button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===selectedLook)));
  stash.put('look',selectedLook);stash.put('logo',selectedLogo);stash.put('pair',linkLogo);
@@ -2599,19 +2611,26 @@ function updateBrand(){
 function setLook(key){
  selectedLook=known(key);
  const [,primary,secondary,theme,accent]=stylesets[selectedLook];
- const updated=appearanceApi.apply({...appearanceApi.read(),theme,accent},{persist:true,announce:true});
+ const updated=appearanceApi.apply({...appearanceApi.read(),theme,accent,...(accent==='custom'?{primary,secondary}:{})},{persist:true,announce:true});
  syncAppearanceControls(updated);updateBrand();
 }
 for(const [key,[name,p,s]] of Object.entries(stylesets)){
- const a=el('button','ec-skin','<i></i><span>'+name+'</span>'),b=el('button','ec-mark',marks[key]+'<span>'+name+'</span>');
+ const a=el('button','ec-skin','<i></i><span>'+name+'</span>'),b=el('button','ec-mark',xmMark(key)+'<span>'+name+'</span>');
  for(const node of [a,b]){node.dataset.key=key;node.style.setProperty('--a',p);node.style.setProperty('--b',s);node.type='button'}
  a.setAttribute('aria-label',name+' design');b.setAttribute('aria-label',name+' logo');
+ if(key==='fire')for(const list of ['.ec-styles','.ec-logos'])$(list).append(el('div','xm-divider','Dragon Slayer'));
+ if(xmDesign.extra[key]){
+  a.dataset.emblem=key;
+  a.style.setProperty('--art',xmDesign.url(xmDesign.crest(key)));
+ }
  $('.ec-styles').append(a);$('.ec-logos').append(b);
  a.onclick=()=>setLook(key);
  b.onclick=()=>{linkLogo=false;selectedLogo=key;updateBrand()};
 }
+$$('.xm-family button').forEach(b=>b.onclick=()=>{xmFamily=b.dataset.family;updateBrand()});
+$('#xm-emblem').onchange=e=>{xmArt=e.target.checked;if(xmArt){applyScene('duo',true);xmArt=true;}updateBrand()};
 $('#ec-link-logo').onchange=e=>{linkLogo=e.target.checked;updateBrand()};
-$('#appearance-reset').addEventListener('click',()=>{linkLogo=true;selectAtmos('Aurora');setLook('pulse')});
+$('#appearance-reset').addEventListener('click',()=>{linkLogo=true;xmFamily='XM';xmArt=true;selectAtmos('Aurora');setLook('pulse')});
 updateBrand();
 const syncAppearanceModal=()=>{const pane=$('.settings-modal');pane.scrollTop=0};
 $$('[data-settings-open]').forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(syncAppearanceModal)));
@@ -2834,7 +2853,7 @@ const spotPlay=el('button','primary-button',iconMarkup('play')+'<span>Play mix</
 spotPlay.id='ec-spot-play';spotPlay.type='button';prevFeatured.before(spotPlay);
 syncHero();
 function alignLook(settings){
- const mapped=settings.theme==='classic'?'pulse':settings.accent==='void'?'eclipse':settings.accent==='aqua'?'tempest':null;
+ const mapped=settings.theme==='classic'?'pulse':settings.accent==='void'?'eclipse':settings.accent==='aqua'?'tempest':xmDesign.match(settings);
  if(mapped)selectedLook=mapped;
  updateBrand();
  if(!mapped)$$('.ec-styles button').forEach(b=>b.setAttribute('aria-pressed','false'));
