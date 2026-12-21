@@ -1,10 +1,10 @@
-const CACHE_NAME = "xotiic-upload-v21-artwork-vault-studio-22.3.7-xm12";
+const CACHE_NAME = "xotiic-upload-v21-artwork-vault-studio-22.3.7-xm12b";
 const SHARED_DB = "xotiic-upload-share-inbox-v1";
 const SHARED_STORE = "files";
 const scoped = (file) => new URL(file, self.registration.scope).href;
 const RELEASE_URL = scoped("../app-release.json");
 const SHELL = [
-  "../ui/identity.js?v=xm12", "../ui/identity.css?v=xm12", "../ui/assets/xs-192.png", "../ui/assets/xs-512.png",
+  "../ui/identity.js?v=22.3.8", "../ui/identity.css?v=22.3.8", "../ui/assets/xs-192.png?v=20261221", "../ui/assets/xs-512.png?v=20261221",
   "../sessions/credits.js?v=22.3.7",
   "../sessions/profiles.json",
   "../app-updates/banner.png",
@@ -50,14 +50,14 @@ const SHELL = [
   "./admin-hotfix.css?v=20.1",
   "./admin-player-v2.css?v=20.2",
   "./update-21.css?v=21.0.0",
-  "./theme-sync.js?v=xm12",
+  "./theme-sync.js?v=22.3.8",
   "./config.js?v=20",
   "./crypto.js?v=20",
   "./github.js?v=22.3.0",
   "./app.js?v=22.3.1",
   "./studio.js?v=20",
   "./artwork-vault.js?v=21.0.0",
-  "./manifest.webmanifest?v=xm12",
+  "./manifest.webmanifest?v=22.3.8",
   "../favicon.svg?v=20261218",
   "../apple-touch-icon.png?v=20261218",
   "../icon-192.png?v=20261218",
