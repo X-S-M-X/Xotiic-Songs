@@ -2424,7 +2424,322 @@ window.XOTIICDUCK_RELEASES = [
     "updatedAt": "2026-12-18T21:41:44.259Z",
     "releaseAt": "2026-12-21T23:00:00.000Z",
     "lyrics": "[Intro]\nYou gave me fire, you gave me a name\nI spent my life trying to find you again\nNow every road, wherever I roam\nLeads to the ones that I call home\n\n[Verse 1]\nRaised by a dragon, learned to breathe the world in flame\nThen July came and took him, left me calling out his name\nA scarf around my shoulders, little more than hope to hold\nKept on running toward the future through the nights that turned so cold\n\nFound a guild with broken tables, fists flying through the air\nWhere the loudest fights meant nothing when somebody needed care\nHappy laughing at my shoulder, Lucy running at my side\nGray and Erza right behind me when the sparks began to fly\n\nThey can say I'm always reckless, that I never think things through\nBut when someone's hurting family, what else am I meant to do?\nThere's a mark upon my shoulder, and I wear it like a vow\nIf you come for Fairy Tail, you're gonna have to face me now\n\n[Pre-Chorus]\nI hear his voice beneath the thunder\nI feel that fire through the pain\nAnd when you think you've seen me fall\nI'll find a reason to rise again\n\n[Chorus]\nWHEN THE SKY FALLS, I'LL SET IT ALIGHT!\nWITH A HEART FULL OF SCARS AND A FIST FULL OF FIRE!\nI WAS BORN FROM THE DARK, BUT I KNOW WHO I AM!\nNOT A CURSE OR A PAWN IN MY BROTHER'S PLAN!\nI'LL TAKE EVERY HIT, I'LL COME BACK FOR MY FRIENDS!\nTHERE'S A HOME IN THIS WORLD THAT I'LL FIGHT TO DEFEND!\nLET THE DRAGONS COME DOWN, LET THE HEAVENS DESCEND!\nI'LL BE THE FIRE THAT BURNS BEYOND THE END!\n\n[Verse 2]\nThen the sky split wide open, heard my father call again\nAll the years I spent searching just to see his face again\nBlack wings swallowed daylight, saw the Fire Dragon fall\nFor a moment I was helpless, couldn't save him after all\n\nTook the road with Happy, turned the heartbreak into drive\nEvery mile another promise to keep what he'd taught alive\nThen the Black Mage told me secrets, said he'd written out my fate\nFour hundred years of silence, brought me back beyond the grave\n\nE.N.D. across the pages, demon seed beneath my skin\nBut a name can't make me monstrous, and it won't decide who wins\nI don't care who brought me back or what they meant for me to be\nI'm the guy who'll break the heavens if they come for my family\n\n[Pre-Chorus]\nI hear his voice beneath the thunder\nI see their faces through the rain\nAnd even if this body's breaking\nThe heart inside won't bow to fate\n\n[Chorus]\nWHEN THE SKY FALLS, I'LL SET IT ALIGHT!\nWITH A HEART FULL OF SCARS AND A FIST FULL OF FIRE!\nI WAS BORN FROM THE DARK, BUT I KNOW WHO I AM!\nNOT A CURSE OR A PAWN IN MY BROTHER'S PLAN!\nI'LL TAKE EVERY HIT, I'LL COME BACK FOR MY FRIENDS!\nTHERE'S A HOME IN THIS WORLD THAT I'LL FIGHT TO DEFEND!\nLET THE DRAGONS COME DOWN, LET THE HEAVENS DESCEND!\nI'LL BE THE FIRE THAT BURNS BEYOND THE END!\n\n[Bridge]\nI couldn't stop the darkness\nI couldn't make you stay\nI only had your lessons\nWhen the sky took you away\n\nBut I know what you would tell me\nIf you saw me standing here\nThe fire was never just your power\nIt was loving without fear\n\n[Build]\nSo let the black dragon find me\nLet the whole world see the light\nSix more dragon hearts beside me\nAnd we're ending this tonight!\n\n[Final Chorus]\nWHEN THE SKY FALLS, I'LL SET IT ALIGHT!\nWITH A HEART FULL OF SCARS AND A FIST FULL OF FIRE!\nI WAS BORN FROM THE DARK, BUT I KNOW WHO I AM!\nNOT A CURSE OR A PAWN IN MY BROTHER'S PLAN!\nI'LL TAKE EVERY HIT, I'LL COME BACK FOR MY FRIENDS!\nTHERE'S A HOME IN THIS WORLD THAT I'LL FIGHT TO DEFEND!\nLET THE DRAGONS COME DOWN, LET THE HEAVENS DESCEND!\nI'LL BE THE FIRE THAT BURNS BEYOND THE END!\n\nYOU CAN BURY THE PAST, YOU CAN BLACK OUT THE SUN\nBUT THE FLAME THAT YOU GAVE ME WILL ALWAYS LIVE ON!\n\n[Outro]\nWherever the next road leads\nWhatever waits around the bend\nI've got my family beside me\nSo this fire has no end",
-    "franchise": "Fairy Tail"
+    "franchise": "Fairy Tail",
+    "character": "Natsu Dragneel",
+    "lyricSync": [
+      [
+        3.705,
+        "Natsu Dragneel"
+      ],
+      [
+        9.565,
+        "Natsu Dragneel"
+      ],
+      [
+        15.518,
+        "Natsu Dragneel"
+      ],
+      [
+        21.172,
+        "Natsu Dragneel"
+      ],
+      [
+        31.037,
+        "Natsu Dragneel"
+      ],
+      [
+        33.387,
+        "Natsu Dragneel"
+      ],
+      [
+        36.597,
+        "Natsu Dragneel"
+      ],
+      [
+        39.126,
+        "Natsu Dragneel"
+      ],
+      [
+        42.074,
+        "Natsu Dragneel"
+      ],
+      [
+        44.944,
+        "Natsu Dragneel"
+      ],
+      [
+        47.737,
+        "Natsu Dragneel"
+      ],
+      [
+        50.752,
+        "Natsu Dragneel"
+      ],
+      [
+        53.816,
+        "Natsu Dragneel"
+      ],
+      [
+        56.692,
+        "Natsu Dragneel"
+      ],
+      [
+        59.428,
+        "Natsu Dragneel"
+      ],
+      [
+        62.322,
+        "Natsu Dragneel"
+      ],
+      [
+        65.865,
+        "Natsu Dragneel"
+      ],
+      [
+        68.878,
+        "Natsu Dragneel"
+      ],
+      [
+        71.085,
+        "Natsu Dragneel"
+      ],
+      [
+        73.196,
+        "Natsu Dragneel"
+      ],
+      [
+        78.291,
+        "Natsu Dragneel"
+      ],
+      [
+        81.009,
+        "Natsu Dragneel"
+      ],
+      [
+        84.169,
+        "Natsu Dragneel"
+      ],
+      [
+        86.885,
+        "Natsu Dragneel"
+      ],
+      [
+        90.054,
+        "Natsu Dragneel"
+      ],
+      [
+        92.799,
+        "Natsu Dragneel"
+      ],
+      [
+        95.617,
+        "Natsu Dragneel"
+      ],
+      [
+        98.354,
+        "Natsu Dragneel"
+      ],
+      [
+        106.556,
+        "Natsu Dragneel"
+      ],
+      [
+        109.426,
+        "Natsu Dragneel"
+      ],
+      [
+        112.454,
+        "Natsu Dragneel"
+      ],
+      [
+        115.062,
+        "Natsu Dragneel"
+      ],
+      [
+        118.24,
+        "Natsu Dragneel"
+      ],
+      [
+        120.958,
+        "Natsu Dragneel"
+      ],
+      [
+        123.752,
+        "Natsu Dragneel"
+      ],
+      [
+        126.937,
+        "Natsu Dragneel"
+      ],
+      [
+        130.381,
+        "Natsu Dragneel"
+      ],
+      [
+        133.308,
+        "Natsu Dragneel"
+      ],
+      [
+        136.259,
+        "Natsu Dragneel"
+      ],
+      [
+        139.086,
+        "Natsu Dragneel"
+      ],
+      [
+        142.58,
+        "Natsu Dragneel"
+      ],
+      [
+        145.457,
+        "Natsu Dragneel"
+      ],
+      [
+        148.304,
+        "Natsu Dragneel"
+      ],
+      [
+        150.718,
+        "Natsu Dragneel"
+      ],
+      [
+        156.655,
+        "Natsu Dragneel"
+      ],
+      [
+        159.417,
+        "Natsu Dragneel"
+      ],
+      [
+        162.325,
+        "Natsu Dragneel"
+      ],
+      [
+        164.978,
+        "Natsu Dragneel"
+      ],
+      [
+        168.188,
+        "Natsu Dragneel"
+      ],
+      [
+        170.79,
+        "Natsu Dragneel"
+      ],
+      [
+        173.649,
+        "Natsu Dragneel"
+      ],
+      [
+        176.484,
+        "Natsu Dragneel"
+      ],
+      [
+        182.672,
+        "Natsu Dragneel"
+      ],
+      [
+        185.383,
+        "Natsu Dragneel"
+      ],
+      [
+        188.175,
+        "Natsu Dragneel"
+      ],
+      [
+        190.726,
+        "Natsu Dragneel"
+      ],
+      [
+        193.787,
+        "Natsu Dragneel"
+      ],
+      [
+        196.473,
+        "Natsu Dragneel"
+      ],
+      [
+        199.382,
+        "Natsu Dragneel"
+      ],
+      [
+        202.276,
+        "Natsu Dragneel"
+      ],
+      [
+        205.469,
+        "Natsu Dragneel"
+      ],
+      [
+        208.379,
+        "Natsu Dragneel"
+      ],
+      [
+        211.047,
+        "Natsu Dragneel"
+      ],
+      [
+        214.14,
+        "Natsu Dragneel"
+      ],
+      [
+        222.94,
+        "Natsu Dragneel"
+      ],
+      [
+        225.79,
+        "Natsu Dragneel"
+      ],
+      [
+        228.867,
+        "Natsu Dragneel"
+      ],
+      [
+        231.603,
+        "Natsu Dragneel"
+      ],
+      [
+        234.617,
+        "Natsu Dragneel"
+      ],
+      [
+        237.339,
+        "Natsu Dragneel"
+      ],
+      [
+        240.183,
+        "Natsu Dragneel"
+      ],
+      [
+        242.918,
+        "Natsu Dragneel"
+      ],
+      [
+        248.545,
+        "Natsu Dragneel"
+      ],
+      [
+        254.12,
+        "Natsu Dragneel"
+      ],
+      [
+        260.25,
+        "Natsu Dragneel"
+      ],
+      [
+        262.672,
+        "Natsu Dragneel"
+      ],
+      [
+        265.463,
+        "Natsu Dragneel"
+      ],
+      [
+        269.118,
+        "Natsu Dragneel"
+      ]
+    ]
   },
   {
     "id": "shine-beyond-the-end",
