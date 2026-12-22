@@ -2019,9 +2019,10 @@ window.XOTIICDUCK_RELEASES = [
     "duration": 282,
     "audio": "music/against-the-balance.mp3",
     "cover": "covers/against-the-balance.webp",
-    "status": "draft",
+    "status": "archived",
     "createdAt": "2026-09-12T01:04:33.087Z",
-    "updatedAt": "2026-09-12T01:04:33.087Z"
+    "updatedAt": "2026-12-22T01:01:38.312Z",
+    "archivedAt": "2026-12-22T01:01:34.856Z"
   },
   {
     "id": "mercy-was-your-warning",
