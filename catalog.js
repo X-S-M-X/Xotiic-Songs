@@ -2199,7 +2199,7 @@ window.XOTIICDUCK_RELEASES = [
     "cover": "covers/bow-to-divinity.webp",
     "status": "draft",
     "createdAt": "2026-10-03T08:23:17.973Z",
-    "updatedAt": "2026-10-03T08:23:17.973Z"
+    "updatedAt": "2026-12-28T20:47:13.341Z"
   },
   {
     "id": "besties-till-the-end",
