@@ -624,7 +624,15 @@
     }));
   };
 
+  const showPrivateDrafts = () => {
+    const show = state.releaseFilter === "draft" && $("#device-entries").childElementCount > 0;
+    const tray = $("#private-tray");
+    if (show && tray.nextElementSibling !== $("#catalog-loading")) $("#catalog-loading").before(tray);
+    tray.hidden = !show;
+    return show;
+  };
   const renderReleases = () => {
+    const privateVisible = showPrivateDrafts();
     const loading = $("#catalog-loading");
     const list = $("#release-list");
     const empty = $("#manage-empty");
@@ -640,7 +648,7 @@
     list.replaceChildren();
     if (!filtered.length) {
       list.hidden = true;
-      empty.hidden = false;
+      empty.hidden = privateVisible;
       $("#manage-empty h3").textContent = state.releases.length ? `No ${state.releaseFilter === "all" ? "matching" : state.releaseFilter} releases` : "No releases yet";
       $("#manage-empty p").textContent = state.releases.length ? "Choose another filter to see the rest of your catalog." : "Your first published song will appear here.";
       $("#manage-empty button").hidden = state.releases.length > 0;
@@ -828,13 +836,21 @@
     return localDateTime(date);
   };
 
+  let previousMode = "published";
   const updateReleaseMode = () => {
     if (selectedReleaseMode() === "draft") {
       clearTimeout(state.draftTimer);
-      $("#metadata-save-state").textContent = "SAVE A DEVICE COPY";
+      $("#metadata-save-state").textContent = "SAVE PRIVATE DRAFT";
     }
-    $("#private-mode").textContent = selectedReleaseMode() === "draft" ? "Draft mode on" : "Use draft mode";
-    $("#private-mode").disabled = selectedReleaseMode() === "draft";
+    const privateMode = selectedReleaseMode() === "draft";
+    if (!privateMode) previousMode = selectedReleaseMode();
+    $("#private-mode").textContent = privateMode ? "Exit draft mode" : "Use draft mode";
+    $("#private-mode").setAttribute("aria-pressed", String(privateMode));
+    $("#private-help").textContent = privateMode
+      ? "Plain text autosave is paused. Save to Manage music → Drafts."
+      : "Draft mode pauses plain text autosave. Choosing a mode never uploads anything.";
+    if (!privateMode && $("#metadata-save-state").textContent === "SAVE PRIVATE DRAFT")
+      $("#metadata-save-state").textContent = "FORM AUTOSAVE ON";
     const scheduled = selectedReleaseMode() === "scheduled";
     $$(".release-mode-selector label").forEach((label) => label.classList.toggle("is-selected", Boolean(label.querySelector("input")?.checked)));
     $("#schedule-fields").hidden = !scheduled;
@@ -908,7 +924,7 @@
     if (state.suppressDraftSave || event?.target?.matches?.('input[type="file"], #release-duration, #release-date')) return;
     clearTimeout(state.draftTimer);
     if (selectedReleaseMode() === "draft") {
-      $("#metadata-save-state").textContent = "SAVE A DEVICE COPY";
+      $("#metadata-save-state").textContent = "SAVE PRIVATE DRAFT";
       return;
     }
     $("#metadata-save-state").textContent = "SAVING...";
@@ -1099,7 +1115,7 @@
   const openReview = () => {
     if (!validateReleaseForm()) return;
     state.pendingRelease = buildPendingRelease();
-    $("#review-title").textContent = state.pendingRelease.status === "draft" ? "Save on this device?" : "Ready to publish?";
+    $("#review-title").textContent = state.pendingRelease.status === "draft" ? "Save to private drafts?" : "Ready to publish?";
     $("#review-song-title").textContent = state.pendingRelease.title;
     $("#review-song-meta").textContent = `${state.pendingRelease.artist} · ${state.pendingRelease.collection || state.pendingRelease.releaseType || state.pendingRelease.album} · ${formatDuration(state.pendingRelease.duration)}`;
     $("#review-file-meta").textContent = `${state.audioFile.name} · ${formatBytes(state.audioFile.size)}`;
@@ -1107,8 +1123,8 @@
       ? "This release will become public after GitHub Pages finishes its deployment."
       : state.pendingRelease.status === "scheduled"
         ? `Files go to public GitHub now. The player hides this release until ${formatReleaseMoment(state.pendingRelease)}, then appears automatically.`
-        : "Only an encrypted copy on this device will be saved.";
-    $("#publish-release").querySelector("span").textContent = state.pendingRelease.status === "published" ? "Publish to GitHub" : state.pendingRelease.status === "scheduled" ? "Schedule on GitHub" : "Save on device";
+        : "Find it under Manage music → Drafts on this device. No upload.";
+    $("#publish-release").querySelector("span").textContent = state.pendingRelease.status === "published" ? "Publish to GitHub" : state.pendingRelease.status === "scheduled" ? "Schedule on GitHub" : "Save private draft";
     const cover = $("#review-cover");
     cover.style.backgroundImage = `url(${JSON.stringify(state.coverObjectUrl).slice(1, -1)})`;
     cover.textContent = "";
@@ -1359,10 +1375,10 @@
     if (store !== deviceStore) return;
     const list = $("#device-entries");
     list.replaceChildren();
-    $("#device-count").textContent = entries.length + " on device";
+    $("#device-count").textContent = entries.length + " private";
     for (const entry of entries) {
       const row = document.createElement("div"), title = document.createElement("strong");
-      row.className = "s-actions";
+      row.className = "private-row";
       title.textContent = (entry.values["release-title"] || "Untitled") + " · " + new Date(entry.updated).toLocaleString();
       row.append(title);
       const action = (label, fn) => {
@@ -1372,10 +1388,11 @@
         button.onclick = () => fn().catch(localError);
         row.append(button);
       };
-      action("Open", async () => {
+      action("Continue", async () => {
         if (!confirm("Replace this form with the saved copy? Save any current changes first.")) return;
         const files = await store.files(entry);
         if (store !== deviceStore) return;
+        selectAdminPanel("upload");
         resetReleaseForm({clearDraft:true});
         for (const input of draftInputs()) {
           if (Object.hasOwn(entry.values,input.id)) input[input.type === "checkbox" ? "checked" : "value"] = entry.values[input.id];
@@ -1400,30 +1417,65 @@
       });
       list.append(row);
     }
+    if (state.releaseFilter === "draft") renderReleases();
+    applyPrivateSearch();
+  };
+  function applyPrivateSearch(){
+    const query = $(".xd-manage-search")?.value.trim().toLowerCase() || "";
+    for (const row of $("#device-entries").children)
+      row.hidden = !row.querySelector("strong").textContent.toLowerCase().includes(query);
+  }
+  document.addEventListener("input", event => {
+    if(event.target.matches?.(".xd-manage-search")) applyPrivateSearch();
+  });
+  const viewPrivateDrafts = () => {
+    state.releaseFilter = "draft";
+    const search = $(".xd-manage-search");
+    if (search) { search.value = ""; search.dispatchEvent(new Event("input",{bubbles:true})); }
+    renderReleases();
+    selectAdminPanel("releases");
+    const tray = $("#private-tray");
+    if (!tray.hidden) {
+      tray.focus({preventScroll:true});
+      tray.scrollIntoView({block:"start"});
+    }
   };
   const saveDeviceCopy = async () => {
     if (state.busy || !state.token) return;
     if (!deviceStore) return showToast("Device storage unavailable. Nothing uploaded.","error");
     if (($("#audio-file").files.length && !state.audioFile) || ($("#cover-file").files.length && !state.coverFile)) return showToast("Wait for the selected files to finish checking.","error");
+    if (selectedReleaseMode() !== "draft") {
+      $("input[name=release-mode][value=draft]").checked = true;
+      updateReleaseMode();
+    }
     const values = Object.fromEntries(draftInputs().map(node=>[node.id,node.type === "checkbox" ? node.checked : node.value]));
     state.busy = true;
     try {
-      await deviceStore.save(values,{"audio-file":state.audioFile,"cover-file":state.coverFile});
-      await loadSnapshots();
-      $("#device-library details").open = true;
-      showToast("Encrypted copy saved on this device.");
+      const store = deviceStore;
+      await store.save(values,{"audio-file":state.audioFile,"cover-file":state.coverFile});
+      if (store !== deviceStore) return;
+      try { await loadSnapshots(); }
+      catch { return showToast("Draft saved. Reopen Studio to refresh the list.","error"); }
+      if (store !== deviceStore) return;
+      viewPrivateDrafts();
+      showToast("Saved privately in Manage music → Drafts.");
     } catch (error) { localError(error); }
     finally { state.busy = false; }
   };
   $("#save-device").onclick = saveDeviceCopy;
+  $("#view-private").onclick = viewPrivateDrafts;
   $("#private-mode").onclick = () => {
-    $("input[name=release-mode][value=draft]").click();
-    showToast("Draft mode on. Use Save device copy to keep your changes.");
+    const leaving = selectedReleaseMode() === "draft";
+    if (leaving && !confirm("Exit draft mode? Form details can autosave in plain text on this browser. Nothing will be uploaded.")) return;
+    const target = leaving ? previousMode : "draft";
+    $(`input[name=release-mode][value=${target}]`).click();
+    showToast(leaving ? "Draft mode off. Check visibility before review." : "Draft mode on. Use Save private draft to keep your changes.");
   };
   window.addEventListener("xotiic:adminlocked", () => {
     deviceStore?.close();
     deviceStore = null;
     $("#device-entries").replaceChildren();
+    $("#private-tray").hidden = true;
     $("#device-count").textContent = "";
     if (selectedReleaseMode() === "draft") resetReleaseForm();
   });

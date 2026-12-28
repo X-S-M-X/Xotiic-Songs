@@ -86,3 +86,17 @@
   html #dashboard-view .release-step-actions :is(#release-step-next,#release-step-back){grid-row:1;font-size:14px;line-height:1.25}
   @media(max-height:580px){#dashboard-view .release-stepper,html body #dashboard-view .release-step-actions{position:static}}
 }
+
+#dashboard-view #private-mode[aria-pressed=true]{color:var(--acid,#baff47);box-shadow:inset 0 0 0 1px currentColor}
+#dashboard-view #view-private{width:100%;margin-top:6px;min-height:44px}
+#dashboard-view #private-help,#private-tray p{font-size:13px;line-height:1.5;color:#c6c6cf}
+#private-tray{scroll-margin-top:90px;margin:12px 0;padding:16px;border-radius:18px;background:#ffffff08;border:1px solid #ffffff1c}
+#private-tray[hidden],#private-tray [hidden]{display:none!important}
+#private-tray .private-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:12px 0;border-top:1px solid #ffffff18}
+#private-tray strong{font-size:14px;overflow-wrap:anywhere}
+#private-tray button{color:white;background:#ffffff12;border:0;border-radius:12px;padding:10px 16px;min-height:44px}
+#private-tray button:first-of-type{background:var(--acid,#baff47);color:#10130d}
+@media(max-width:600px){
+ #private-tray .private-row{grid-template-columns:1fr 1fr}
+ #private-tray strong{grid-column:1/-1}
+}

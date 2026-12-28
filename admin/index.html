@@ -31,7 +31,7 @@
     <script src="./crypto.js?v=20" defer></script>
     <script src="./github.js?v=22.3.0" defer></script>
     <script src="./device.js?v=22.3.0" defer></script>
-    <script src="./app.js?v=22.3.1" defer></script>
+    <script src="./app.js?v=22.3.10" defer></script>
     <script src="./studio.js?v=20" defer></script>
     <script src="./artwork-vault.js?v=21.0.0" defer></script>
     <link rel="stylesheet" href="../app-updates/controls.css?v=1" />
@@ -43,7 +43,7 @@
     <script src="./cast.js?v=22.3.7" defer></script>
     <script src="../ui/console.js?v=1" defer></script>
     <link rel="stylesheet" href="./studio22.css?v=22.3.7" />
-    <link rel="stylesheet" href="./release.css?v=22.3.9" />
+    <link rel="stylesheet" href="./release.css?v=22.3.10" />
     <script src="./release.js?v=22.3.9" defer></script>
   </head>
   <body>
@@ -326,12 +326,9 @@
 
             <section class="admin-panel" data-panel="upload" hidden>
               <article class="s-card" id="device-library">
-                <div class="s-actions"><button type="button" id="private-mode">Use draft mode</button><button type="button" id="save-device" class="s-primary">Save device copy</button></div>
-                <details><summary>Private drafts · <span id="device-count"></span></summary>
-                  <p>Each save makes a new encrypted copy, including selected files. Use the same Studio login on this browser to reopen it. Clearing site data deletes drafts. Keep your originals.</p>
-                  <div id="device-entries"></div>
-                  <p>Use draft mode before entering details to stop plain text form autosave. Workspace backups also contain plain text. Scheduling or publishing uploads files to public GitHub.</p>
-                </details>
+                <div class="s-actions"><button type="button" id="private-mode">Use draft mode</button><button type="button" id="save-device" class="s-primary">Save private draft</button></div>
+                <button type="button" id="view-private">View drafts · <span id="device-count"></span></button>
+                <p id="private-help">Draft mode pauses plain text autosave. Keep originals on your device.</p>
               </article>
               <nav class="release-stepper" aria-label="New release steps">
                 <button class="active" type="button" data-release-step-button="artwork"><span>1</span><strong>Artwork</strong><small>Square cover</small></button>
@@ -394,7 +391,7 @@
                       <legend>Release visibility</legend>
                       <label><input type="radio" name="release-mode" value="published" checked /><span><strong>Publish now</strong><small>Show in Music after publishing.</small></span></label>
                       <label><input type="radio" name="release-mode" value="scheduled" /><span><strong>Schedule</strong><small>Choose when it appears in Music.</small></span></label>
-                      <label><input type="radio" name="release-mode" value="draft" /><span><strong>Draft</strong><small>Save an encrypted copy here.</small></span></label>
+                      <label><input type="radio" name="release-mode" value="draft" /><span><strong>Draft</strong><small>Private on this device.</small></span></label>
                     </fieldset>
                     <div id="schedule-fields" class="schedule-fields" hidden><label class="field"><span>Release date and time</span><input id="release-schedule" type="datetime-local" /><small id="release-timezone-copy">Uses this device's current timezone.</small></label></div>
                     <input id="release-date" type="hidden" />
@@ -448,9 +445,14 @@
 
             <section class="admin-panel" data-panel="releases" hidden>
               <div class="manage-toolbar"><div><p class="section-label">CATALOG CONTROL</p><h2>Your releases</h2></div><button id="refresh-catalog" type="button"><span class="icon-frame"><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-refresh"></use></svg></span><span>Refresh</span></button></div>
-              <p class="s-card">Everything in Manage music is stored on public GitHub. Hiding, scheduling or archiving only controls player visibility. For private work, use a device draft under New release.</p><div class="private-preview-notice"><span><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-play"></use></svg></span><div><strong>Private full-song testing</strong><small>Use Play test on any release below. Draft, scheduled, and archived tracks remain hidden from listeners while you check the complete MP3.</small></div></div>
+              <p class="s-card">Private drafts stay on this device. Files already on GitHub remain public even when hidden in Music.</p><div class="private-preview-notice"><span><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-play"></use></svg></span><div><strong>Private full-song testing</strong><small>Use Play test on any release below. Draft, scheduled, and archived tracks remain hidden from listeners while you check the complete MP3.</small></div></div>
               <div class="release-filters" role="group" aria-label="Filter releases"><button class="active" type="button" data-release-filter="all">All</button><button type="button" data-release-filter="published">Live</button><button type="button" data-release-filter="scheduled">Scheduled</button><button type="button" data-release-filter="draft">Drafts</button><button type="button" data-release-filter="archived">Archived</button></div>
               <div id="catalog-loading" class="loading-card"><span></span><div><strong>Reading the GitHub catalog</strong><p>Checking the latest main branch.</p></div></div>
+              <section id="private-tray" hidden aria-labelledby="private-title" tabindex="-1">
+                <h3 id="private-title">Private drafts</h3>
+                <p>Encrypted on this browser with your Studio login. Clearing site data deletes these copies.</p>
+                <div id="device-entries"></div>
+              </section>
               <div id="release-list" class="release-list" hidden></div>
               <div id="manage-empty" class="manage-empty" hidden><span><svg class="ui-icon" aria-hidden="true"><use href="#admin-icon-music"></use></svg></span><h3>No releases yet</h3><p>Your first published song will appear here.</p><button type="button" data-admin-panel="upload">Upload the first release</button></div>
             </section>
