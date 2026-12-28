@@ -2840,5 +2840,21 @@ window.XOTIICDUCK_RELEASES = [
     "createdAt": "2026-12-28T12:40:45.093Z",
     "updatedAt": "2026-12-28T12:40:45.093Z",
     "releaseAt": "2026-12-28T23:00:00.000Z"
+  },
+  {
+    "id": "king-of-empty-streets",
+    "title": "King Of Empty Streets",
+    "artist": "XotiicDuck",
+    "album": "Single",
+    "releaseType": "Single",
+    "genre": "Anime J-Rock",
+    "releaseDate": "2027-01-01",
+    "duration": 272,
+    "audio": "music/king-of-empty-streets.mp3",
+    "cover": "covers/king-of-empty-streets.webp",
+    "status": "scheduled",
+    "createdAt": "2026-12-28T12:42:28.116Z",
+    "updatedAt": "2026-12-28T12:42:28.116Z",
+    "releaseAt": "2026-12-31T23:00:00.000Z"
   }
 ];
