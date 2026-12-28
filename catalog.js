@@ -2824,5 +2824,21 @@ window.XOTIICDUCK_RELEASES = [
     "updatedAt": "2026-12-20T22:41:30.665Z",
     "releaseAt": "2026-12-24T23:00:00.000Z",
     "lyrics": "[Intro]\nDeep in the dark, I hear your kingdoms call.\nOpen the gates, and let the heavens fall.\n\n[Verse 1]\nBeneath the roots of a world that never knew my name,\nI watched your kings build empires just to watch them break.\nDante was my vessel, Morris fed the flame,\nI pulled the strings of mortals while they prayed to end my reign.\nThe Qliphoth split the silence, let the daylight meet the deep,\nA thousand devils stirring where the buried shadows sleep.\nOnly half of me descended, still your strongest hit the ground,\nThe moment I arrived, your world forgot to make a sound.\n\n[Pre-Chorus]\nYou call yourselves the chosen, you raise your swords so high,\nBut stars are only embers when I pull them from the sky.\nThe earth beneath you trembles, your final prayers run dry,\nYou cannot fight a force that taught the heavens how to die.\n\n[Chorus]\nFALL, FALL, FEEL THE WEIGHT OF HELL!\nHEAR YOUR BROKEN KINGDOMS RING THE FUNERAL BELL!\nNO CROWN, NO SWORD, NO GOD CAN SAVE YOU NOW,\nWHEN I COMMAND THE GRAVITY, THE HEAVENS BOW!\nKNEEL, KNEEL, LET YOUR LAST HOPE BREAK!\nEVERY MIGHTY HERO BENDS BENEATH THE WEIGHT!\nYOU CAN RISE AGAIN, BUT I WILL DRAG YOU DOWN,\nTHE WEIGHT OF HELL WILL TURN YOUR WORLD UPSIDE DOWN!\n\n[Verse 2]\nYour captains came together, every legend in one place,\nI broke their pride to pieces without changing my pace.\nDark and shadow join together, stars ignite the night,\nBut all your precious miracles are insects in my sight.\nThen a boy without a blessing lifts a blade against my throne,\nWith a devil I discarded, with a fury all his own.\nHe speaks of some forgotten life, a mother I erased,\nTo me it was a moment, to him a wound that time can't change.\n\n[Pre-Chorus]\nYou swing that blade of nothing, and you dare to meet my eyes,\nOne cut across my body and a thousand questions rise.\nI am the crushing silence, the end of every prayer,\nSo tell me why you're standing when there's no more air?\n\n[Chorus]\nFALL, FALL, FEEL THE WEIGHT OF HELL!\nHEAR YOUR BROKEN KINGDOMS RING THE FUNERAL BELL!\nNO CROWN, NO SWORD, NO GOD CAN SAVE YOU NOW,\nWHEN I COMMAND THE GRAVITY, THE HEAVENS BOW!\nKNEEL, KNEEL, LET YOUR LAST HOPE BREAK!\nEVERY MIGHTY HERO BENDS BENEATH THE WEIGHT!\nYOU CAN RISE AGAIN, BUT I WILL DRAG YOU DOWN,\nTHE WEIGHT OF HELL WILL TURN YOUR WORLD UPSIDE DOWN!\n\n[Bridge]\nI never learned the names of those I left behind,\nWhy should I remember every life I chose to grind?\nYet now your blade is severing the laws that I command,\nA nothing born of nothing with the power to withstand.\nNo, I will never kneel, not to a child without a spell,\nI am the final sovereign of the deepest pit of hell!\nIF I AM THE LAW OF ALL THAT FALLS,\nTHEN WHY DO YOU STILL STAND AT ALL?\n\n[Final Chorus]\nFALL, FALL, FEEL THE WEIGHT OF HELL!\nLET THE SHATTERED HEAVENS RING THE FUNERAL BELL!\nNO CROWN, NO SWORD, NO GOD CAN SAVE YOU NOW,\nI AM THE KING WHO MADE THE HEAVENS BOW!\nKNEEL, KNEEL, LET YOUR LAST HOPE BREAK!\nI WILL CRUSH THE STARS BEFORE I BEND OR BREAK!\nEVEN IF YOUR BLADE CAN CUT MY KINGDOM DOWN,\nI'LL NEVER GIVE A MAGICLESS BOY MY CROWN!\nTHE WEIGHT OF HELL! THE WEIGHT OF HELL!\nREMEMBER WHO YOU CHALLENGED WHEN THE HEAVENS FELL!"
+  },
+  {
+    "id": "the-strongest-still-bleed",
+    "title": "The Strongest Still Bleed",
+    "artist": "XotiicDuck",
+    "album": "Single",
+    "releaseType": "Single",
+    "genre": "Anime J-Rock",
+    "releaseDate": "2026-12-29",
+    "duration": 321,
+    "audio": "music/the-strongest-still-bleed.mp3",
+    "cover": "covers/the-strongest-still-bleed.webp",
+    "status": "scheduled",
+    "createdAt": "2026-12-28T12:40:45.093Z",
+    "updatedAt": "2026-12-28T12:40:45.093Z",
+    "releaseAt": "2026-12-28T23:00:00.000Z"
   }
 ];
