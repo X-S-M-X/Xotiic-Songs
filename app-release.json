@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "activeVersion": "21.0.0",
+  "activeVersion": "22.3.0",
   "branding": {
     "logo": "classic",
     "banner": "app-updates/banner.png",
     "position": 2
   },
-  "revision": "a1d860bb-427e-4898-a330-8ac234ac28b6",
-  "updatedAt": "2026-12-28T21:46:51.458Z"
+  "revision": "c92b4937-f5a6-4c94-85de-9ccbf46de0eb",
+  "updatedAt": "2026-12-28T21:52:29.272Z"
 }
