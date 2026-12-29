@@ -2374,7 +2374,7 @@ window.XOTIICDUCK_RELEASES = [
     "cover": "covers/the-ocean-doesn-t-kneel.webp",
     "status": "draft",
     "createdAt": "2026-11-25T22:44:32.063Z",
-    "updatedAt": "2026-11-25T22:44:32.063Z"
+    "updatedAt": "2026-12-29T09:33:00.255Z"
   },
   {
     "id": "the-face-behind-the-lies",
