@@ -2838,9 +2838,10 @@ window.XOTIICDUCK_RELEASES = [
     "cover": "covers/the-strongest-still-bleed.webp",
     "status": "published",
     "createdAt": "2026-12-28T12:40:45.093Z",
-    "updatedAt": "2026-12-29T10:07:34.529Z",
+    "updatedAt": "2026-12-29T10:08:42.984Z",
     "publishedAt": "2026-12-29T10:07:34.529Z",
-    "franchise": "Fairy Tail, Black Clover, The Seven Deadly Sins"
+    "franchise": "Fairy Tail, Black Clover, The Seven Deadly Sins",
+    "character": "Natsu Dragneel, Asta, Meliodas"
   },
   {
     "id": "king-of-empty-streets",
