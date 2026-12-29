@@ -2856,5 +2856,20 @@ window.XOTIICDUCK_RELEASES = [
     "createdAt": "2026-12-28T12:42:28.116Z",
     "updatedAt": "2026-12-28T12:42:28.116Z",
     "releaseAt": "2026-12-31T23:00:00.000Z"
+  },
+  {
+    "id": "the-last-move-bleeds",
+    "title": "THE LAST MOVE BLEEDS",
+    "artist": "XotiicDuck",
+    "album": "Single",
+    "releaseType": "Single",
+    "genre": "Anime J-Rock",
+    "releaseDate": "2026-12-29",
+    "duration": 304,
+    "audio": "music/the-last-move-bleeds.mp3",
+    "cover": "covers/the-last-move-bleeds.webp",
+    "status": "draft",
+    "createdAt": "2026-12-29T01:10:32.616Z",
+    "updatedAt": "2026-12-29T01:10:32.616Z"
   }
 ];
