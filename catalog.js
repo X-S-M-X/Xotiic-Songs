@@ -2836,10 +2836,11 @@ window.XOTIICDUCK_RELEASES = [
     "duration": 321,
     "audio": "music/the-strongest-still-bleed.mp3",
     "cover": "covers/the-strongest-still-bleed.webp",
-    "status": "scheduled",
+    "status": "published",
     "createdAt": "2026-12-28T12:40:45.093Z",
-    "updatedAt": "2026-12-28T12:40:45.093Z",
-    "releaseAt": "2026-12-28T23:00:00.000Z"
+    "updatedAt": "2026-12-29T10:07:34.529Z",
+    "publishedAt": "2026-12-29T10:07:34.529Z",
+    "franchise": "Fairy Tail, Black Clover, The Seven Deadly Sins"
   },
   {
     "id": "king-of-empty-streets",
