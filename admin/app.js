@@ -82,7 +82,24 @@
     if (!/^(music|covers)\/[a-zA-Z0-9._/-]+$/.test(clean) || clean.includes("..")) return "";
     return `../${clean.split("/").map(encodeURIComponent).join("/")}`;
   };
+  // Preview the last saved draft immediately while GitHub Pages rebuilds.
+  let draftPreview;
+  const clearDraftPreview = () => {
+    if (!draftPreview) return;
+    URL.revokeObjectURL(draftPreview.audio);
+    URL.revokeObjectURL(draftPreview.cover);
+    draftPreview = null;
+  };
+  const cacheDraftPreview = (release, audioFile, coverFile) => {
+    clearDraftPreview();
+    draftPreview = { id: release.id, stamp: release.updatedAt,
+      audio: URL.createObjectURL(audioFile), cover: URL.createObjectURL(coverFile) };
+  };
   const releaseAssetUrl = (release, path) => {
+    if (draftPreview && release?.id === draftPreview.id && release.updatedAt === draftPreview.stamp) {
+      if (path === release.audio) return draftPreview.audio;
+      if (path === release.cover) return draftPreview.cover;
+    }
     const safe = safeAssetUrl(path);
     if (!safe) return "";
     const revision = Date.parse(text(release?.updatedAt || release?.publishedAt || release?.releaseAt));
@@ -171,8 +188,10 @@
     $("#admin-preview-previous").disabled = !queueAvailable;
     $("#admin-preview-next").disabled = !queueAvailable;
 
-    $$('[data-release-preview]').forEach((button) => {
-      const active = state.previewSourceKind === "catalog" && state.previewReleaseId === button.dataset.releasePreview;
+    $$('[data-release-preview], [data-backup-preview]').forEach((button) => {
+      const active = button.dataset.backupPreview
+        ? state.previewSourceKind === "backup" && state.previewReleaseId === button.dataset.backupPreview
+        : state.previewSourceKind === "catalog" && state.previewReleaseId === button.dataset.releasePreview;
       button.classList.toggle("is-previewing", active);
       button.setAttribute("aria-pressed", active && playing ? "true" : "false");
       button.textContent = active ? playing ? "Pause test" : "Resume test" : "Play test";
@@ -627,7 +646,7 @@
   const showPrivateDrafts = () => {
     const show = state.releaseFilter === "draft" && $("#device-entries").childElementCount > 0;
     const tray = $("#private-tray");
-    if (show && tray.nextElementSibling !== $("#catalog-loading")) $("#catalog-loading").before(tray);
+    if (show && tray.previousElementSibling !== $("#release-list")) $("#release-list").after(tray);
     tray.hidden = !show;
     return show;
   };
@@ -732,7 +751,7 @@
   phoneNav.addEventListener("change", () => moreMenu.close());
   window.addEventListener("xotiic:adminlocked", () => moreMenu.close());
 
-  const selectAdminPanel = (name) => {
+  const selectAdminPanel = (name, { refresh = true } = {}) => {
     moreMenu.close();
     $("#nav-more").classList.toggle("active", ["characters","timing","branding","security"].includes(name));
     $$('[data-panel]').forEach((panel) => { panel.hidden = panel.dataset.panel !== name; });
@@ -754,7 +773,7 @@
     $("#dashboard-title").textContent = headings[name][0];
     $("#dashboard-subtitle").textContent = headings[name][1];
     if (name === "overview") renderOverview();
-    if (name === "releases") loadCatalog().catch(() => undefined);
+    if (name === "releases" && refresh) loadCatalog().catch(() => undefined);
     document.dispatchEvent(new CustomEvent("xotiic:adminpanel", { detail: { panel: name } }));
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -820,7 +839,7 @@
     const audioReady = Boolean(state.audioFile && state.audioDuration);
     const coverReady = Boolean(state.coverFile && state.coverObjectUrl);
     const mode = selectedReleaseMode();
-    const visibility = mode === "published" ? "Publishes now" : mode === "scheduled" ? "Scheduled release" : "Device draft";
+    const visibility = mode === "published" ? "Publishes now" : mode === "scheduled" ? "Scheduled release" : "Draft · hidden in Music";
     $("#summary-title").textContent = title || "Waiting for release details";
     $("#summary-meta").textContent = audioReady && coverReady
       ? `${formatDuration(state.audioDuration)} · ${visibility}`
@@ -840,16 +859,16 @@
   const updateReleaseMode = () => {
     if (selectedReleaseMode() === "draft") {
       clearTimeout(state.draftTimer);
-      $("#metadata-save-state").textContent = "SAVE PRIVATE DRAFT";
+      $("#metadata-save-state").textContent = "FORM AUTOSAVE PAUSED";
     }
     const privateMode = selectedReleaseMode() === "draft";
     if (!privateMode) previousMode = selectedReleaseMode();
     $("#private-mode").textContent = privateMode ? "Exit draft mode" : "Use draft mode";
     $("#private-mode").setAttribute("aria-pressed", String(privateMode));
     $("#private-help").textContent = privateMode
-      ? "Plain text autosave is paused. Save to Manage music → Drafts."
-      : "Draft mode pauses plain text autosave. Choosing a mode never uploads anything.";
-    if (!privateMode && $("#metadata-save-state").textContent === "SAVE PRIVATE DRAFT")
+      ? "Save draft uploads to public GitHub and keeps the song hidden in Music. Form autosave is paused."
+      : "Save draft opens a review before uploading to public GitHub.";
+    if (!privateMode && $("#metadata-save-state").textContent === "FORM AUTOSAVE PAUSED")
       $("#metadata-save-state").textContent = "FORM AUTOSAVE ON";
     const scheduled = selectedReleaseMode() === "scheduled";
     $$(".release-mode-selector label").forEach((label) => label.classList.toggle("is-selected", Boolean(label.querySelector("input")?.checked)));
@@ -924,7 +943,7 @@
     if (state.suppressDraftSave || event?.target?.matches?.('input[type="file"], #release-duration, #release-date')) return;
     clearTimeout(state.draftTimer);
     if (selectedReleaseMode() === "draft") {
-      $("#metadata-save-state").textContent = "SAVE PRIVATE DRAFT";
+      $("#metadata-save-state").textContent = "FORM AUTOSAVE PAUSED";
       return;
     }
     $("#metadata-save-state").textContent = "SAVING...";
@@ -1115,7 +1134,7 @@
   const openReview = () => {
     if (!validateReleaseForm()) return;
     state.pendingRelease = buildPendingRelease();
-    $("#review-title").textContent = state.pendingRelease.status === "draft" ? "Save to private drafts?" : "Ready to publish?";
+    $("#review-title").textContent = state.pendingRelease.status === "draft" ? "Save to Manage music → Drafts?" : "Ready to publish?";
     $("#review-song-title").textContent = state.pendingRelease.title;
     $("#review-song-meta").textContent = `${state.pendingRelease.artist} · ${state.pendingRelease.collection || state.pendingRelease.releaseType || state.pendingRelease.album} · ${formatDuration(state.pendingRelease.duration)}`;
     $("#review-file-meta").textContent = `${state.audioFile.name} · ${formatBytes(state.audioFile.size)}`;
@@ -1123,8 +1142,8 @@
       ? "This release will become public after GitHub Pages finishes its deployment."
       : state.pendingRelease.status === "scheduled"
         ? `Files go to public GitHub now. The player hides this release until ${formatReleaseMoment(state.pendingRelease)}, then appears automatically.`
-        : "Find it under Manage music → Drafts on this device. No upload.";
-    $("#publish-release").querySelector("span").textContent = state.pendingRelease.status === "published" ? "Publish to GitHub" : state.pendingRelease.status === "scheduled" ? "Schedule on GitHub" : "Save private draft";
+        : "Your MP3, cover, lyrics and details will be uploaded to public GitHub. Anyone with the links can access them. The song stays hidden in Music until you publish it.";
+    $("#publish-release").querySelector("span").textContent = state.pendingRelease.status === "published" ? "Publish to GitHub" : state.pendingRelease.status === "scheduled" ? "Schedule on GitHub" : "Save draft to GitHub";
     const cover = $("#review-cover");
     cover.style.backgroundImage = `url(${JSON.stringify(state.coverObjectUrl).slice(1, -1)})`;
     cover.textContent = "";
@@ -1146,28 +1165,35 @@
   const publishPendingRelease = async () => {
     if (!state.pendingRelease || state.busy) return;
     const pendingStatus = state.pendingRelease.status;
-    if (pendingStatus === "draft") {
-      $("#review-modal").hidden = true;
-      state.pendingRelease = null;
-      return saveDeviceCopy();
-    }
+    if ($("#review-modal").hidden || !state.token) return;
+    const draft = pendingStatus === "draft";
+    if (draft && !confirm("Save this playable draft to public GitHub? Its files will be accessible immediately, even while hidden in Music.")) return;
+    const pending = state.pendingRelease;
+    const audioFile = state.audioFile, coverFile = state.coverFile;
     state.busy = true;
     $("#review-modal").hidden = true;
     $("#progress-modal").hidden = false;
-    updateProgress("start", 0, "Starting secure publish");
+    updateProgress("start", 0, draft ? "Saving draft to GitHub" : "Starting secure publish");
     try {
       const result = await state.publisher.publishRelease({
-        release: state.pendingRelease,
-        audioFile: state.audioFile,
-        coverFile: state.coverFile,
+        release: pending, audioFile, coverFile,
+        confirmCatalogDraft: draft,
         onStep: updateProgress,
       });
+      if (state.pendingRelease !== pending) return;
+      if (draft) cacheDraftPreview(pending, audioFile, coverFile);
       state.releases = result.releases;
       renderReleases();
       $("#catalog-health").textContent = `${state.releases.length} release${state.releases.length === 1 ? "" : "s"} connected`;
       await new Promise((resolve) => setTimeout(resolve, 650));
+      if (state.pendingRelease !== pending) return;
       $("#progress-modal").hidden = true;
       resetReleaseForm({ clearDraft: true });
+      if (draft) {
+        viewDrafts(pending.id);
+        showToast("Draft saved on GitHub. Play it here or publish it when ready.");
+        return;
+      }
       showToast(pendingStatus === "scheduled" ? "Release scheduled. It will appear automatically at the chosen time." : "Release committed. GitHub Pages will update the player shortly.");
     } catch (error) {
       $("#progress-modal").hidden = true;
@@ -1368,6 +1394,13 @@
   const draftInputs = () => $$("#release-form [id]").filter(node =>
     node.matches("textarea, select, input:not([type=file],[type=radio])") && node.id !== "release-duration");
   const localError = error => showToast(error.name === "QuotaExceededError" ? "Storage full. Your draft was not saved." : (error.message || "Device storage unavailable."), "error");
+  const backupCovers = new Set();
+  let coverObserver;
+  const clearBackupCovers = () => {
+    coverObserver?.disconnect();
+    for (const src of backupCovers) URL.revokeObjectURL(src);
+    backupCovers.clear();
+  };
   const loadSnapshots = async () => {
     const store = deviceStore;
     if (!store) return;
@@ -1375,20 +1408,68 @@
     if (store !== deviceStore) return;
     const list = $("#device-entries");
     list.replaceChildren();
-    $("#device-count").textContent = entries.length + " private";
+    clearBackupCovers();
+    const visibleCovers = new WeakMap();
+    coverObserver = new IntersectionObserver((changes, observer) => {
+      for (const change of changes) if (change.isIntersecting) {
+        observer.unobserve(change.target);
+        visibleCovers.get(change.target)?.().catch(() => {});
+      }
+    });
+    $("#device-count").textContent = String(entries.length);
     for (const entry of entries) {
-      const row = document.createElement("div"), title = document.createElement("strong");
-      row.className = "private-row";
-      title.textContent = (entry.values["release-title"] || "Untitled") + " · " + new Date(entry.updated).toLocaleString();
-      row.append(title);
+      const row = document.createElement("article");
+      row.className = "managed-release";
+      const create = (tag, className, content = "") => {
+        const node = document.createElement(tag);
+        node.className = className;
+        node.textContent = content;
+        return node;
+      };
+      const title = entry.values["release-title"] || "Untitled";
+      const artist = entry.values["release-artist"] || "XotiicDuck";
+      const copy = create("div","managed-release-copy");
+      const heading = create("div","managed-release-heading");
+      heading.append(create("h3","",title), create("span","status-chip draft","DEVICE"));
+      copy.append(heading, create("p","",artist + " · " + new Date(entry.updated).toLocaleString()));
+      const actions = create("div","managed-release-actions");
+      const art = create("span","managed-cover-fallback","XD");
+      row.append(art,copy,actions);
+      let coverUrl = "";
+      if (entry.files["cover-file"]) {
+        visibleCovers.set(art, async () => {
+          const files = await store.files(entry,"cover-file");
+          if (store !== deviceStore || !art.isConnected) return;
+          coverUrl = URL.createObjectURL(files["cover-file"]);
+          backupCovers.add(coverUrl);
+          const img = document.createElement("img");
+          img.src = coverUrl;
+          img.alt = title + " cover";
+          art.replaceWith(img);
+        });
+        coverObserver.observe(art);
+      }
       const action = (label, fn) => {
         const button = document.createElement("button");
         button.type = "button";
         button.textContent = label;
         button.onclick = () => fn().catch(localError);
-        row.append(button);
+        actions.append(button);
+        return button;
       };
-      action("Continue", async () => {
+      if (entry.files["audio-file"]) {
+        const play = action("Play test", async () => {
+          if (state.previewSourceKind === "backup" && state.previewReleaseId === entry.id) return toggleAdminPreview();
+          const files = await store.files(entry,"audio-file");
+          if (store !== deviceStore || !row.isConnected) return;
+          const src = URL.createObjectURL(files["audio-file"]);
+          await openAdminPreview({src, objectUrl:src, title, artist, coverUrl, status:"DEVICE BACKUP", sourceKind:"backup", releaseId:entry.id});
+        });
+        play.className = "release-test-button";
+        play.dataset.backupPreview = entry.id;
+        play.setAttribute("aria-pressed","false");
+      }
+      action("Edit", async () => {
         if (!confirm("Replace this form with the saved copy? Save any current changes first.")) return;
         const files = await store.files(entry);
         if (store !== deviceStore) return;
@@ -1408,10 +1489,11 @@
         }
         $("#release-lyrics").dispatchEvent(new Event("input",{bubbles:true}));
         updateReleaseSummary();
-        showToast("Opened a copy. Select Publish or Schedule when ready.");
+        showToast("Backup opened. Choose Save draft to review it for GitHub.");
       });
       action("Delete", async () => {
         if (!confirm("Permanently delete this device copy and its attached files?")) return;
+        if (state.previewSourceKind === "backup" && state.previewReleaseId === entry.id) closeAdminPreview();
         await store.remove(entry.id);
         await loadSnapshots();
       });
@@ -1423,17 +1505,23 @@
   function applyPrivateSearch(){
     const query = $(".xd-manage-search")?.value.trim().toLowerCase() || "";
     for (const row of $("#device-entries").children)
-      row.hidden = !row.querySelector("strong").textContent.toLowerCase().includes(query);
+      row.hidden = !row.querySelector("h3").textContent.toLowerCase().includes(query);
   }
   document.addEventListener("input", event => {
     if(event.target.matches?.(".xd-manage-search")) applyPrivateSearch();
   });
-  const viewPrivateDrafts = () => {
+  const viewDrafts = (releaseId = "") => {
     state.releaseFilter = "draft";
     const search = $(".xd-manage-search");
     if (search) { search.value = ""; search.dispatchEvent(new Event("input",{bubbles:true})); }
     renderReleases();
-    selectAdminPanel("releases");
+    selectAdminPanel("releases", {refresh:false});
+    if (releaseId) {
+      const button = $(`[data-release-preview="${releaseId}"]`);
+      button?.focus({preventScroll:true});
+      button?.closest(".managed-release")?.scrollIntoView({block:"center"});
+      return;
+    }
     const tray = $("#private-tray");
     if (!tray.hidden) {
       tray.focus({preventScroll:true});
@@ -1457,21 +1545,31 @@
       try { await loadSnapshots(); }
       catch { return showToast("Draft saved. Reopen Studio to refresh the list.","error"); }
       if (store !== deviceStore) return;
-      viewPrivateDrafts();
-      showToast("Saved privately in Manage music → Drafts.");
+      viewDrafts();
+      showToast("Device backup saved. Nothing uploaded.");
     } catch (error) { localError(error); }
     finally { state.busy = false; }
   };
   $("#save-device").onclick = saveDeviceCopy;
-  $("#view-private").onclick = viewPrivateDrafts;
+  $("#view-private").onclick = () => {
+    if (!$("#device-entries").childElementCount) return showToast("No backups on this device.");
+    viewDrafts();
+  };
+  $("#save-catalog").onclick = () => {
+    if (state.busy || !state.token) return;
+    $("input[name=release-mode][value=draft]").click();
+    openReview();
+  };
   $("#private-mode").onclick = () => {
     const leaving = selectedReleaseMode() === "draft";
     if (leaving && !confirm("Exit draft mode? Form details can autosave in plain text on this browser. Nothing will be uploaded.")) return;
     const target = leaving ? previousMode : "draft";
     $(`input[name=release-mode][value=${target}]`).click();
-    showToast(leaving ? "Draft mode off. Check visibility before review." : "Draft mode on. Use Save private draft to keep your changes.");
+    showToast(leaving ? "Draft mode off. Check visibility before review." : "Draft mode on. Save draft opens a review before upload.");
   };
   window.addEventListener("xotiic:adminlocked", () => {
+    clearDraftPreview();
+    clearBackupCovers();
     deviceStore?.close();
     deviceStore = null;
     $("#device-entries").replaceChildren();
@@ -1485,7 +1583,7 @@
       await loadSnapshots();
     } catch {
       $("#device-count").textContent = "Storage unavailable";
-      showToast("Private drafts unavailable here. Check browser storage.","error");
+      showToast("Device backups unavailable here. Check browser storage.","error");
     }
   };
 
@@ -1619,7 +1717,7 @@
   };
 
   const resetVault = () => {
-    const confirmed = window.confirm("Reset owner access on this device? Private drafts will need the same username and password again. Published music stays online.");
+    const confirmed = window.confirm("Reset owner access on this device? Device backups will need the same username and password again. Published music stays online.");
     if (!confirmed) return;
     vaultApi.clearVault();
     resetReleaseForm({ clearDraft: true });

@@ -155,8 +155,9 @@
       };
     }
 
-    async publishRelease({ release, audioFile, coverFile, onStep }) {
-      if (!["published","scheduled"].includes(release?.status)) throw new GitHubError("Private drafts cannot be uploaded.", {code:"LOCAL_ONLY"});
+    async publishRelease({ release, audioFile, coverFile, onStep, confirmCatalogDraft = false }) {
+      const draft = release?.status === "draft" && confirmCatalogDraft === true;
+      if (!draft && !["published","scheduled"].includes(release?.status)) throw new GitHubError("Review this draft before uploading to public GitHub.", {code:"LOCAL_ONLY"});
       onStep?.("catalog", 0.05, "Reading the latest catalog");
       const { headSha, treeSha } = await this.getHeadContext();
       const { releases } = await this.getCatalogAt(headSha);
@@ -178,18 +179,18 @@
       onStep?.("catalog-upload", 0.76, "Updating the public catalog");
       const catalogSha = await this.createBlob(formatCatalog(nextReleases), "utf-8");
 
-      onStep?.("commit", 0.88, "Publishing one atomic release commit");
+      onStep?.("commit", 0.88, draft ? "Saving draft and files together" : "Publishing one atomic release commit");
       const result = await this.finalizeCommit({
         headSha,
         treeSha,
-        message: `Publish ${release.title}`,
+        message: draft ? `Save draft ${release.title}` : `Publish ${release.title}`,
         entries: [
           { path: release.audio, mode: "100644", type: "blob", sha: audioSha },
           { path: release.cover, mode: "100644", type: "blob", sha: coverSha },
           { path: "catalog.js", mode: "100644", type: "blob", sha: catalogSha },
         ],
       });
-      onStep?.("done", 1, "Release published");
+      onStep?.("done", 1, draft ? "Draft saved" : "Release published");
       return { ...result, releases: nextReleases };
     }
 

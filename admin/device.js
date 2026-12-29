@@ -57,11 +57,12 @@
         const header=await seal(key,id,enc.encode(JSON.stringify(info)));
         await run(db,'readwrite',(index,data)=>{index.put({id,...header},id);data.put(media,id);});
       },
-      async files(info) {
+      async files(info, only) {
         const media=await run(db,'readonly',(_,data)=>data.get(info.id));
         if(!media) throw Error("This draft is no longer on this device.");
         const files={};
         for(const [name,spec] of Object.entries(info.files)) {
+          if (only && only !== name) continue;
           files[name]=new File([await open(key,info.id+name,media[name])],spec.name,{type:spec.type});
         }
         return files;

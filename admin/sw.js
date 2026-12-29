@@ -1,16 +1,16 @@
-const CACHE_NAME = "xotiic-upload-v21-artwork-vault-studio-22.3.7-xm13-drafts1";
+const CACHE_NAME = "xotiic-upload-v21-artwork-vault-studio-22.3.7-xm13-catalogdrafts2";
 const SHARED_DB = "xotiic-upload-share-inbox-v1";
 const SHARED_STORE = "files";
 const scoped = (file) => new URL(file, self.registration.scope).href;
 const RELEASE_URL = scoped("../app-release.json");
 const SHELL = [
-  "./release.css?v=22.3.10",
+  "./release.css?v=22.3.11",
   "./release.js?v=22.3.9",
   "../ui/identity.js?v=22.3.8", "../ui/identity.css?v=22.3.8", "../ui/assets/xs-192.png?v=20261221", "../ui/assets/xs-512.png?v=20261221",
   "../sessions/credits.js?v=22.3.7",
   "../sessions/profiles.json",
   "../app-updates/banner.png",
-  "./device.js?v=22.3.0",
+  "./device.js?v=22.3.11",
   "./cast.js?v=22.3.7",
   "./studio22.css?v=22.3.7",
   "../sessions/portraits-0.webp",
@@ -55,8 +55,8 @@ const SHELL = [
   "./theme-sync.js?v=22.3.8",
   "./config.js?v=20",
   "./crypto.js?v=20",
-  "./github.js?v=22.3.0",
-  "./app.js?v=22.3.10",
+  "./github.js?v=22.3.11",
+  "./app.js?v=22.3.11",
   "./studio.js?v=20",
   "./artwork-vault.js?v=21.0.0",
   "./manifest.webmanifest?v=22.3.8",
