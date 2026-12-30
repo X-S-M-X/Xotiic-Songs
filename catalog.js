@@ -2193,13 +2193,14 @@ window.XOTIICDUCK_RELEASES = [
     "album": "Single",
     "releaseType": "Single",
     "genre": "Anime J-Rock",
-    "releaseDate": "2026-10-03",
+    "releaseDate": "2027-01-05",
     "duration": 312,
     "audio": "music/bow-to-divinity.mp3",
     "cover": "covers/bow-to-divinity.webp",
-    "status": "draft",
+    "status": "scheduled",
     "createdAt": "2026-10-03T08:23:17.973Z",
-    "updatedAt": "2026-12-28T20:47:13.341Z"
+    "updatedAt": "2026-12-30T20:22:53.369Z",
+    "releaseAt": "2027-01-04T23:00:00.000Z"
   },
   {
     "id": "besties-till-the-end",
