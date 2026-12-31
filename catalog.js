@@ -2889,5 +2889,20 @@ window.XOTIICDUCK_RELEASES = [
     "status": "draft",
     "createdAt": "2026-12-31T02:08:55.391Z",
     "updatedAt": "2026-12-31T02:08:55.391Z"
+  },
+  {
+    "id": "the-thunder-i-became",
+    "title": "The Thunder I Became",
+    "artist": "XotiicDuck",
+    "album": "Single",
+    "releaseType": "Single",
+    "genre": "Anime J-Rock",
+    "releaseDate": "2027-01-01",
+    "duration": 316,
+    "audio": "music/the-thunder-i-became.mp3",
+    "cover": "covers/the-thunder-i-became.webp",
+    "status": "draft",
+    "createdAt": "2026-12-31T22:09:03.636Z",
+    "updatedAt": "2026-12-31T22:09:03.636Z"
   }
 ];
