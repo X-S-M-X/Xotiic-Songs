@@ -2874,5 +2874,20 @@ window.XOTIICDUCK_RELEASES = [
     "status": "draft",
     "createdAt": "2026-12-29T01:10:32.616Z",
     "updatedAt": "2026-12-29T01:10:32.616Z"
+  },
+  {
+    "id": "checkmate-the-last-move-is-mine",
+    "title": "CHECKMATE, THE LAST MOVE IS MINE",
+    "artist": "XotiicDuck",
+    "album": "Single",
+    "releaseType": "Single",
+    "genre": "Anime J-Rock",
+    "releaseDate": "2026-12-31",
+    "duration": 299,
+    "audio": "music/checkmate-the-last-move-is-mine.mp3",
+    "cover": "covers/checkmate-the-last-move-is-mine.webp",
+    "status": "draft",
+    "createdAt": "2026-12-31T02:08:55.391Z",
+    "updatedAt": "2026-12-31T02:08:55.391Z"
   }
 ];
