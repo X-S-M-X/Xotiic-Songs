@@ -2904,5 +2904,20 @@ window.XOTIICDUCK_RELEASES = [
     "status": "draft",
     "createdAt": "2026-12-31T22:09:03.636Z",
     "updatedAt": "2026-12-31T22:09:03.636Z"
+  },
+  {
+    "id": "steal-back-yesterday",
+    "title": "Steal Back Yesterday",
+    "artist": "XotiicDuck",
+    "album": "Single",
+    "releaseType": "Single",
+    "genre": "Anime J-Rock",
+    "releaseDate": "2027-01-02",
+    "duration": 268,
+    "audio": "music/steal-back-yesterday.mp3",
+    "cover": "covers/steal-back-yesterday.webp",
+    "status": "draft",
+    "createdAt": "2027-01-02T10:50:13.030Z",
+    "updatedAt": "2027-01-02T10:50:13.030Z"
   }
 ];
